@@ -8,7 +8,7 @@
 body{margin:0;background:#0b0b0f;color:#fff;font-family:Arial,sans-serif;text-align:center}
 h1,h2{color:gold}
 .box{max-width:800px;margin:20px auto;background:#15151c;padding:20px;border-radius:16px}
-select,input,button{padding:12px;border-radius:10px;border:0;margin:5px;font-weight:bold}
+select,input,button{padding:12px;border-radius:10px;border:0;margin:5px;font-weight:bold;color:#000;background:#fff}
 button{background:gold;cursor:pointer}
 .bar{height:12px;background:#333;border-radius:10px;overflow:hidden;margin:6px 0 12px}
 .fill{height:100%;background:gold}
@@ -25,30 +25,44 @@ a{color:gold}
 
 <div class="box">
 <p>Elegí a qué MC querés comparar:</p>
-<select id="a"></select>
+
+<select id="a" onchange="comparar()">
+<option>MAU</option>
+<option>T-FABRI</option>
+<option>AEFL</option>
+</select>
+
 <b>VS</b>
-<select id="b"></select>
+
+<select id="b" onchange="comparar()">
+<option>MAU</option>
+<option selected>T-FABRI</option>
+<option>AEFL</option>
+</select>
+
 <div id="vs"></div>
 </div>
 
 <h2>🔮 PREDICCIONES T2</h2>
 <div class="box">
 <input id="nombre" placeholder="Tu nombre o @">
-<p>MAU vs T-FABRI</p>
-<select id="p1"><option>MAU</option><option>T-FABRI</option></select>
-<p>MAU vs AEFL</p>
-<select id="p2"><option>MAU</option><option>AEFL</option></select>
+
+<p>??? vs T-FABRI</p>
+<select id="p1"><option>???</option><option>T-FABRI</option></select>
+
+<p>??? vs AEFL</p>
+<select id="p2"><option>???</option><option>AEFL</option></select>
+
 <p>T-FABRI vs AEFL</p>
 <select id="p3"><option>T-FABRI</option><option>AEFL</option></select>
+
 <br>
 <button onclick="guardar()">Guardar predicción</button>
 <p id="msg"></p>
 </div>
 
 <h2>🏆 RANKING DE FANS</h2>
-<div class="box">
-<table id="rank"></table>
-</div>
+<div class="box"><table id="rank"></table></div>
 
 <script>
 const MC={
@@ -56,54 +70,66 @@ const MC={
 "T-FABRI":{pb:152,titulos:0},
 "AEFL":{pb:164,titulos:0}
 };
-
 const H2H={
 "MAU|T-FABRI":[2,1],
 "MAU|AEFL":[1,0],
 "T-FABRI|AEFL":[1,1]
 };
-
 const resultados=[];
 
-for(let n in MC){
-  a.innerHTML+=`<option>${n}</option>`;
-  b.innerHTML+=`<option>${n}</option>`;
-}
-b.selectedIndex=1;
-
 function directos(x,y){
-  if(H2H[x+"|"+y]) return H2H[x+"|"+y];
-  if(H2H[y+"|"+x]) return H2H[y+"|"+x].slice().reverse();
-  return [0,0];
+ if(H2H[x+"|"+y]) return H2H[x+"|"+y];
+ if(H2H[y+"|"+x]) return H2H[y+"|"+x].slice().reverse();
+ return [0,0];
 }
 
 function comparar(){
-  let x=MC[a.value], y=MC[b.value];
-  let h=directos(a.value,b.value);
-  let max=Math.max(x.pb,y.pb);
+ const A=document.getElementById("a").value;
+ const B=document.getElementById("b").value;
+ const x=MC[A], y=MC[B];
+ const h=directos(A,B);
+ const max=Math.max(x.pb,y.pb);
 
-  vs.innerHTML=`
-  <h3>${a.value} ⚔️ ${b.value}</h3>
+ document.getElementById("vs").innerHTML=`
+ <h3>${A} ⚔️ ${B}</h3>
+ <div class="row"><b>Puntos de Batalla históricos</b><br><br>
+ ${A}: ${String(x.pb).replace(".",",")} PB
+ <div class="bar"><div class="fill" style="width:${x.pb/max*100}%"></div></div>
+ ${B}: ${String(y.pb).replace(".",",")} PB
+ <div class="bar"><div class="fill" style="width:${y.pb/max*100}%;background:#fff"></div></div></div>
 
-  <div class="row">
-    <b>Puntos de Batalla históricos</b><br><br>
-    ${a.value}: ${String(x.pb).replace(".",",")} PB
-    <div class="bar"><div class="fill" style="width:${x.pb/max*100}%"></div></div>
-    ${b.value}: ${String(y.pb).replace(".",",")} PB
-    <div class="bar"><div class="fill" style="width:${y.pb/max*100}%;background:#fff"></div></div>
-  </div>
+ <div class="row"><b>Enfrentamientos directos</b>
+ <h2 style="text-align:center">${h[0]} - ${h[1]}</h2></div>
 
-  <div class="row">
-    <b>Enfrentamientos directos</b>
-    <h2 style="text-align:center">${h[0]} - ${h[1]}</h2>
-  </div>
+ <div class="row"><b>Títulos</b><br><br>
+ ${A}: ${"🏆".repeat(x.titulos)||"—"} ${x.titulos}<br>
+ ${B}: ${"🏆".repeat(y.titulos)||"—"} ${y.titulos}</div>`;
+}
+comparar();
 
-  <div class="row">
-    <b>Títulos</b><br><br>
-    ${a.value}: ${"🏆".repeat(x.titulos)||"—"} ${x.titulos}<br>
-    ${b.value}: ${"🏆".repeat(y.titulos)||"—"} ${y.titulos}
-  </div>`;
+function guardar(){
+ const nombre=document.getElementById("nombre");
+ if(!nombre.value) return alert("Poné tu nombre");
+ let fans=JSON.parse(localStorage.fans||"[]");
+ fans.push({n:nombre.value,p:[
+  document.getElementById("p1").value,
+  document.getElementById("p2").value,
+  document.getElementById("p3").value
+ ]});
+ localStorage.fans=JSON.stringify(fans);
+ document.getElementById("msg").textContent="✅ Predicción guardada.";
+ mostrar();
 }
 
-a.onchange=b.onchange=comparar;
-comparar();
+function mostrar(){
+ let fans=JSON.parse(localStorage.fans||"[]");
+ fans.forEach(f=>f.pts=f.p.filter((v,i)=>v==resultados[i]).length*3);
+ fans.sort((x,y)=>y.pts-x.pts);
+ document.getElementById("rank").innerHTML=
+ "<tr><th>#</th><th>Fan</th><th>Predicción</th><th>PTS</th></tr>"+
+ fans.map((f,i)=>`<tr><td>${i+1}</td><td>${f.n}</td><td>${f.p.join(" · ")}</td><td>${f.pts}</td></tr>`).join("");
+}
+mostrar();
+</script>
+</body>
+</html>
