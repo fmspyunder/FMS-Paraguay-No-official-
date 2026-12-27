@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VS y Predicciones | FMS Paraguay</title>
+<style>
+body{margin:0;background:#0b0b0f;color:#fff;font-family:Arial,sans-serif;text-align:center}
+h1,h2{color:gold}
+.box{max-width:800px;margin:20px auto;background:#15151c;padding:20px;border-radius:16px}
+select,input,button{padding:12px;border-radius:10px;border:0;margin:5px;font-weight:bold}
+button{background:gold;cursor:pointer}
+.bar{height:12px;background:#333;border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.fill{height:100%;background:gold}
+.row{text-align:left;margin:18px 0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #333}
+a{color:gold}
+</style>
+</head>
+<body>
+
+<h1>⚔️ COMPARADOR VS</h1>
+<a href="index.html">← Volver</a>
+
+<div class="box">
+<p>Elegí a qué MC querés comparar:</p>
+<select id="a"></select>
+<b>VS</b>
+<select id="b"></select>
+<div id="vs"></div>
+</div>
+
+<h2>🔮 PREDICCIONES T2</h2>
+<div class="box">
+<input id="nombre" placeholder="Tu nombre o @">
+<p>MAU vs T-FABRI</p>
+<select id="p1"><option>MAU</option><option>T-FABRI</option></select>
+<p>MAU vs AEFL</p>
+<select id="p2"><option>MAU</option><option>AEFL</option></select>
+<p>T-FABRI vs AEFL</p>
+<select id="p3"><option>T-FABRI</option><option>AEFL</option></select>
+<br>
+<button onclick="guardar()">Guardar predicción</button>
+<p id="msg"></p>
+</div>
+
+<h2>🏆 RANKING DE FANS</h2>
+<div class="box">
+<table id="rank"></table>
+</div>
+
+<script>
+const MC={
+"MAU":{pb:110.5,titulos:1},
+"T-FABRI":{pb:152,titulos:0},
+"AEFL":{pb:164,titulos:0}
+};
+
+const H2H={
+"MAU|T-FABRI":[2,1],
+"MAU|AEFL":[1,0],
+"T-FABRI|AEFL":[1,1]
+};
+
+const resultados=[];
+
+for(let n in MC){
+  a.innerHTML+=`<option>${n}</option>`;
+  b.innerHTML+=`<option>${n}</option>`;
+}
+b.selectedIndex=1;
+
+function directos(x,y){
+  if(H2H[x+"|"+y]) return H2H[x+"|"+y];
+  if(H2H[y+"|"+x]) return H2H[y+"|"+x].slice().reverse();
+  return [0,0];
+}
+
+function comparar(){
+  let x=MC[a.value], y=MC[b.value];
+  let h=directos(a.value,b.value);
+  let max=Math.max(x.pb,y.pb);
+
+  vs.innerHTML=`
+  <h3>${a.value} ⚔️ ${b.value}</h3>
+
+  <div class="row">
+    <b>Puntos de Batalla históricos</b><br><br>
+    ${a.value}: ${String(x.pb).replace(".",",")} PB
+    <div class="bar"><div class="fill" style="width:${x.pb/max*100}%"></div></div>
+    ${b.value}: ${String(y.pb).replace(".",",")} PB
+    <div class="bar"><div class="fill" style="width:${y.pb/max*100}%;background:#fff"></div></div>
+  </div>
+
+  <div class="row">
+    <b>Enfrentamientos directos</b>
+    <h2 style="text-align:center">${h[0]} - ${h[1]}</h2>
+  </div>
+
+  <div class="row">
+    <b>Títulos</b><br><br>
+    ${a.value}: ${"🏆".repeat(x.titulos)||"—"} ${x.titulos}<br>
+    ${b.value}: ${"🏆".repeat(y.titulos)||"—"} ${y.titulos}
+  </div>`;
+}
+
+a.onchange=b.onchange=comparar;
+comparar();
