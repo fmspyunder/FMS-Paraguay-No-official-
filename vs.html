@@ -43,24 +43,20 @@ a{color:#7ea2ff}
 <div class="box">
 <p>Elegí a qué MC querés comparar:</p>
 <select id="a" onchange="comparar()">
-<option>MAU</option><option>T-FABRI</option><option>AEFL</option>
+<option>MAU</option><option>T-FABRI</option><option>AEFL</option><option>???</option>
 </select>
 <b>VS</b>
 <select id="b" onchange="comparar()">
-<option>MAU</option><option selected>T-FABRI</option><option>AEFL</option>
+<option>MAU</option><option selected>T-FABRI</option><option>AEFL</option><option>???</option>
 </select>
 <div id="vs"></div>
 </div>
 
 <div class="box">
 <h2>📈 Gráfico de PB</h2>
-<p>Puntos de Batalla acumulados en la Temporada 1</p>
-<div class="grafico">
-<div class="columna"><div class="valor">164</div><div class="barra" style="height:210px;background:linear-gradient(180deg,#4d7cff,#0038a8)"></div><div class="nombre">AEFL</div></div>
-<div class="columna"><div class="valor">152</div><div class="barra" style="height:195px;background:linear-gradient(180deg,#fff,#999)"></div><div class="nombre">T-FABRI</div></div>
-<div class="columna"><div class="valor">110,5</div><div class="barra" style="height:142px;background:linear-gradient(180deg,#ff7a6e,#d52b1e)"></div><div class="nombre">MAU 🏆</div></div>
-</div>
-<p>Temporada 2: compiten ???, T-FABRI y AEFL. PB por jugar, el gráfico se actualiza jornada a jornada.</p>
+<button onclick="grafico(1)">Temporada 1</button>
+<button onclick="grafico(2)">Temporada 2</button>
+<div id="graf"></div>
 </div>
 
 <h2>🔮 Predicción de Liga T2</h2>
@@ -71,7 +67,78 @@ a{color:#7ea2ff}
 <select id="campeon"><option>???</option><option>T-FABRI</option><option>AEFL</option></select>
 
 <p>🥈 Subcampeón · 5 pts</p>
-<select id="sub"><option>T-FABRI</option><option>???</option><option>AEFL</option></select>
+<select id="sub"><option>???</option><option selected>T-FABRI</option><option>AEFL</option></select>
 
 <p>⚠️ Tercero, va al playoff · 5 pts</p>
-<select id="tercero"><option>AEFL</option><option>
+<select id="tercero"><option>???</option><option>T-FABRI</option><option selected>AEFL</option></select>
+
+<p>⭐ MVP de la Jornada · 5 pts</p>
+<select id="mvp"><option>???</option><option>T-FABRI</option><option>AEFL</option></select>
+
+<br><button onclick="guardar()">Guardar predicción</button>
+<p id="msg"></p>
+</div>
+
+<h2>🏆 Ranking de fans</h2>
+<div class="box"><table id="rank"></table></div>
+
+<script>
+const MC={"MAU":{pb:110.5,titulos:1},"T-FABRI":{pb:152,titulos:0},"AEFL":{pb:164,titulos:0},"???":{pb:0,titulos:0}};
+const H2H={"MAU|T-FABRI":[2,1],"MAU|AEFL":[1,0],"T-FABRI|AEFL":[1,1]};
+const PB={
+1:[["AEFL",164,"linear-gradient(180deg,#4d7cff,#0038a8)"],["T-FABRI",152,"linear-gradient(180deg,#fff,#999)"],["MAU 🏆",110.5,"linear-gradient(180deg,#ff7a6e,#d52b1e)"]],
+2:[["???",0,"linear-gradient(180deg,#ff7a6e,#d52b1e)"],["T-FABRI",0,"linear-gradient(180deg,#fff,#999)"],["AEFL",0,"linear-gradient(180deg,#4d7cff,#0038a8)"]]};
+const resultados={campeon:"",sub:"",tercero:"",mvp:""};
+const fmt=n=>String(n).replace(".",",");
+
+function grafico(t){
+ const datos=PB[t],max=Math.max(...datos.map(d=>d[1]),1);
+ graf.innerHTML=`<p>Puntos de Batalla · Temporada ${t}</p><div class="grafico">`+
+ datos.map(d=>`<div class="columna"><div class="valor">${fmt(d[1])}</div>
+ <div class="barra" style="height:${Math.max(d[1]/max*210,6)}px;background:${d[2]}"></div>
+ <div class="nombre">${d[0]}</div></div>`).join("")+"</div>"+
+ (t==2?"<p>Temporada 2 por jugar: compiten ???, T-FABRI y AEFL. El gráfico se actualiza jornada a jornada.</p>":"");
+}
+grafico(1);
+
+function directos(x,y){
+ if(H2H[x+"|"+y])return H2H[x+"|"+y];
+ if(H2H[y+"|"+x])return H2H[y+"|"+x].slice().reverse();
+ return [0,0];
+}
+function comparar(){
+ const A=a.value,B=b.value,x=MC[A],y=MC[B],h=directos(A,B),max=Math.max(x.pb,y.pb,1);
+ const liderPB=x.pb==y.pb?"Están empatados en PB":(x.pb>y.pb?A:B)+" lidera en PB por "+fmt(Math.abs(x.pb-y.pb));
+ const liderH=h[0]==h[1]?(h[0]==0?"Todavía no se enfrentaron":"El historial directo está empatado"):(h[0]>h[1]?A:B)+" domina el historial directo";
+ const liderT=x.titulos==y.titulos?"Ninguno saca ventaja en títulos":(x.titulos>y.titulos?A:B)+" es el que tiene el título";
+ vs.innerHTML=`<h3>${A} ⚔️ ${B}</h3>
+ <div class="row"><b>Puntos de Batalla históricos</b><br><br>
+ 🔴 ${A}: ${fmt(x.pb)} PB<div class="bar"><div class="fillR" style="width:${x.pb/max*100}%"></div></div>
+ 🔵 ${B}: ${fmt(y.pb)} PB<div class="bar"><div class="fillB" style="width:${y.pb/max*100}%"></div></div></div>
+ <div class="row"><b>Enfrentamientos directos</b><h2 style="text-align:center">${h[0]} - ${h[1]}</h2></div>
+ <div class="row"><b>Títulos</b><br><br>${A}: ${"🏆".repeat(x.titulos)||"—"} ${x.titulos}<br>${B}: ${"🏆".repeat(y.titulos)||"—"} ${y.titulos}</div>
+ <div class="veredicto"><b>📌 Lectura del cruce</b><br>${liderPB}. ${liderH}. ${liderT}.</div>`;
+}
+comparar();
+
+function guardar(){
+ if(!nombre.value)return alert("Poné tu nombre");
+ if(new Set([campeon.value,sub.value,tercero.value]).size<3)
+  return alert("Campeón, subcampeón y tercero tienen que ser MC distintos");
+ let f=JSON.parse(localStorage.fans2||"[]");
+ f.push({n:nombre.value,c:campeon.value,s:sub.value,t:tercero.value,m:mvp.value});
+ localStorage.fans2=JSON.stringify(f);
+ msg.textContent="✅ Predicción guardada.";
+ mostrar();
+}
+function mostrar(){
+ let f=JSON.parse(localStorage.fans2||"[]");
+ f.forEach(v=>v.pts=(v.c==resultados.campeon?10:0)+(v.s==resultados.sub?5:0)+(v.t==resultados.tercero?5:0)+(v.m==resultados.mvp?5:0));
+ f.sort((x,y)=>y.pts-x.pts);
+ rank.innerHTML="<tr><th>#</th><th>Fan</th><th>🏆</th><th>🥈</th><th>⚠️</th><th>⭐ MVP</th><th>PTS</th></tr>"+
+ f.map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.c}</td><td>${v.s}</td><td>${v.t}</td><td>${v.m}</td><td>${v.pts}</td></tr>`).join("");
+}
+mostrar();
+</script>
+</body>
+</html>
