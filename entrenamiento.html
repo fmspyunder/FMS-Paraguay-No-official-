@@ -6,19 +6,26 @@
 <title>Entrenamiento | FMS Paraguay</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
+body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;padding:16px;
 background:radial-gradient(circle at 15% -10%,rgba(213,43,30,.40),transparent 45%),
 radial-gradient(circle at 85% -10%,rgba(0,56,168,.45),transparent 45%),
 linear-gradient(180deg,#050507,#0a0a12 45%,#050507)}
 h1{letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);
 -webkit-background-clip:text;background-clip:text;color:transparent}
-.box{max-width:700px;margin:24px auto;padding:26px;border-radius:18px;
+.box{max-width:700px;margin:20px auto;padding:24px;border-radius:18px;
 background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
 border:1px solid rgba(255,255,255,.16)}
-select,button{padding:13px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:6px;font-weight:bold;background:#10101a;color:#fff}
-button{background:linear-gradient(90deg,#d52b1e,#0038a8);border:0;cursor:pointer}
-#palabra{font-size:40px;font-weight:900;letter-spacing:1px;margin:30px 0;text-transform:uppercase;line-height:1.3}
-#tiempo{font-size:22px;opacity:.85}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.modoBtn{padding:15px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+background:#10101a;color:#fff;font-weight:bold;cursor:pointer;font-size:15px}
+.modoBtn.activo{background:linear-gradient(90deg,#d52b1e,#0038a8);border-color:#fff}
+#descripcion{opacity:.9;line-height:1.5;min-height:48px}
+#palabra{font-size:38px;font-weight:900;margin:28px 0;text-transform:uppercase;line-height:1.3}
+#tiempo{font-size:44px;font-weight:900}
+#beatInfo{opacity:.85;margin-top:8px}
+.accion{padding:16px 28px;border-radius:12px;border:0;margin:6px;font-weight:bold;font-size:17px;cursor:pointer;color:#fff;
+background:linear-gradient(90deg,#d52b1e,#0038a8)}
+.accion.secundario{background:#22222f;border:1px solid rgba(255,255,255,.35)}
 a{color:#7ea2ff}
 audio{width:100%;margin-top:16px}
 </style>
@@ -28,7 +35,183 @@ audio{width:100%;margin-top:16px}
 <a href="index.html">← Volver</a>
 
 <div class="box">
-<p>1. Elegí el formato:</p>
-<select id="modo">
-<option value="easy">Easy Mode</option>
-<option value="hard
+<p><b>1. Elegí el formato:</b></p>
+<div class="modos" id="modos"></div>
+<p id="descripcion"></p>
+
+<div id="palabra">¿Listo?</div>
+<div id="tiempo"></div>
+<div id="beatInfo"></div>
+
+<p><b>2. Dale empezar y sale un beat aleatorio:</b></p>
+<button class="accion" id="btnEmpezar">▶ Empezar</button>
+<button class="accion secundario" id="btnParar">⏹ Parar</button>
+
+<audio id="audio" controls loop></audio>
+</div>
+
+<script>
+const formatos={
+ easy:{nombre:"Easy Mode",duracion:60,desc:"60 segundos. Una palabra nueva cada 10 segundos. Cada vez que volvés a jugar, las palabras salen en otro orden."},
+ hard:{nombre:"Hard Mode",duracion:60,desc:"60 segundos. Una palabra nueva cada 5 segundos. Cada partida, palabras distintas."},
+ tematicas:{nombre:"Temáticas",duracion:40,desc:"40 segundos con un tema. Si volvés a jugar, te toca otro tema aleatorio."},
+ personajes:{nombre:"Personajes contrapuestos",duracion:120,desc:"120 segundos con los mismos personajes. La próxima vez que juegues, salen otros aleatorios."},
+ libres:{nombre:"Minutos Libres",duracion:60,desc:"60 segundos libres, sin palabras ni temas. Atacá como quieras."},
+ deluxe:{nombre:"Deluxe",duracion:180,desc:"Primero 60 segundos a capela, sin beat. Después entra un beat aleatorio por 120 segundos más."},
+ replica:{nombre:"Réplica 4x4",duracion:96,desc:"El rival te ataca y tenés 12 segundos para responder en 4x4. Cada partida, ataques distintos."}
+};
+const palabras=["Paraguay","Campeón","Barrio","Micrófono","Presión","Leyenda","Batalla","Corona","Escenario","Rival","Victoria","Derrota","Sueño","Calle","Respeto","Miedo","Gloria","Final","Playoff","Host","Jurado","Público","Temporada","Revancha"];
+const temas=["La escuela","El fútbol","Ser campeón","El barrio","La fama","Perder y volver","Tu rival","El futuro","La presión","Representar a Paraguay"];
+const personajes=[["El campeón","El retador"],["El host","El jurado"],["El favorito","El underdog"],["La leyenda","El novato"],["El local","El visitante"],["El fundador","El nuevo"],["El día","La noche"],["El campo","La ciudad"]];
+const ataques=["Dicen que sos el favorito, pero yo no veo nivel","Tu corona es de papel, hoy te la vengo a quitar","Tanto PB acumulado y ni un título en tu vitrina","En la réplica se caen los que no tienen sangre fría","Vos hablás de leyenda, yo hablo con resultados","El público ya eligió y no gritó tu nombre"];
+const beats=["beat1","beat2","beat3"];
+const $=id=>document.getElementById(id);
+let actual="easy",timerPalabra=null,cuenta=null,fade=null;
+let restante=0,turnoRival=true,ronda=1,beatDeluxe="";
+let mazo=[],ultimoTema="",ultimosPersonajes="",ultimoBeat="";
+
+// Aleatorio sin repetir el de la partida anterior
+function azarDistinto(lista,anterior){
+ let elegido;
+ do{elegido=lista[Math.floor(Math.random()*lista.length)]}
+ while(lista.length>1&&JSON.stringify(elegido)==anterior);
+ return elegido;
+}
+function mezclar(lista){
+ const copia=[...lista];
+ for(let i=copia.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+ return copia;
+}
+
+Object.keys(formatos).forEach(clave=>{
+ const b=document.createElement("button");
+ b.className="modoBtn"+(clave==actual?" activo":"");
+ b.textContent=formatos[clave].nombre;
+ b.onclick=()=>{
+   actual=clave;
+   document.querySelectorAll(".modoBtn").forEach(x=>x.classList.remove("activo"));
+   b.classList.add("activo");
+   $("descripcion").textContent=formatos[clave].desc;
+ };
+ $("modos").appendChild(b);
+});
+$("descripcion").textContent=formatos[actual].desc;
+
+function formatoTiempo(s){
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function mostrarInicio(){
+ if(actual=="easy"||actual=="hard"){
+   mazo=mezclar(palabras);
+   $("palabra").textContent=mazo.pop();
+ }
+ if(actual=="tematicas"){
+   const tema=azarDistinto(temas,JSON.stringify(ultimoTema));
+   ultimoTema=tema;
+   $("palabra").textContent="Tema: "+tema;
+ }
+ if(actual=="personajes"){
+   const p=azarDistinto(personajes,ultimosPersonajes);
+   ultimosPersonajes=JSON.stringify(p);
+   $("palabra").innerHTML="Sos: "+p[0]+"<br>vs<br>"+p[1];
+ }
+ if(actual=="libres")$("palabra").textContent="Minuto libre";
+ if(actual=="deluxe")$("palabra").innerHTML="🎙️ A capela<br>4x4 libre · Ronda "+ronda++;
+ if(actual=="replica"){
+   mazo=mezclar(ataques);
+   $("palabra").innerHTML="🔴 Rival: «"+mazo.pop()+"»";
+   turnoRival=false;
+ }
+}
+function siguiente(){
+ if(actual=="easy"||actual=="hard"){
+   if(mazo.length==0)mazo=mezclar(palabras);
+   $("palabra").textContent=mazo.pop();
+ }
+ if(actual=="deluxe")$("palabra").innerHTML=(restante>120?"🎙️ A capela":"🎧 Con beat")+"<br>4x4 libre · Ronda "+ronda++;
+ if(actual=="replica"){
+   if(turnoRival){
+     if(mazo.length==0)mazo=mezclar(ataques);
+     $("palabra").innerHTML="🔴 Rival: «"+mazo.pop()+"»";
+   }else{
+     $("palabra").innerHTML="🔵 ¡Tu turno! Respondé 4x4";
+   }
+   turnoRival=!turnoRival;
+ }
+ // Temáticas, Personajes y Minutos Libres no cambian hasta terminar
+}
+function cadaCuanto(){
+ if(actual=="easy")return 10;
+ if(actual=="hard")return 5;
+ if(actual=="deluxe")return 15;
+ if(actual=="replica")return 12;
+ return 0;
+}
+function cicloPalabras(){
+ clearTimeout(timerPalabra);
+ const cada=cadaCuanto();
+ if(cada==0)return;
+ timerPalabra=setTimeout(()=>{
+   if(restante>0){siguiente();cicloPalabras()}
+ },cada*1000);
+}
+function apagarBeatSuave(){
+ clearInterval(fade);
+ fade=setInterval(()=>{
+   if($("audio").volume>0.05){$("audio").volume-=0.05}
+   else{clearInterval(fade);$("audio").pause();$("audio").volume=1}
+ },200);
+}
+function terminar(){
+ clearTimeout(timerPalabra);clearInterval(cuenta);
+ $("palabra").textContent="⏰ ¡TIEMPO!";
+ $("tiempo").textContent="0:00";
+ apagarBeatSuave();
+}
+function empezar(){
+ pararTodo();
+ restante=formatos[actual].duracion;
+ turnoRival=true;ronda=1;
+ $("audio").volume=1;
+
+ const beat=azarDistinto(beats,JSON.stringify(ultimoBeat));
+ ultimoBeat=beat;
+ if(actual=="deluxe"){
+   beatDeluxe=beat;
+   $("audio").pause();
+   $("beatInfo").textContent="🎙️ A capela... el beat entra a los 60s";
+ }else{
+   $("audio").src=beat;
+   $("audio").play();
+   $("beatInfo").textContent="🎧 Beat aleatorio: "+beat;
+ }
+
+ mostrarInicio();cicloPalabras();
+ $("tiempo").textContent=formatoTiempo(restante);
+
+ cuenta=setInterval(()=>{
+   restante--;
+   $("tiempo").textContent=formatoTiempo(Math.max(restante,0));
+   if(actual=="deluxe"&&restante==120){
+     $("audio").src=beatDeluxe;
+     $("audio").play();
+     $("beatInfo").textContent="🎧 ¡Entró el beat! "+beatDeluxe;
+   }
+   if(restante<=0)terminar();
+ },1000);
+}
+function pararTodo(){
+ clearTimeout(timerPalabra);clearInterval(cuenta);clearInterval(fade);
+ $("audio").pause();$("audio").volume=1;
+}
+$("btnEmpezar").onclick=empezar;
+$("btnParar").onclick=()=>{
+ pararTodo();
+ $("palabra").textContent="¿Listo?";$("tiempo").textContent="";$("beatInfo").textContent="";
+};
+</script>
+</body>
+</html>
