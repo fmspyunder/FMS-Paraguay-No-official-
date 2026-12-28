@@ -69,6 +69,29 @@ tr.ascenso td:last-child{border-right:2px solid #f3d36b}
 filter:blur(0) drop-shadow(0 0 38px rgba(212,175,55,.85))}
 100%{opacity:1;transform:scale(1) translateY(0) rotate(0);
 filter:blur(0) drop-shadow(0 0 20px rgba(212,175,55,.55))}}
+  /* ===== TROFEO FMS PY UNDER ===== */
+.logoUnderTrofeo{
+width:min(260px,70%);
+display:block;margin:4px auto 10px;
+filter:drop-shadow(0 10px 24px rgba(0,0,0,.55));
+}
+.trofeoUnder{
+width:min(340px,82%);
+display:block;margin:14px auto 6px;
+border-radius:20px;
+border:1px solid rgba(216,190,150,.55);
+box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 42px rgba(216,190,150,.22);
+animation:flotaTrofeo 3.5s ease-in-out infinite;
+}
+@keyframes flotaTrofeo{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-9px)}
+}
+.trofeoTexto{
+max-width:540px;margin:14px auto 0;
+line-height:1.6;opacity:.94;
+}
+.trofeoTexto b{color:#e6cf9f}
 </style>
 </head>
 <body>
@@ -76,6 +99,20 @@ filter:blur(0) drop-shadow(0 0 20px rgba(212,175,55,.55))}}
 <img src="fmspyunderlogo.png" class="logo-entrada" alt="FMS PY Under">
 <p><b style="letter-spacing:3px">TEMPORADA 1</b></p>
 <p>La liga de desarrollo. Tres MC, un solo lugar en el playoff de ascenso.</p>
+  <div class="box">
+<img class="logoUnderTrofeo" src="fmspyunderlogo.png" alt="PY Under Freestyle League">
+<h2>🏆 El Trofeo de FMS PY Under</h2>
+<img class="trofeoUnder" src="trofeo-under" alt="Trofeo oficial FMS PY Under">
+<p class="trofeoTexto">
+Este trofeo no se define en una final.
+El MC que termine <b>primero en la tabla del Under</b> se corona
+<b>Campeón del Under</b> y se lo lleva automáticamente,
+<b>gane o pierda el Play-Off de ascenso</b>.
+<br><br>
+El ascenso es otra historia. La corona del Under se gana
+siendo el mejor durante toda la temporada.
+</p>
+  </div>
 </header>
 <a class="btn" href="index.html">← FMS Paraguay</a>
 <h2>👤 Los MC</h2>
