@@ -4,15 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMS Paraguay</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#0b0b0f;color:#fff;text-align:center}
-header{padding:60px 20px;background:linear-gradient(90deg,#d52b1e 33%,#fff 33% 66%,#0038a8 66%)}
-header h1{color:#0b0b0f;font-size:48px;margin:0;letter-spacing:2px}
-section{max-width:800px;margin:auto;padding:40px 20px}
-table{width:100%;border-collapse:collapse;background:#17171f}
-th,td{padding:14px;border-bottom:1px solid #333}
-.btn{display:inline-block;background:#d52b1e;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
-.under{background:#f3ead9;color:#0b0b0f}
+  <style>
+*{box-sizing:border-box}
+body{
+margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
+background:
+radial-gradient(circle at 50% -10%,rgba(212,175,55,.28),transparent 45%),
+radial-gradient(circle at 90% 30%,rgba(212,175,55,.10),transparent 35%),
+repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 14px),
+linear-gradient(180deg,#050507,#0b0b10 45%,#050507);
+background-attachment:fixed;
+}
+header{
+padding:44px 16px 30px;
+background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.25));
+border-bottom:2px solid rgba(212,175,55,.65);
+box-shadow:0 18px 45px rgba(0,0,0,.55);
+}
+h1,h2{color:#d4af37;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 24px rgba(212,175,55,.35)}
+.box,section{
+max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
+background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+border:1px solid rgba(212,175,55,.28);
+box-shadow:0 20px 45px rgba(0,0,0,.45);
+backdrop-filter:blur(8px);
+}
+.btn,button{
+display:inline-block;background:linear-gradient(180deg,#f3d36b,#d4af37);color:#000;
+padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:900;
+margin:10px 5px;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(212,175,55,.25);
+}
+table{width:94%;max-width:760px;margin:20px auto;border-collapse:collapse;overflow:hidden;border-radius:14px;background:rgba(10,10,15,.82)}
+th{background:linear-gradient(180deg,#f3d36b,#d4af37);color:#000;padding:13px}
+td{padding:12px;border-bottom:1px solid rgba(255,255,255,.09)}
+tr:hover td{background:rgba(212,175,55,.08)}
+select,input{padding:12px;border-radius:10px;border:1px solid rgba(212,175,55,.5);margin:5px;font-weight:bold;background:#111;color:#fff}
+.bar{height:12px;background:#2a2a33;border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.fill{height:100%;background:linear-gradient(90deg,#9a7b1e,#f3d36b)}
+.row{text-align:left;margin:18px 0}
+a{color:#d4af37}
+img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 </style>
 </head>
 <body>
