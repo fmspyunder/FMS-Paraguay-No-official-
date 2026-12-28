@@ -4,17 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FMS Paraguay</title>
-  <style>
+<style>
 *{box-sizing:border-box}
 body{
 margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
 background:
-radial-gradient(circle at 15% -10%,rgba(213,43,30,.38),transparent 45%),
-radial-gradient(circle at 85% -10%,rgba(0,56,168,.42),transparent 45%),
-repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 14px),
+radial-gradient(circle at 10% -10%,rgba(213,43,30,.45),transparent 45%),
+radial-gradient(circle at 90% -10%,rgba(0,56,168,.50),transparent 45%),
+repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 14px),
 linear-gradient(180deg,#050507,#0a0a12 45%,#050507);
 background-attachment:fixed;
 }
+::selection{background:#d52b1e;color:#fff}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#0a0a12}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d52b1e,#0038a8);border-radius:99px}
+
 header{
 padding:44px 16px 30px;
 background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.25));
@@ -33,152 +38,221 @@ background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
 border:1px solid rgba(255,255,255,.16);
 box-shadow:-14px 0 34px rgba(213,43,30,.14),14px 0 34px rgba(0,56,168,.18),0 20px 45px rgba(0,0,0,.45);
 backdrop-filter:blur(8px);
+animation:subir .7s ease-out both;
 }
+section:nth-of-type(2){animation-delay:.12s}
+section:nth-of-type(3){animation-delay:.24s}
+@keyframes subir{
+from{opacity:0;transform:translateY(26px)}
+to{opacity:1;transform:translateY(0)}
+}
+
 .btn,button{
+position:relative;overflow:hidden;
 display:inline-block;color:#fff;padding:13px 26px;border-radius:999px;
 text-decoration:none;font-weight:900;margin:10px 5px;border:0;cursor:pointer;
 background:linear-gradient(90deg,#d52b1e,#7a1030 50%,#0038a8);
-box-shadow:0 10px 24px rgba(0,0,0,.45);
+box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
 }
-table{width:94%;max-width:760px;margin:20px auto;border-collapse:collapse;overflow:hidden;border-radius:14px;background:rgba(8,8,14,.86)}
-th{background:linear-gradient(90deg,#d52b1e,#0038a8);color:#fff;padding:13px}
-td{padding:12px;border-bottom:1px solid rgba(255,255,255,.09)}
-tr:hover td{background:rgba(77,124,255,.10)}
+.btn::after{
+content:"";position:absolute;top:0;left:-80%;
+width:50%;height:100%;
+background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+transform:skewX(-20deg);
+animation:brillo 3.5s ease-in-out infinite;
+}
+@keyframes brillo{
+0%,60%{left:-80%}
+100%{left:130%}
+}
+.btn:hover,button:hover{
+transform:translateY(-2px);
+filter:brightness(1.18);
+box-shadow:0 14px 30px rgba(213,43,30,.35),0 14px 30px rgba(0,56,168,.35);
+}
+.btn:active,button:active{transform:scale(.96)}
+
+table{
+width:94%;max-width:760px;margin:20px auto;
+border-collapse:separate;border-spacing:0 6px;
+}
+th{
+background:linear-gradient(90deg,#d52b1e,#0038a8);
+color:#fff;padding:13px;
+text-transform:uppercase;letter-spacing:2px;
+}
+th:first-child{border-radius:12px 0 0 12px}
+th:last-child{border-radius:0 12px 12px 0}
+td{
+padding:13px 10px;
+background:rgba(255,255,255,.05);
+border-top:1px solid rgba(255,255,255,.10);
+border-bottom:1px solid rgba(255,255,255,.10);
+backdrop-filter:blur(6px);
+}
+td:first-child{border-radius:12px 0 0 12px;border-left:1px solid rgba(255,255,255,.10);font-weight:900}
+td:last-child{border-radius:0 12px 12px 0;border-right:1px solid rgba(255,255,255,.10);font-weight:900}
+tr{transition:filter .15s ease}
+tr:hover td{filter:brightness(1.4)}
+
+/* ===== PODIO ===== */
+tr.primero td{
+background:linear-gradient(90deg,rgba(213,43,30,.90),rgba(213,43,30,.35));
+border-top:2px solid gold;border-bottom:2px solid gold;
+font-weight:900;font-size:18px;
+box-shadow:0 0 18px rgba(255,215,0,.45);
+}
+tr.primero td:first-child{border-left:2px solid gold}
+tr.primero td:last-child{border-right:2px solid gold}
+
+tr.segundo td{
+background:linear-gradient(90deg,rgba(0,56,168,.95),rgba(0,56,168,.35));
+border-top:2px solid gold;border-bottom:2px solid gold;
+font-weight:900;font-size:18px;
+box-shadow:0 0 18px rgba(255,215,0,.45);
+}
+tr.segundo td:first-child{border-left:2px solid gold}
+tr.segundo td:last-child{border-right:2px solid gold}
+
+tr.tercero td{
+background:linear-gradient(90deg,rgba(110,10,10,.95),rgba(110,10,10,.40));
+border-top:2px solid #5c0606;border-bottom:2px solid #5c0606;
+font-weight:bold;
+box-shadow:0 0 12px rgba(92,6,6,.65);
+}
+tr.tercero td:first-child{border-left:2px solid #5c0606}
+tr.tercero td:last-child{border-right:2px solid #5c0606}
+
 select,input{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:5px;font-weight:bold;background:#10101a;color:#fff}
 .bar{height:12px;background:#2a2a33;border-radius:10px;overflow:hidden;margin:6px 0 12px}
 .fill{height:100%;background:linear-gradient(90deg,#d52b1e,#ff7a6e)}
 .row{text-align:left;margin:18px 0}
 a{color:#7ea2ff}
 img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
- .logo-entrada{
- width:min(320px,80vw);
- animation:entradaLogo 1.1s ease-out both;
+
+.logo-entrada{
+width:min(320px,80vw);
+animation:entradaLogo 1.1s ease-out both;
 }
 .logo-entrada.under{
- animation:entradaUnder 1.1s ease-out both;
+animation:entradaUnder 1.1s ease-out both;
 }
 @keyframes entradaLogo{
- 0%{
-  opacity:0;
-  transform:scale(.55) translateY(30px);
-  filter:blur(8px) drop-shadow(0 0 0 rgba(213,43,30,0));
- }
- 60%{
-  opacity:1;
-  transform:scale(1.06) translateY(0);
-  filter:blur(0) drop-shadow(0 0 35px rgba(213,43,30,.75));
- }
- 100%{
-  opacity:1;
-  transform:scale(1) translateY(0);
-  filter:blur(0) drop-shadow(0 0 18px rgba(0,56,168,.55));
- }
+0%{opacity:0;transform:scale(.55) translateY(30px);filter:blur(8px) drop-shadow(0 0 0 rgba(213,43,30,0))}
+60%{opacity:1;transform:scale(1.06) translateY(0);filter:blur(0) drop-shadow(0 0 35px rgba(213,43,30,.75))}
+100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) drop-shadow(0 0 18px rgba(0,56,168,.55))}
 }
 @keyframes entradaUnder{
- 0%{
-  opacity:0;
-  transform:scale(.55) translateY(-30px) rotate(-4deg);
-  filter:blur(8px) drop-shadow(0 0 0 rgba(0,56,168,0));
- }
- 60%{
-  opacity:1;
-  transform:scale(1.06) translateY(0) rotate(2deg);
-  filter:blur(0) drop-shadow(0 0 35px rgba(0,56,168,.75));
- }
- 100%{
-  opacity:1;
-  transform:scale(1) translateY(0) rotate(0deg);
-  filter:blur(0) drop-shadow(0 0 18px rgba(213,43,30,.55));
- }
-                                             }
-  </style>
+0%{opacity:0;transform:scale(.55) translateY(-30px) rotate(-4deg);filter:blur(8px) drop-shadow(0 0 0 rgba(0,56,168,0))}
+60%{opacity:1;transform:scale(1.06) translateY(0) rotate(2deg);filter:blur(0) drop-shadow(0 0 35px rgba(0,56,168,.75))}
+100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg);filter:blur(0) drop-shadow(0 0 18px rgba(213,43,30,.55))}
+}
+
+.tarjeta{
+background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+border:1px solid rgba(255,255,255,.14);
+border-radius:12px;padding:16px;
+box-shadow:0 12px 28px rgba(0,0,0,.40);
+transition:transform .15s ease,filter .15s ease;
+}
+.tarjeta:hover{transform:translateY(-2px);filter:brightness(1.25)}
+.tarjeta.oro{
+background:linear-gradient(180deg,rgba(60,50,0,.85),rgba(20,18,0,.90));
+border:2px solid gold;
+box-shadow:0 0 24px rgba(255,215,0,.30);
+}
+</style>
 </head>
 <body>
+
 <header>
-<img src="fmsparaguaylogo.png" class="logo-entrada" alt="FMS Paraguay"> <style="max-width:320px;width:90%">
-<p style="color:#0b0b0f;font-weight:bold">Temporada 2</p>
+<img src="fmsparaguaylogo.png" class="logo-entrada" alt="FMS Paraguay">
+<p style="font-weight:bold;letter-spacing:3px;text-transform:uppercase;opacity:.9">Temporada 2</p>
 </header>
 
 <section>
 <h2>Tabla de posiciones</h2>
 <table>
 <tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th></tr>
-<tr><td>1</td><td>AEFL</td><td>0</td><td>0</td></tr>
-<tr><td>2</td><td>T-FABRI</td><td>0</td><td>0</td></tr>
-<tr><td>3</td><td>??</td><td>0</td><td>0</td></tr>
+<tr class="primero"><td>1</td><td>AEFL</td><td>0</td><td>0</td></tr>
+<tr class="segundo"><td>2</td><td>T-FABRI</td><td>0</td><td>0</td></tr>
+<tr class="tercero"><td>3</td><td>??</td><td>0</td><td>0</td></tr>
 </table>
-<br><a class="btn" href="https://youtube.com/@fmsparaguay" target="_blank">▶ YouTube</a>
+<br>
+<a class="btn" href="https://youtube.com/@fmsparaguay" target="_blank">▶ YouTube</a>
+<a class="btn" href="entrenamiento.html">🎤 Modo Entrenamiento</a>
+<a class="btn" href="vs.html">⚔️ VS y Predicciones</a>
+<a class="btn" href="staff.html">✍🏻 Staff Oficial</a>
 </section>
-  <a class="btn" href="under.html">FMS PY UNDER →</a>
+
+<a class="btn" href="under.html">FMS PY UNDER →</a>
 
 <section class="under">
 <h2>FMS PY UNDER</h2>
 <p>La segunda división.</p>
 </section>
-  <section style="max-width:900px;margin:40px auto;padding:20px;">
- <section style="max-width:900px;margin:30px auto;padding:20px;">
-  <div style="background:linear-gradient(180deg,#1a1a00,#111);border:2px solid gold;border-radius:16px;padding:28px 20px;text-align:center;">
-    <h2 style="margin:0;">🎤 CAPTACIONES ABIERTAS</h2>
-    <h3>Temporada 2 · FMS Paraguay</h3>
-    <p>¿Querés competir contra los mejores?<br>
-    Buscamos MC para la nueva temporada.</p>
 
-    <div style="text-align:left;max-width:420px;margin:20px auto;line-height:1.8;">
-      ✅ Mandanos un video freestyle de 1 minuto<br>
-      ✅ Nombre de MC + ciudad<br>
-      ✅ Edad y redes sociales<br>
-      ✅ Una batalla tuya si tenés
-    </div>
-
-    <a class="btn" href="https://www.instagram.com/fmsparaguayunder/" target="_blank">📩 QUIERO ANOTARME</a>
-    <p style="opacity:.8;">Cupos limitados · Fecha límite a confirmar</p>
-  </div>
- </section>
-    <h2>📜 Temporada 1</h2>
-  <p>Así se definió la primera temporada de FMS Paraguay.</p>
-<div style="margin:20px auto;max-width:700px;">
-  <img src="1798435924925.png" alt="MAU campeón Temporada 1" style="width:100%;border-radius:16px;border:2px solid gold;display:block;">
-  <p style="margin-top:10px;font-weight:bold;">👑 MAU · Campeón Temporada 1</p>
+<section>
+<div class="tarjeta oro" style="padding:28px 20px">
+<h2 style="margin:0">🎤 CAPTACIONES ABIERTAS</h2>
+<h3>Temporada 2 · FMS Paraguay</h3>
+<p>¿Querés competir contra los mejores?<br>
+Buscamos MC para la nueva temporada.</p>
+<div style="text-align:left;max-width:420px;margin:20px auto;line-height:1.8">
+✅ Mandanos un video freestyle de 1 minuto<br>
+✅ Nombre de MC + ciudad<br>
+✅ Edad y redes sociales<br>
+✅ Una batalla tuya si tenés
 </div>
-    
-  <h3 style="margin-top:24px;">Liguilla</h3>
-  <div style="display:grid;gap:12px;margin-top:12px;">
-    <div style="background:#111;border:1px solid #333;border-radius:12px;padding:16px;">
-      <b>AEFL 35 PTS</b> - <b>T-FABRI 35 PTS</b> (Réplica)<br>
-      ✅ Gana AEFL
-    </div>
-    <div style="background:#111;border:1px solid #333;border-radius:12px;padding:16px;">
-      <b>AEFL 24 PTS</b> - <b>MAU 25 PTS</b><br>
-      ✅ Gana MAU
-    </div>
-    <div style="background:#111;border:1px solid #333;border-radius:12px;padding:16px;">
-      <b>T-FABRI 20 PTS</b> - <b>MAU 27,5 PTS</b><br>
-      ✅ Gana MAU
-    </div>
-  </div>
+<a class="btn" href="https://www.instagram.com/fmsparaguayunder/" target="_blank">📩 QUIERO ANOTARME</a>
+<p style="opacity:.8">Cupos limitados · Fecha límite a confirmar</p>
+</div>
 
-  <h3 style="margin-top:28px;">Play-Offs</h3>
-  <div style="display:grid;gap:12px;margin-top:12px;">
-    <div style="background:#111;border:1px solid #333;border-radius:12px;padding:16px;">
-      <b>Semifinal</b><br>
-      AEFL 84 PTS - <b>T-FABRI 85 PTS</b><br>
-      ✅ Gana T-FABRI
-    </div>
-    <div style="background:#1a1a00;border:2px solid gold;border-radius:12px;padding:20px;text-align:center;">
-      <b>🏆 FINAL</b><br><br>
-      <span style="font-size:22px;"><b>MAU 75,5 PTS</b> - T-FABRI 74 PTS</span><br><br>
-      <span style="font-size:26px;">👑 CAMPEÓN MAUUUUUUU</span>
-    </div>
-  </div>
+<h2 style="margin-top:40px">📜 Temporada 1</h2>
+<p>Así se definió la primera temporada de FMS Paraguay.</p>
 
-  <h2 style="margin-top:40px;">⏳ Temporada 2</h2>
-  <div style="background:#111;border:1px dashed #555;border-radius:12px;padding:24px;text-align:center;">
-    <h3>PRÓXIMAMENTE...</h3>
-    <p>¿Quien será el nuevo campeón de FMS Paraguay Temporada 2?</p>
-  </div>
+<div style="margin:20px auto;max-width:700px">
+<img src="1798435924925.png" alt="MAU campeón Temporada 1" style="width:100%;border-radius:16px;border:2px solid gold;display:block;box-shadow:0 0 28px rgba(255,215,0,.35)">
+<p style="margin-top:10px;font-weight:bold">👑 MAU · Campeón Temporada 1</p>
+</div>
+
+<h3 style="margin-top:24px">Liguilla</h3>
+<div style="display:grid;gap:12px;margin-top:12px">
+<div class="tarjeta">
+<b>AEFL 35 PTS</b> - <b>T-FABRI 35 PTS</b> (Réplica)<br>
+✅ Gana AEFL
+</div>
+<div class="tarjeta">
+<b>AEFL 24 PTS</b> - <b>MAU 25 PTS</b><br>
+✅ Gana MAU
+</div>
+<div class="tarjeta">
+<b>T-FABRI 20 PTS</b> - <b>MAU 27,5 PTS</b><br>
+✅ Gana MAU
+</div>
+</div>
+
+<h3 style="margin-top:28px">Play-Offs</h3>
+<div style="display:grid;gap:12px;margin-top:12px">
+<div class="tarjeta">
+<b>Semifinal</b><br>
+AEFL 84 PTS - <b>T-FABRI 85 PTS</b><br>
+✅ Gana T-FABRI
+</div>
+<div class="tarjeta oro" style="padding:20px">
+<b>🏆 FINAL</b><br><br>
+<span style="font-size:22px"><b>MAU 75,5 PTS</b> - T-FABRI 74 PTS</span><br><br>
+<span style="font-size:26px">👑 CAMPEÓN MAUUUUUUU</span>
+</div>
+</div>
+
+<h2 style="margin-top:40px">⏳ Temporada 2</h2>
+<div class="tarjeta" style="border:1px dashed rgba(255,255,255,.4);padding:24px">
+<h3>PRÓXIMAMENTE...</h3>
+<p>¿Quien será el nuevo campeón de FMS Paraguay Temporada 2?</p>
+</div>
 </section>
+
 </body>
 </html>
-<a href="entrenamiento.html" style="display:inline-block;padding:14px 26px;margin:10px;border-radius:12px;background:linear-gradient(90deg,#d52b1e,#0038a8);color:#fff;font-weight:bold;text-decoration:none;letter-spacing:1px">🎤 MODO ENTRENAMIENTO</a>
-<a class="btn" href="vs.html">⚔️ VS y Predicciones</a>
-<a class="btn" href="staff.html">✍🏻 Staff Oficial</a>
