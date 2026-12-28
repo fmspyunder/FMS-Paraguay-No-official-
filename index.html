@@ -207,6 +207,36 @@ body.claro #btnTema{
 background:rgba(255,255,255,.85);
 border:1px solid rgba(20,20,40,.25);
   }
+  /* ===== CAMPEÓN Y MVP DORADOS, RESTO ROJO Y AZUL ===== */
+.premio{
+border:2px solid transparent;
+background:
+linear-gradient(160deg,#14141f,#0b0b13) padding-box,
+linear-gradient(90deg,#d52b1e,#7b2ff7,#0038a8) border-box;
+}
+.premio .categoria{color:#fff}
+.premio.grande,
+.premio:nth-child(2){
+border:3px solid #ffe600;
+background:linear-gradient(160deg,rgba(90,75,0,.55),rgba(35,30,0,.65));
+box-shadow:0 0 34px rgba(255,230,0,.28);
+}
+.premio.grande .categoria,
+.premio:nth-child(2) .categoria{color:#ffe600;opacity:1}
+.premio:nth-child(2) .icono{font-size:44px}
+.premio:nth-child(2) .ganador{font-size:38px}
+body.claro .premio{
+background:
+linear-gradient(160deg,#ffffff,#f2f4ff) padding-box,
+linear-gradient(90deg,#d52b1e,#7b2ff7,#0038a8) border-box;
+}
+body.claro .premio.grande,
+body.claro .premio:nth-child(2){
+background:linear-gradient(160deg,#fff6bf,#ffedb0);
+border:3px solid #d9b800;
+}
+body.claro .premio.grande .categoria,
+body.claro .premio:nth-child(2) .categoria{color:#8a6d00}
 </style>
 </head>
 <body>
