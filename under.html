@@ -1,67 +1,74 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FMS PY UNDER</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
-background:
-radial-gradient(circle at 50% -10%,rgba(212,175,55,.28),transparent 45%),
-radial-gradient(circle at 90% 30%,rgba(212,175,55,.10),transparent 35%),
+body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
+background:radial-gradient(circle at 50% -10%,rgba(212,175,55,.30),transparent 45%),
 repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 14px),
-linear-gradient(180deg,#050507,#0b0b10 45%,#050507);
-background-attachment:fixed;
-}
-header{
-padding:44px 16px 30px;
-background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.25));
-border-bottom:2px solid rgba(212,175,55,.65);
-box-shadow:0 18px 45px rgba(0,0,0,.55);
-}
+linear-gradient(180deg,#050505,#0d0c08 45%,#050505);background-attachment:fixed}
+header{padding:44px 16px 28px;background:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,.25));
+border-bottom:2px solid rgba(212,175,55,.7);box-shadow:0 18px 45px rgba(0,0,0,.55)}
 h1,h2{color:#d4af37;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 24px rgba(212,175,55,.35)}
-.box,section{
-max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
+.btn{display:inline-block;background:linear-gradient(180deg,#f3d36b,#d4af37);color:#000;
+padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:900;margin:14px 5px}
+.box{max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
 background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
-border:1px solid rgba(212,175,55,.28);
-box-shadow:0 20px 45px rgba(0,0,0,.45);
-backdrop-filter:blur(8px);
-}
-.btn,button{
-display:inline-block;background:linear-gradient(180deg,#f3d36b,#d4af37);color:#000;
-padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:900;
-margin:10px 5px;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(212,175,55,.25);
-}
-table{width:94%;max-width:760px;margin:20px auto;border-collapse:collapse;overflow:hidden;border-radius:14px;background:rgba(10,10,15,.82)}
+border:1px solid rgba(212,175,55,.30);box-shadow:0 20px 45px rgba(0,0,0,.45)}
+.grid{max-width:900px;margin:20px auto;padding:0 16px;display:grid;gap:16px}
+.card{padding:30px;border-radius:18px;background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.02));
+border:1px dashed rgba(212,175,55,.55)}
+.silueta{font-size:64px}
+.nombre{font-size:36px;font-weight:900;letter-spacing:4px;color:#d4af37}
+table{width:94%;max-width:700px;margin:16px auto;border-collapse:collapse;overflow:hidden;border-radius:14px;background:rgba(10,10,8,.88)}
 th{background:linear-gradient(180deg,#f3d36b,#d4af37);color:#000;padding:13px}
 td{padding:12px;border-bottom:1px solid rgba(255,255,255,.09)}
-tr:hover td{background:rgba(212,175,55,.08)}
-select,input{padding:12px;border-radius:10px;border:1px solid rgba(212,175,55,.5);margin:5px;font-weight:bold;background:#111;color:#fff}
-.bar{height:12px;background:#2a2a33;border-radius:10px;overflow:hidden;margin:6px 0 12px}
-.fill{height:100%;background:linear-gradient(90deg,#9a7b1e,#f3d36b)}
-.row{text-align:left;margin:18px 0}
-a{color:#d4af37}
-img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
-  </style>
-</head><body>
+.ascenso td{background:rgba(212,175,55,.16);font-weight:900}
+p{line-height:1.6;color:#e8e8e8}
+</style>
+</head>
+<body>
+
 <header>
 <img src="1798352218151.png" alt="FMS PY UNDER" style="max-width:320px;width:90%">
-<p style="font-weight:bold">Temporada 1</p>
+<p><b>TEMPORADA 1</b></p>
+<p>La liga de desarrollo. Tres MC, un solo lugar en el playoff de ascenso.</p>
 </header>
 
-<a class="btn" href="https://youtube.com/@fmspyunderground" target="_blank">▶ YouTube</a>
 <a class="btn" href="index.html">← FMS Paraguay</a>
 
-<h2>Tabla de posiciones</h2>
+<h2>👤 Los MC</h2>
+<div class="grid">
+<div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
+<div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
+<div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
+</div>
+
+<div class="box">
+<h2>📊 Tabla de posiciones</h2>
 <table>
-<tr><th>#</th><th>MC</th><th>PTS</th></tr>
-<tr><td>1</td><td>??</td><td>0</td></tr>
-<tr><td>2</td><td>??</td><td>0</td></tr>
-<tr><td>3</td><td>??</td><td>0</td></tr>
-<tr><td>4</td><td>??</td><td>0</td></tr>
-<tr><td>5</td><td>??</td><td>0</td></tr>
-<tr><td>6</td><td>??</td><td>0</td></tr>
-<tr><td>7</td><td>??</td><td>0</td></tr>
-<tr><td>8</td><td>??</td><td>0</td></tr>
+<tr><th>#</th><th>MC</th><th>PTS</th><th>PB</th></tr>
+<tr class="ascenso"><td>1</td><td>???</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>???</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td>???</td><td>0</td><td>0</td></tr>
 </table>
-</body></html>
+<p>🟡 Playoff de ascenso: el primero del UNDER enfrenta al tercero de FMS Paraguay en una sola batalla. El ganador se queda con el lugar en la liga mayor.</p>
+</div>
+
+<div class="box">
+<h2>📅 Calendario</h2>
+<p><b>Jornada 1</b><br>??? vs ??? · ??? vs ??? · ??? vs ???</p>
+<p><b>Playoff de ascenso</b><br>1° del UNDER vs 3° de FMS Paraguay</p>
+<p>Fechas y resultados próximamente.</p>
+</div>
+
+<div class="box">
+<h2>🏆 Palmarés</h2>
+<p>Temporada 1 en curso. El primer campeón del UNDER todavía no tiene nombre.</p>
+</div>
+
+</body>
+</html>
