@@ -208,18 +208,7 @@ background:rgba(255,255,255,.85);
 border:1px solid rgba(20,20,40,.25);
   }
 </style>
-<script>
-const btnTema=document.getElementById("btnTema");
-function aplicarTema(claro){
- document.body.classList.toggle("claro",claro);
- btnTema.textContent=claro?"🌙":"☀️";
- localStorage.setItem("tema",claro?"claro":"oscuro");
-}
-aplicarTema(localStorage.getItem("tema")=="claro");
-btnTema.onclick=function(){
- aplicarTema(!document.body.classList.contains("claro"));
-};
-            </script></head> <button id="btnTema" title="Modo claro / oscuro">☀️</button>
+</head>
 <body>
 
 <header>
