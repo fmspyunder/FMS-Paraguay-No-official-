@@ -162,8 +162,64 @@ background:linear-gradient(180deg,rgba(60,50,0,.85),rgba(20,18,0,.90));
 border:2px solid gold;
 box-shadow:0 0 24px rgba(255,215,0,.30);
 }
+  /* ===== MODO CLARO ===== */
+#btnTema{
+position:fixed;top:14px;left:14px;z-index:99;
+width:52px;height:52px;border-radius:50%;
+border:1px solid rgba(255,255,255,.4);
+background:rgba(10,10,18,.75);color:#fff;
+font-size:24px;cursor:pointer;
+box-shadow:0 8px 22px rgba(0,0,0,.45);
+backdrop-filter:blur(6px);
+transition:transform .15s ease;
+}
+#btnTema:active{transform:scale(.92)}
+body.claro{
+color:#14141c;
+background:
+radial-gradient(circle at 10% -10%,rgba(213,43,30,.28),transparent 45%),
+radial-gradient(circle at 90% -10%,rgba(0,56,168,.30),transparent 45%),
+linear-gradient(180deg,#f4f5fa,#e8eaf4 45%,#f4f5fa) !important;
+}
+body.claro header{
+background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.35));
+}
+body.claro .box,body.claro section{
+background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.65));
+border:1px solid rgba(20,20,40,.14);
+box-shadow:0 20px 45px rgba(30,30,70,.16);
+}
+body.claro td{
+background:rgba(20,20,40,.05);
+border-top:1px solid rgba(20,20,40,.12);
+border-bottom:1px solid rgba(20,20,40,.12);
+}
+body.claro .tarjeta{
+background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(240,241,248,.85));
+border:1px solid rgba(20,20,40,.14);
+box-shadow:0 12px 28px rgba(30,30,70,.14);
+}
+body.claro .tarjeta.oro{
+background:linear-gradient(180deg,#fff8dd,#ffefb0);
+border:2px solid gold;
+}
+body.claro #btnTema{
+background:rgba(255,255,255,.85);
+border:1px solid rgba(20,20,40,.25);
+  }
 </style>
-</head>
+<script>
+const btnTema=document.getElementById("btnTema");
+function aplicarTema(claro){
+ document.body.classList.toggle("claro",claro);
+ btnTema.textContent=claro?"🌙":"☀️";
+ localStorage.setItem("tema",claro?"claro":"oscuro");
+}
+aplicarTema(localStorage.getItem("tema")=="claro");
+btnTema.onclick=function(){
+ aplicarTema(!document.body.classList.contains("claro"));
+};
+            </script></head> <button id="btnTema" title="Modo claro / oscuro">☀️</button>
 <body>
 
 <header>
