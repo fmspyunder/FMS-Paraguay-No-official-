@@ -13,11 +13,10 @@ body{margin:0;padding:20px 16px 44px;font-family:Arial,sans-serif;color:#fff;bac
 h1{margin:8px 0 4px;font-size:36px}
 .sub{opacity:.75;margin:0}
 .perfil{max-width:680px;margin:18px auto;padding:24px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 30px rgba(0,0,0,.4)}
-.aka{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center}
-.aka span{color:#ffe600}
+.aka{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center;color:#ffe600;margin-bottom:10px}
 .fila{display:flex;justify-content:space-between;gap:18px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.12);line-height:1.45}
 .fila:last-child{border-bottom:none}
-.campo{opacity:.7;font-size:14px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.campo{opacity:.7;font-size:14px;text-transform:uppercase;letter-spacing:1px}
 .valor{font-weight:700;text-align:right}
 </style>
 </head>
@@ -29,49 +28,50 @@ h1{margin:8px 0 4px;font-size:36px}
 <p class="sub">Fichas oficiales de FMS Paraguay</p>
 </div>
 
-<div id="lista"></div>
+<div class="perfil">
+<div class="aka">AEFL</div>
+<div class="fila"><div class="campo">Nombre</div><div class="valor">Amilcar</div></div>
+<div class="fila"><div class="campo">A.K.A</div><div class="valor">AEFL</div></div>
+<div class="fila"><div class="campo">Edad</div><div class="valor">14 años</div></div>
+<div class="fila"><div class="campo">Temporada debut</div><div class="valor">Temporada 1</div></div>
+<div class="fila"><div class="campo">Mejor puesto histórico</div><div class="valor">🥉 3° lugar</div></div>
+<div class="fila"><div class="campo">Victorias</div><div class="valor">1</div></div>
+<div class="fila"><div class="campo">Derrotas</div><div class="valor">2</div></div>
+<div class="fila"><div class="campo">PB totales</div><div class="valor">164 PB</div></div>
+<div class="fila"><div class="campo">Mejor batalla</div><div class="valor">Vs T-FABRI · Semifinales T1</div></div>
+<div class="fila"><div class="campo">Rivalidad principal</div><div class="valor">Vs T-FABRI</div></div>
+<div class="fila"><div class="campo">Estilo</div><div class="valor">Flow</div></div>
+</div>
 
-<script>
-const MCS = [
-{
- nombre:"Amilcar",
- aka:"AEFL",
- edad:"14 años",
- debut:"Temporada 1",
- mejorPuesto:"🥉 3° lugar",
- victorias:"1",
- derrotas:"2",
- pb:"164 PB",
- mejorBatalla:"Vs T-FABRI · Semifinales T1",
- rivalidad:"Vs T-FABRI",
- estilo:"Flow"
-},
-{
- nombre:"Manu",
- aka:"MAU",
- edad:"19 años",
- debut:"Temporada 1",
- mejorPuesto:"🏆 Campeón",
- victorias:"3",
- derrotas:"0",
- pb:"110,5 PB",
- mejorBatalla:"Vs T-FABRI · Final T1",
- rivalidad:"Vs T-FABRI",
- estilo:"Punchline y construcción"
-},
-{
- nombre:"Fabricio",
- aka:"T-FABRI",
- edad:"15 años",
- debut:"Temporada 1",
- mejorPuesto:"🥈 Subcampeón",
- victorias:"1",
- derrotas:"2",
- pb:"156 PB",
- mejorBatalla:"Vs AEFL · Semifinales T1",
- rivalidad:"Vs AEFL",
- estilo:"Ingenio"
-}
-];
+<div class="perfil">
+<div class="aka">MAU</div>
+<div class="fila"><div class="campo">Nombre</div><div class="valor">Manu</div></div>
+<div class="fila"><div class="campo">A.K.A</div><div class="valor">MAU</div></div>
+<div class="fila"><div class="campo">Edad</div><div class="valor">19 años</div></div>
+<div class="fila"><div class="campo">Temporada debut</div><div class="valor">Temporada 1</div></div>
+<div class="fila"><div class="campo">Mejor puesto histórico</div><div class="valor">🏆 Campeón</div></div>
+<div class="fila"><div class="campo">Victorias</div><div class="valor">3</div></div>
+<div class="fila"><div class="campo">Derrotas</div><div class="valor">0</div></div>
+<div class="fila"><div class="campo">PB totales</div><div class="valor">110,5 PB</div></div>
+<div class="fila"><div class="campo">Mejor batalla</div><div class="valor">Vs T-FABRI · Final T1</div></div>
+<div class="fila"><div class="campo">Rivalidad principal</div><div class="valor">Vs T-FABRI</div></div>
+<div class="fila"><div class="campo">Estilo</div><div class="valor">Punchline y construcción</div></div>
+</div>
 
-document.getElementById("lista").
+<div class="perfil">
+<div class="aka">T-FABRI</div>
+<div class="fila"><div class="campo">Nombre</div><div class="valor">Fabricio</div></div>
+<div class="fila"><div class="campo">A.K.A</div><div class="valor">T-FABRI</div></div>
+<div class="fila"><div class="campo">Edad</div><div class="valor">15 años</div></div>
+<div class="fila"><div class="campo">Temporada debut</div><div class="valor">Temporada 1</div></div>
+<div class="fila"><div class="campo">Mejor puesto histórico</div><div class="valor">🥈 Subcampeón</div></div>
+<div class="fila"><div class="campo">Victorias</div><div class="valor">1</div></div>
+<div class="fila"><div class="campo">Derrotas</div><div class="valor">2</div></div>
+<div class="fila"><div class="campo">PB totales</div><div class="valor">156 PB</div></div>
+<div class="fila"><div class="campo">Mejor batalla</div><div class="valor">Vs AEFL · Semifinales T1</div></div>
+<div class="fila"><div class="campo">Rivalidad principal</div><div class="valor">Vs AEFL</div></div>
+<div class="fila"><div class="campo">Estilo</div><div class="valor">Ingenio</div></div>
+</div>
+
+</body>
+</html>
