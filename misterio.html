@@ -64,10 +64,9 @@ No es un rumor. Ya firmó.<br>
 
 <div class="pistas">
 <div class="pista bloqueada"><b>🔒 PISTA 1</b><br>Se desbloquea pronto...</div>
-<div class="pista bloqueada"><b>🔒 PISTA 2</b><br>Todavía no.</div>
-<div class="pista bloqueada"><b>🔒 PISTA 3</b><br>La última pista lo deja servido.</div>
+<div class="pista bloqueada"><b>🔒 PISTA 2</b><br>¿Quien sera?.</div>
+<div class="pista bloqueada"><b>🔒 PISTA 3</b><br>La última pista lo cambia todo.</div>
 </div>
-
 <script>
 const FECHA_REVELACION = new Date("2027-01-01T20:00:00");
 function actualizarCuenta(){
@@ -88,6 +87,20 @@ function actualizarCuenta(){
 }
 actualizarCuenta();
 setInterval(actualizarCuenta,1000);
+
+const textosPistas = [
+"Es un amigo cercano de MAU, y ya compitió en freestyle... pero no en esta liga. 🧩🤔",
+"Arrancará en el Under... si llega. 🏆",
+"Su llegada podría cambiar el rol de MAU en la Temporada 2... 👀"
+];
+document.querySelectorAll(".pista").forEach(function(pista,i){
+ if(new Date() >= new Date(pista.dataset.fecha)){
+  pista.classList.remove("bloqueada");
+  pista.querySelector("b").textContent = "🔓 PISTA " + (i+1);
+  pista.querySelector("span").textContent = textosPistas[i];
+ }
+});
 </script>
+
 </body>
 </html>
