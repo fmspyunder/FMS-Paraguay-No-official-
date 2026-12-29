@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfiles MC | FMS Paraguay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 44px;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% -10%,rgba(120,60,255,.4),transparent 55%),#0b0b14;min-height:100vh}
+.volver{display:inline-block;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:700}
+.hero{text-align:center;margin:26px 0 8px}
+.hero .icono{font-size:58px}
+h1{margin:8px 0 4px;font-size:36px}
+.sub{opacity:.75;margin:0}
+.perfil{max-width:680px;margin:18px auto;padding:24px;border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.aka{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center}
+.aka span{color:#ffe600}
+.fila{display:flex;justify-content:space-between;gap:18px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.12);line-height:1.45}
+.fila:last-child{border-bottom:none}
+.campo{opacity:.7;font-size:14px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.valor{font-weight:700;text-align:right}
+</style>
+</head>
+<body>
+<a class="volver" href="index.html">← Volver</a>
+<div class="hero">
+<div class="icono">👤</div>
+<h1>Perfiles MC</h1>
+<p class="sub">Fichas oficiales de FMS Paraguay</p>
+</div>
+
+<div id="lista"></div>
+
+<script>
+const MCS = [
+{
+ nombre:"Amilcar",
+ aka:"AEFL",
+ edad:"14 años",
+ debut:"Temporada 1",
+ mejorPuesto:"🥉 3° lugar",
+ victorias:"1",
+ derrotas:"2",
+ pb:"164 PB",
+ mejorBatalla:"Vs T-FABRI · Semifinales T1",
+ rivalidad:"Vs T-FABRI",
+ estilo:"Flow"
+},
+{
+ nombre:"Manu",
+ aka:"MAU",
+ edad:"19 años",
+ debut:"Temporada 1",
+ mejorPuesto:"🏆 Campeón",
+ victorias:"3",
+ derrotas:"0",
+ pb:"110,5 PB",
+ mejorBatalla:"Vs T-FABRI · Final T1",
+ rivalidad:"Vs T-FABRI",
+ estilo:"Punchline y construcción"
+},
+{
+ nombre:"Fabricio",
+ aka:"T-FABRI",
+ edad:"15 años",
+ debut:"Temporada 1",
+ mejorPuesto:"🥈 Subcampeón",
+ victorias:"1",
+ derrotas:"2",
+ pb:"156 PB",
+ mejorBatalla:"Vs AEFL · Semifinales T1",
+ rivalidad:"Vs AEFL",
+ estilo:"Ingenio"
+}
+];
+
+document.getElementById("lista").
