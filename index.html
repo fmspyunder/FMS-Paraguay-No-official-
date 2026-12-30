@@ -19,7 +19,6 @@ background-attachment:fixed;
 ::-webkit-scrollbar{width:9px}
 ::-webkit-scrollbar-track{background:#0a0a12}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d52b1e,#0038a8);border-radius:99px}
-
 header{
 padding:44px 16px 30px;
 background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.25));
@@ -40,225 +39,42 @@ box-shadow:-14px 0 34px rgba(213,43,30,.14),14px 0 34px rgba(0,56,168,.18),0 20p
 backdrop-filter:blur(8px);
 animation:subir .7s ease-out both;
 }
-section:nth-of-type(2){animation-delay:.12s}
-section:nth-of-type(3){animation-delay:.24s}
-@keyframes subir{
-from{opacity:0;transform:translateY(26px)}
-to{opacity:1;transform:translateY(0)}
-}
-
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 .btn,button{
-position:relative;overflow:hidden;
-display:inline-block;color:#fff;padding:13px 26px;border-radius:999px;
+position:relative;overflow:hidden;display:inline-block;color:#fff;padding:13px 26px;border-radius:999px;
 text-decoration:none;font-weight:900;margin:10px 5px;border:0;cursor:pointer;
 background:linear-gradient(90deg,#d52b1e,#7a1030 50%,#0038a8);
 box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
-transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
 }
-.btn::after{
-content:"";position:absolute;top:0;left:-80%;
-width:50%;height:100%;
-background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
-transform:skewX(-20deg);
-animation:brillo 3.5s ease-in-out infinite;
-}
-@keyframes brillo{
-0%,60%{left:-80%}
-100%{left:130%}
-}
-.btn:hover,button:hover{
-transform:translateY(-2px);
-filter:brightness(1.18);
-box-shadow:0 14px 30px rgba(213,43,30,.35),0 14px 30px rgba(0,56,168,.35);
-}
-.btn:active,button:active{transform:scale(.96)}
-
-table{
-width:94%;max-width:760px;margin:20px auto;
-border-collapse:separate;border-spacing:0 6px;
-}
-th{
-background:linear-gradient(90deg,#d52b1e,#0038a8);
-color:#fff;padding:13px;
-text-transform:uppercase;letter-spacing:2px;
-}
+table{width:94%;max-width:760px;margin:20px auto;border-collapse:separate;border-spacing:0 6px}
+th{background:linear-gradient(90deg,#d52b1e,#0038a8);color:#fff;padding:13px;text-transform:uppercase;letter-spacing:2px}
 th:first-child{border-radius:12px 0 0 12px}
 th:last-child{border-radius:0 12px 12px 0}
-td{
-padding:13px 10px;
-background:rgba(255,255,255,.05);
-border-top:1px solid rgba(255,255,255,.10);
-border-bottom:1px solid rgba(255,255,255,.10);
-backdrop-filter:blur(6px);
-}
-td:first-child{border-radius:12px 0 0 12px;border-left:1px solid rgba(255,255,255,.10);font-weight:900}
-td:last-child{border-radius:0 12px 12px 0;border-right:1px solid rgba(255,255,255,.10);font-weight:900}
-tr{transition:filter .15s ease}
-tr:hover td{filter:brightness(1.4)}
-
-/* ===== PODIO ===== */
-tr.primero td{
-background:linear-gradient(90deg,rgba(213,43,30,.90),rgba(213,43,30,.35));
-border-top:2px solid gold;border-bottom:2px solid gold;
-font-weight:900;font-size:18px;
-box-shadow:0 0 18px rgba(255,215,0,.45);
-}
-tr.primero td:first-child{border-left:2px solid gold}
-tr.primero td:last-child{border-right:2px solid gold}
-
-tr.segundo td{
-background:linear-gradient(90deg,rgba(0,56,168,.95),rgba(0,56,168,.35));
-border-top:2px solid gold;border-bottom:2px solid gold;
-font-weight:900;font-size:18px;
-box-shadow:0 0 18px rgba(255,215,0,.45);
-}
-tr.segundo td:first-child{border-left:2px solid gold}
-tr.segundo td:last-child{border-right:2px solid gold}
-
-tr.tercero td{
-background:linear-gradient(90deg,rgba(110,10,10,.95),rgba(110,10,10,.40));
-border-top:2px solid #5c0606;border-bottom:2px solid #5c0606;
-font-weight:bold;
-box-shadow:0 0 12px rgba(92,6,6,.65);
-}
-tr.tercero td:first-child{border-left:2px solid #5c0606}
-tr.tercero td:last-child{border-right:2px solid #5c0606}
-
-select,input{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:5px;font-weight:bold;background:#10101a;color:#fff}
-.bar{height:12px;background:#2a2a33;border-radius:10px;overflow:hidden;margin:6px 0 12px}
-.fill{height:100%;background:linear-gradient(90deg,#d52b1e,#ff7a6e)}
-.row{text-align:left;margin:18px 0}
+td{padding:13px 10px;background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+td:first-child{border-radius:12px 0 0 12px;font-weight:900}
+td:last-child{border-radius:0 12px 12px 0;font-weight:900}
+tr.primero td{background:linear-gradient(90deg,rgba(213,43,30,.90),rgba(213,43,30,.35));border-top:2px solid gold;border-bottom:2px solid gold;font-weight:900;font-size:18px}
+tr.segundo td{background:linear-gradient(90deg,rgba(0,56,168,.95),rgba(0,56,168,.35));border-top:2px solid gold;border-bottom:2px solid gold;font-weight:900;font-size:18px}
+tr.tercero td{background:linear-gradient(90deg,rgba(110,10,10,.95),rgba(110,10,10,.40));font-weight:bold}
 a{color:#7ea2ff}
 img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
-
-.logo-entrada{
-width:min(320px,80vw);
-animation:entradaLogo 1.1s ease-out both;
-}
-.logo-entrada.under{
-animation:entradaUnder 1.1s ease-out both;
-}
-@keyframes entradaLogo{
-0%{opacity:0;transform:scale(.55) translateY(30px);filter:blur(8px) drop-shadow(0 0 0 rgba(213,43,30,0))}
-60%{opacity:1;transform:scale(1.06) translateY(0);filter:blur(0) drop-shadow(0 0 35px rgba(213,43,30,.75))}
-100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) drop-shadow(0 0 18px rgba(0,56,168,.55))}
-}
-@keyframes entradaUnder{
-0%{opacity:0;transform:scale(.55) translateY(-30px) rotate(-4deg);filter:blur(8px) drop-shadow(0 0 0 rgba(0,56,168,0))}
-60%{opacity:1;transform:scale(1.06) translateY(0) rotate(2deg);filter:blur(0) drop-shadow(0 0 35px rgba(0,56,168,.75))}
-100%{opacity:1;transform:scale(1) translateY(0) rotate(0deg);filter:blur(0) drop-shadow(0 0 18px rgba(213,43,30,.55))}
-}
-
-.tarjeta{
-background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-border:1px solid rgba(255,255,255,.14);
-border-radius:12px;padding:16px;
-box-shadow:0 12px 28px rgba(0,0,0,.40);
-transition:transform .15s ease,filter .15s ease;
-}
-.tarjeta:hover{transform:translateY(-2px);filter:brightness(1.25)}
-.tarjeta.oro{
-background:linear-gradient(180deg,rgba(60,50,0,.85),rgba(20,18,0,.90));
-border:2px solid gold;
-box-shadow:0 0 24px rgba(255,215,0,.30);
-}
-  /* ===== MODO CLARO ===== */
-#btnTema{
-position:fixed;top:14px;left:14px;z-index:99;
-width:52px;height:52px;border-radius:50%;
-border:1px solid rgba(255,255,255,.4);
-background:rgba(10,10,18,.75);color:#fff;
-font-size:24px;cursor:pointer;
-box-shadow:0 8px 22px rgba(0,0,0,.45);
-backdrop-filter:blur(6px);
-transition:transform .15s ease;
-}
-#btnTema:active{transform:scale(.92)}
-body.claro{
-color:#14141c;
-background:
-radial-gradient(circle at 10% -10%,rgba(213,43,30,.28),transparent 45%),
-radial-gradient(circle at 90% -10%,rgba(0,56,168,.30),transparent 45%),
-linear-gradient(180deg,#f4f5fa,#e8eaf4 45%,#f4f5fa) !important;
-}
-body.claro header{
-background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.35));
-}
-body.claro .box,body.claro section{
-background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.65));
-border:1px solid rgba(20,20,40,.14);
-box-shadow:0 20px 45px rgba(30,30,70,.16);
-}
-body.claro td{
-background:rgba(20,20,40,.05);
-border-top:1px solid rgba(20,20,40,.12);
-border-bottom:1px solid rgba(20,20,40,.12);
-}
-body.claro .tarjeta{
-background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(240,241,248,.85));
-border:1px solid rgba(20,20,40,.14);
-box-shadow:0 12px 28px rgba(30,30,70,.14);
-}
-body.claro .tarjeta.oro{
-background:linear-gradient(180deg,#fff8dd,#ffefb0);
-border:2px solid gold;
-}
-body.claro #btnTema{
-background:rgba(255,255,255,.85);
-border:1px solid rgba(20,20,40,.25);
-  }
-  /* ===== CAMPEÓN Y MVP DORADOS, RESTO ROJO Y AZUL ===== */
-.premio{
-border:2px solid transparent;
-background:
-linear-gradient(160deg,#14141f,#0b0b13) padding-box,
-linear-gradient(90deg,#d52b1e,#7b2ff7,#0038a8) border-box;
-}
-.premio .categoria{color:#fff}
-.premio.grande,
-.premio:nth-child(2){
-border:3px solid #ffe600;
-background:linear-gradient(160deg,rgba(90,75,0,.55),rgba(35,30,0,.65));
-box-shadow:0 0 34px rgba(255,230,0,.28);
-}
-.premio.grande .categoria,
-.premio:nth-child(2) .categoria{color:#ffe600;opacity:1}
-.premio:nth-child(2) .icono{font-size:44px}
-.premio:nth-child(2) .ganador{font-size:38px}
-body.claro .premio{
-background:
-linear-gradient(160deg,#ffffff,#f2f4ff) padding-box,
-linear-gradient(90deg,#d52b1e,#7b2ff7,#0038a8) border-box;
-}
-body.claro .premio.grande,
-body.claro .premio:nth-child(2){
-background:linear-gradient(160deg,#fff6bf,#ffedb0);
-border:3px solid #d9b800;
-}
-body.claro .premio.grande .categoria,
-body.claro .premio:nth-child(2) .categoria{color:#8a6d00}
-</style>
-  <style>
-.menu-nuevo{
-max-width:760px;margin:22px auto;padding:0 14px;
-display:grid;grid-template-columns:1fr 1fr;gap:14px;
-}
-.boton-nuevo{
-display:flex;flex-direction:column;align-items:center;gap:6px;
-padding:22px 10px;border-radius:20px;text-decoration:none;color:#fff;
-font-weight:900;font-size:17px;text-align:center;
-border:1px solid rgba(255,255,255,.18);
-box-shadow:0 10px 24px rgba(0,0,0,.35);
-transition:transform .15s ease;
-}
-.boton-nuevo:active{transform:scale(.96)}
+.logo-entrada{width:min(320px,80vw);animation:entradaLogo 1.1s ease-out both}
+@keyframes entradaLogo{0%{opacity:0;transform:scale(.55) translateY(30px)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.tarjeta{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.40)}
+.tarjeta.oro{background:linear-gradient(180deg,rgba(60,50,0,.85),rgba(20,18,0,.90));border:2px solid gold}
+.premio{border:2px solid transparent;background:linear-gradient(160deg,#14141f,#0b0b13) padding-box,linear-gradient(90deg,#d52b1e,#7b2ff7,#0038a8) border-box;border-radius:12px;padding:16px;margin:12px 0}
+.premio.grande{border:3px solid #ffe600;background:linear-gradient(160deg,rgba(90,75,0,.55),rgba(35,30,0,.65))}
+.menu-nuevo{max-width:760px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.boton-nuevo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border-radius:20px;text-decoration:none;color:#fff;font-weight:900;font-size:17px;text-align:center;border:1px solid rgba(255,255,255,.18)}
 .boton-nuevo .icono{font-size:34px;line-height:1}
 .boton-nuevo .desc{font-size:12px;font-weight:400;opacity:.8}
 .boton-nuevo.rojo{background:linear-gradient(145deg,#e63a2e,#8f130c)}
 .boton-nuevo.azul{background:linear-gradient(145deg,#1450c8,#071f52)}
 .boton-nuevo.amarillo{background:linear-gradient(145deg,#ffe600,#c79a00);color:#111;grid-column:1/-1}
-.boton-nuevo.amarillo .desc{opacity:.7}
-  </style>
+.noticia-nueva{text-align:left;line-height:1.65}
+.noticia-nueva p{margin:0 0 12px}
+.noticia-nueva b{color:#ffe600}
+</style>
 </head>
 <body>
 
@@ -267,45 +83,38 @@ transition:transform .15s ease;
 <p style="font-weight:bold;letter-spacing:3px;text-transform:uppercase;opacity:.9">Temporada 2</p>
 </header>
 
+<section class="noticia-nueva">
+<h2 style="text-align:center">🚨 TRIPLE BOMBAZO EN LA FMS: TOTO, JUANPI Y JUAN DANIEL LLEGAN A LA T2</h2>
+<p>La Temporada 2 se viene con todo. La liga pasa de 3 a <b>6 MCs</b> y oficializa tres fichajes que cambian por completo el panorama.</p>
+<p>El anuncio más fuerte es el de <b>Toto</b>, hermano de <b>T-FABRI</b>, que se suma a la FMS y crea el duelo más esperado de la temporada: <b>el Derby de Hermanos</b>. ¿Podrá Toto superar a su hermano o T-FABRI defenderá el honor de la familia?</p>
+<p>También se confirma la llegada de <b>Juanpi</b>, el primero de los nuevos en cerrar su incorporación, listo para dar la sorpresa en su debut.</p>
+<p>Y como último fichaje, <b>Juan Daniel</b> se une a la liga, dando nacimiento a otro clásico instantáneo: <b>el Clásico de los Juanes</b>, Juanpi vs Juan Daniel.</p>
+<p>La T2 queda conformada por <b>MAU, T-FABRI, AEFL, Toto, Juanpi y Juan Daniel</b>.</p>
+<p>Tres nuevos, dos clásicos y una sola pregunta: ¿quién se queda con la Temporada 2?</p>
+<p style="text-align:center"><b>Bienvenidos a la FMS. Que empiece el show.</b> 🔥</p>
+</section>
+
 <section>
 <h2>Tabla de posiciones</h2>
 <table>
 <tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th></tr>
 <tr class="primero"><td>1</td><td>AEFL</td><td>0</td><td>0</td></tr>
-<tr class="segundo"><td>2</td><td>T-FABRI</td><td>0</td><td>0</td></tr>
-<tr class="tercero"><td>3</td><td>??</td><td>0</td><td>0</td></tr>
+<tr class="segundo"><td>2</td><td>JUANPI</td><td>0</td><td>0</td></tr>
+<tr class="tercero"><td>3</td><td>DANIEL</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>T-FABRI</td><td>0</td><td>0</td></tr>
 </table>
 <br>
 <a class="btn" href="https://youtube.com/@fmsparaguay" target="_blank">▶ YouTube</a>
 <a class="btn" href="entrenamiento.html">🎤 Modo Entrenamiento</a>
 <a class="btn" href="vs.html">⚔️ VS y Predicciones</a>
 <a class="btn" href="staff.html">✍🏻 Staff Oficial</a>
-  <a class="boton-nuevo" href="perfiles.html" style="background:linear-gradient(145deg,#7b3cff,#2a0a5e);grid-column:1/-1">
-<span class="icono">👤</span>Perfiles de MC
-<span class="desc">Stats, logros y frases de cada MC</span>
-  </a>
-  <div class="menu-nuevo">
-<a class="boton-nuevo" href="noticias.html" style="background:linear-gradient(145deg,#ff8c00,#8f4a00);grid-column:1/-1">
-<span class="icono">📰</span>Noticias
-<span class="desc">Bombas, datos y novedades de la liga</span>
-</a>
-<a class="boton-nuevo rojo" href="guia-mc.html">
-<span class="icono">🎤</span>Guía - MC
-<span class="desc">Cómo competir en la liga</span>
-</a>
-
-<a class="boton-nuevo azul" href="guia-jurado.html">
-<span class="icono">⚖️</span>Guía - Jurado
-<span class="desc">Cómo votar cada patrón</span>
-</a>
-
-<a class="boton-nuevo amarillo" href="reglas.html">
-<span class="icono">📜</span>Reglas
-<span class="desc">El reglamento oficial de FMS Paraguay</span>
-</a>
-
-  </div>
-
+<div class="menu-nuevo">
+<a class="boton-nuevo" href="perfiles.html" style="background:linear-gradient(145deg,#7b3cff,#2a0a5e);grid-column:1/-1"><span class="icono">👤</span>Perfiles de MC<span class="desc">Stats, logros y frases de cada MC</span></a>
+<a class="boton-nuevo" href="noticias.html" style="background:linear-gradient(145deg,#ff8c00,#8f4a00);grid-column:1/-1"><span class="icono">📰</span>Noticias<span class="desc">Bombas, datos y novedades de la liga</span></a>
+<a class="boton-nuevo rojo" href="guia-mc.html"><span class="icono">🎤</span>Guía - MC<span class="desc">Cómo competir en la liga</span></a>
+<a class="boton-nuevo azul" href="guia-jurado.html"><span class="icono">⚖️</span>Guía - Jurado<span class="desc">Cómo votar cada patrón</span></a>
+<a class="boton-nuevo amarillo" href="reglas.html"><span class="icono">📜</span>Reglas<span class="desc">El reglamento oficial de FMS Paraguay</span></a>
+</div>
 </section>
 
 <a class="btn" href="under.html">FMS PY UNDER →</a>
@@ -319,8 +128,7 @@ transition:transform .15s ease;
 <div class="tarjeta oro" style="padding:28px 20px">
 <h2 style="margin:0">🎤 CAPTACIONES ABIERTAS</h2>
 <h3>Temporada 2 · FMS Paraguay</h3>
-<p>¿Querés competir contra los mejores?<br>
-Buscamos MC para la nueva temporada.</p>
+<p>¿Querés competir contra los mejores?<br>Buscamos MC para la nueva temporada.</p>
 <div style="text-align:left;max-width:420px;margin:20px auto;line-height:1.8">
 ✅ Mandanos un video freestyle de 1 minuto<br>
 ✅ A.K.A<br>
@@ -333,122 +141,41 @@ Buscamos MC para la nueva temporada.</p>
 
 <h2 style="margin-top:40px">📜 Temporada 1</h2>
 <p>Así se definió la primera temporada de FMS Paraguay.</p>
-
 <div style="margin:20px auto;max-width:700px">
-<img src="1798435924925.png" alt="MAU campeón Temporada 1" style="width:100%;border-radius:16px;border:2px solid gold;display:block;box-shadow:0 0 28px rgba(255,215,0,.35)">
+<img src="1798435924925.png" alt="MAU campeón Temporada 1" style="width:100%;border-radius:16px;border:2px solid gold;display:block">
 <p style="margin-top:10px;font-weight:bold">👑 MAU · Campeón Temporada 1</p>
 </div>
 
 <h3 style="margin-top:24px">Liguilla</h3>
 <div style="display:grid;gap:12px;margin-top:12px">
-<div class="tarjeta">
-<b>AEFL 35 PTS</b> - <b>T-FABRI 35 PTS</b> (Réplica)<br>
-✅ Gana AEFL
-</div>
-<div class="tarjeta">
-<b>AEFL 24 PTS</b> - <b>MAU 25 PTS</b><br>
-✅ Gana MAU
-</div>
-<div class="tarjeta">
-<b>T-FABRI 20 PTS</b> - <b>MAU 27,5 PTS</b><br>
-✅ Gana MAU
-</div>
+<div class="tarjeta"><b>AEFL 35 PTS</b> - <b>T-FABRI 35 PTS</b> (Réplica)<br>✅ Gana AEFL</div>
+<div class="tarjeta"><b>AEFL 24 PTS</b> - <b>MAU 25 PTS</b><br>✅ Gana MAU</div>
+<div class="tarjeta"><b>T-FABRI 20 PTS</b> - <b>MAU 27,5 PTS</b><br>✅ Gana MAU</div>
 </div>
 
 <h3 style="margin-top:28px">Play-Offs</h3>
 <div style="display:grid;gap:12px;margin-top:12px">
-<div class="tarjeta">
-<b>Semifinal</b><br>
-AEFL 84 PTS - <b>T-FABRI 85 PTS</b><br>
-✅ Gana T-FABRI
+<div class="tarjeta"><b>Semifinal</b><br>AEFL 84 PTS - <b>T-FABRI 85 PTS</b><br>✅ Gana T-FABRI</div>
+<div class="tarjeta oro" style="padding:20px"><b>🏆 FINAL</b><br><br><span style="font-size:22px"><b>MAU 75,5 PTS</b> - T-FABRI 74 PTS</span><br><br><span style="font-size:26px">👑 CAMPEÓN MAUUUUUUU</span></div>
 </div>
-<div class="tarjeta oro" style="padding:20px">
-<b>🏆 FINAL</b><br><br>
-<span style="font-size:22px"><b>MAU 75,5 PTS</b> - T-FABRI 74 PTS</span><br><br>
-<span style="font-size:26px">👑 CAMPEÓN MAUUUUUUU</span>
-</div>
-</div>
+
 <div class="box">
 <h2>🏆 Palmarés · Temporada 1</h2>
 <p>Los premios oficiales de la primera temporada de FMS Paraguay.</p>
-<div class="premios">
-
-<div class="premio grande">
-<div class="icono">👑</div>
-<div class="categoria">Campeón</div>
-<div class="ganador">MAU</div>
-<div class="detalle">👑 El Campeón de FMS Paraguay T1 👑</div>
+<div class="premio grande"><div>👑</div><div>Campeón</div><div><b>MAU</b></div><div>👑 El Campeón de FMS Paraguay T1 👑</div></div>
+<div class="premio"><div>⭐</div><div>MVP</div><div><b>MAU</b></div><div>El MC con más regularidad en la liga ✅</div></div>
+<div class="premio"><div>🎤</div><div>Mejor MC</div><div><b>AEFL</b></div><div>Funciona por PB, y el mejor de la temporada por puntos de batalla fue AEFL 🎤🎵</div></div>
+<div class="premio"><div>🌊</div><div>Mejor Flow</div><div><b>AEFL</b></div><div>Los flows que tira AEFL no se pueden replicar 🎤🎵</div></div>
+<div class="premio"><div>🥊</div><div>Mejor Punchline</div><div><b>T-FABRI</b></div><div>Remates para cerrar una barra que duelen 👊</div></div>
+<div class="premio"><div>↩️</div><div>Mejor Respuesta</div><div><b>T-FABRI</b></div><div>Respuestas que la mayoría de las veces le salen bien 🎤👊</div></div>
+<div class="premio"><div>⏱️</div><div>Mejor Minuto</div><div><b>AEFL y T-FABRI</b></div><div>Los dos minutos que tiraron estos monstruos en su semifinal fue algo histórico</div></div>
+<div class="premio"><div>🔥</div><div>Mejor Réplica</div><div><b>AEFL vs T-FABRI</b></div><div>J2 · Liguilla. Fue la única réplica, pero sin embargo fue una muy buena réplica</div></div>
+<div class="premio"><div>💎</div><div>MC Revelación</div><div><b>T-FABRI</b></div><div>La remontada que pegó, de último en la liguilla a subcampeón, es algo a valorar</div></div>
+<div class="premio grande"><div>⚔️</div><div>Mejor Batalla</div><div><b>AEFL 84 - 85 T-FABRI</b></div><div>Play-Offs · Semifinales. Una batalla épica e inolvidable para la liga</div></div>
 </div>
 
-<div class="premio">
-<div class="icono">⭐</div>
-<div class="categoria">MVP</div>
-<div class="ganador">MAU</div>
-<div class="detalle">El MC con más regularidad en la liga ✅</div>
-</div>
+<p style="margin:22px 0"><a href="misterio.html" style="display:inline-block;padding:16px 34px;border-radius:14px;background:#000;color:#fff;border:2px dashed rgba(255,255,255,.6);font-weight:900;font-size:22px;letter-spacing:4px;text-decoration:none">???</a></p>
 
-<div class="premio">
-<div class="icono">🎤</div>
-<div class="categoria">Mejor MC</div>
-<div class="ganador">AEFL</div>
-<div class="detalle">Funciona por PB, y el mejor de la temporada por puntos de batalla fue AEFL 🎤🎵</div>
-</div>
-
-<div class="premio">
-<div class="icono">🌊</div>
-<div class="categoria">Mejor Flow</div>
-<div class="ganador">AEFL</div>
-<div class="detalle">Los flows que tira AEFL no se pueden replicar 🎤🎵</div>
-</div>
-
-<div class="premio">
-<div class="icono">🥊</div>
-<div class="categoria">Mejor Punchline</div>
-<div class="ganador">T-FABRI</div>
-<div class="detalle">Remates para cerrar una barra que duelen 👊</div>
-</div>
-
-<div class="premio">
-<div class="icono">↩️</div>
-<div class="categoria">Mejor Respuesta</div>
-<div class="ganador">T-FABRI</div>
-<div class="detalle">Respuestas que la mayoría de las veces le salen bien 🎤👊</div>
-</div>
-
-<div class="premio">
-<div class="icono">⏱️</div>
-<div class="categoria">Mejor Minuto</div>
-<div class="ganador">AEFL y T-FABRI</div>
-<div class="detalle">Los dos minutos que tiraron estos monstruos en su semifinal fue algo histórico</div>
-</div>
-
-<div class="premio">
-<div class="icono">🔥</div>
-<div class="categoria">Mejor Réplica</div>
-<div class="ganador">AEFL vs T-FABRI</div>
-<div class="detalle">J2 · Liguilla. Fue la única réplica, pero sin embargo fue una muy buena réplica</div>
-</div>
-
-<div class="premio">
-<div class="icono">💎</div>
-<div class="categoria">MC Revelación</div>
-<div class="ganador">T-FABRI</div>
-<div class="detalle">La remontada que pegó, de último en la liguilla a subcampeón, es algo a valorar</div>
-</div>
-
-<div class="premio grande">
-<div class="icono">⚔️</div>
-<div class="categoria">Mejor Batalla</div>
-<div class="ganador">AEFL 84 - 85 T-FABRI</div>
-<div class="detalle">Play-Offs · Semifinales. Una batalla épica e inolvidable para la liga</div>
-</div>
-
-</div>
-</div>
-
-  <p style="margin:22px 0">
-<a href="misterio.html" style="display:inline-block;padding:16px 34px;border-radius:14px;background:#000;color:#fff;border:2px dashed rgba(255,255,255,.6);font-weight:900;font-size:22px;letter-spacing:4px;text-decoration:none">???</a>
-  </p>
 <h2 style="margin-top:40px">⏳ Temporada 2</h2>
 <div class="tarjeta" style="border:1px dashed rgba(255,255,255,.4);padding:24px">
 <h3>PRÓXIMAMENTE...</h3>
