@@ -43,11 +43,11 @@ a{color:#7ea2ff}
 <div class="box">
 <p>Elegí a qué MC querés comparar:</p>
 <select id="a" onchange="comparar()">
-<option>AEFL</option><option>JUANPI</option><option>DANII</option><option>T-FABRI</option>
+<option>AEFL</option><option>JUANPI</option><option>DANII</option><option>T-FABRI</option><option>MAU 👑</option>
 </select>
 <b>VS</b>
 <select id="b" onchange="comparar()">
-<option>AEFL</option><option>JUANPI</option><option>DANII</option><option selected>T-FABRI</option>
+<option>AEFL</option><option>JUANPI</option><option>DANII</option><option selected>T-FABRI</option><option>MAU 👑</option>
 </select>
 <div id="vs"></div>
 </div>
@@ -86,8 +86,8 @@ a{color:#7ea2ff}
 <div class="box"><table id="rank"></table></div>
 
 <script>
-const MC={"AEFL":{pb:164,titulos:0},"JUANPI":{pb:0,titulos:0},"DANII":{pb:0,titulos:0},"T-FABRI":{pb:152,titulos:0}};
-const H2H={"T-FABRI|JUANPI":[1,0],"DANII|T-FABRI":[1,0],"T-FABRI|AEFL":[1,1]};
+const MC={"AEFL":{pb:164,titulos:0},"JUANPI":{pb:0,titulos:0},"DANII":{pb:0,titulos:0},"T-FABRI":{pb:152,titulos:0},"MAU 👑":{pb:110.5,titulos:1}};
+const H2H={"T-FABRI|JUANPI":[1,0],"DANII|T-FABRI":[1,0],"T-FABRI|AEFL":[1,1],"MAU 👑|T-FABRI":[2,0],"MAU 👑|AEFL":[1,0]};
 const PB={
 1:[["AEFL",164,"linear-gradient(180deg,#4d7cff,#0038a8)"],["T-FABRI",152,"linear-gradient(180deg,#fff,#999)"],["MAU 🏆",110.5,"linear-gradient(180deg,#ff7a6e,#d52b1e)"]],
 2:[["AEFL",0,"linear-gradient(180deg,#ff7a6e,#d52b1e)"],["JUANPI",0,"linear-gradient(180deg,#4d7cff,#0038a8)"],["DANII",0,"linear-gradient(180deg,#ff7a96,#c21847)"],["T-FABRI",0,"linear-gradient(180deg,#8f0000,#3d0000)"]]};
