@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VS y Predicciones UNDER | FMS Paraguay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh;
+background:radial-gradient(circle at 15% -10%,rgba(213,43,30,.40),transparent 45%),
+radial-gradient(circle at 85% -10%,rgba(0,56,168,.45),transparent 45%),
+repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 14px),
+linear-gradient(180deg,#050507,#0a0a12 45%,#050507);background-attachment:fixed}
+h1,h2{letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.box{max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
+background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+border:1px solid rgba(255,255,255,.16);
+box-shadow:-14px 0 34px rgba(213,43,30,.14),14px 0 34px rgba(0,56,168,.18)}
+select,input,button{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:5px;font-weight:bold;background:#10101a;color:#fff}
+button{background:linear-gradient(90deg,#d52b1e,#0038a8);border:0;cursor:pointer}
+.bar{height:14px;background:#2a2a33;border-radius:10px;overflow:hidden;margin:6px 0 12px}
+.fillR{height:100%;background:linear-gradient(90deg,#d52b1e,#ff7a6e)}
+.fillB{height:100%;background:linear-gradient(90deg,#0038a8,#4d7cff)}
+.row{text-align:left;margin:20px 0}
+.veredicto{padding:18px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);line-height:1.6}
+table{width:100%;border-collapse:collapse}
+th{background:linear-gradient(90deg,#d52b1e,#0038a8);padding:12px}
+td{padding:11px;border-bottom:1px solid rgba(255,255,255,.09)}
+a{color:#7ea2ff}
+.grafico{display:flex;align-items:flex-end;justify-content:center;gap:34px;height:280px;padding-top:20px}
+.columna{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.columna .valor{font-weight:900;margin-bottom:8px}
+.columna .barra{width:64px;border-radius:12px 12px 0 0}
+.columna .nombre{margin-top:10px;font-weight:900}
+</style>
+</head>
+<body>
+
+<h1>⚔️ Comparador VS UNDER</h1>
+<a href="under.html">← Volver al UNDER</a>
+
+<div class="box">
+<p>Elegí a qué MC querés comparar:</p>
+<select id="a" onchange="comparar()">
+<option>ARTURO</option><option>??? 1</option><option>??? 2</option>
+</select>
+<b>VS</b>
+<select id="b" onchange="comparar()">
+<option>ARTURO</option><option selected>??? 1</option><option>??? 2</option>
+</select>
+<div id="vs"></div>
+</div>
+
+<div class="box">
+<h2>📈 Gráfico de PB · UNDER</h2>
+<div id="graf"></div>
+</div>
+
+<h2>🔮 Predicción UNDER</h2>
+<div class="box">
+<div style="text-align:left;max-width:500px;margin:0 auto 20px;line-height:1.9;font-weight:bold">
+🏆 1° Campeón: ascenso directo a Primera<br>
+⚔️ 2° Subcampeón: playoff de ascenso contra el 3° de Primera<br>
+🥉 3° Tercero: se queda en el UNDER
+</div>
+
+<input id="nombre" placeholder="Tu nombre o @">
+
+<p>🏆 Campeón UNDER, ascenso directo · 10 pts</p>
+<select id="campeon"><option>ARTURO</option><option>??? 1</option><option>??? 2</option></select>
+
+<p>⬆️ Asciende a Primera · 10 pts</p>
+<select id="ascenso"><option>ARTURO</option><option>??? 1</option><option>??? 2</option></select>
+
+<p>🥈 Subcampeón, va al playoff de ascenso · 5 pts</p>
+<select id="sub"><option>ARTURO</option><option selected>??? 1</option><option>??? 2</option></select>
+
+<p>🥉 Tercero, se queda en el UNDER · 5 pts</p>
+<select id="tercero"><option>ARTURO</option><option>??? 1</option><option selected>??? 2</option></select>
+
+<p>⭐ MVP de la Jornada · 5 pts</p>
+<select id="mvp"><option>ARTURO</option><option>??? 1</option><option>??? 2</option></select>
+
+<br><button onclick="guardar()">Guardar predicción</button>
+<p id="msg"></p>
+</div>
+
+<h2>🏆 Ranking de fans UNDER</h2>
+<div class="box"><table id="rank"></table></div>
+
+<script>
+const MC={"ARTURO":{pb:0,titulos:0},"??? 1":{pb:0,titulos:0},"??? 2":{pb:0,titulos:0}};
+const H2H={};
+const PB=[["ARTURO",0,"linear-gradient(180deg,#ff7a6e,#d52b1e)"],["??? 1",0,"linear-gradient(180deg,#fff,#999)"],["??? 2",0,"linear-gradient(180deg,#4d7cff,#0038a8)"]];
+const resultados={campeon:"",ascenso:"",sub:"",tercero:"",mvp:""};
+const fmt=n=>String(n).replace(".",",");
+
+function grafico(){
+ const max=Math.max(...PB.map(d=>d[1]),1);
+ graf.innerHTML=`<p>Puntos de Batalla · FMS PY UNDER</p><div class="grafico">`+
+ PB.map(d=>`<div class="columna"><div class="valor">${fmt(d[1])}</div>
+ <div class="barra" style="height:${Math.max(d[1]/max*210,6)}px;background:${d[2]}"></div>
+ <div class="nombre">${d[0]}</div></div>`).join("")+"</div>"+
+ "<p>UNDER por jugar: compiten ARTURO, ??? y ???. El gráfico se actualiza jornada a jornada.</p>";
+}
+grafico();
+
+function directos(x,y){
+ if(H2H[x+"|"+y])return H2H[x+"|"+y];
+ if(H2H[y+"|"+x])return H2H[y+"|"+x].slice().reverse();
+ return [0,0];
+}
+function comparar(){
+ const A=a.value,B=b.value,x=MC[A],y=MC[B],h=directos(A,B),max=Math.max(x.pb,y.pb,1);
+ const liderPB=x.pb==y.pb?"Están empatados en PB":(x.pb>y.pb?A:B)+" lidera en PB por "+fmt(Math.abs(x.pb-y.pb));
+ const liderH=h[0]==h[1]?(h[0]==0?"Todavía no se enfrentaron":"El historial directo está empatado"):(h[0]>h[1]?A:B)+" domina el historial directo";
+ const liderT=x.titulos==y.titulos?"Ninguno saca ventaja en títulos":(x.titulos>y.titulos?A:B)+" es el que tiene el título";
+ vs.innerHTML=`<h3>${A} ⚔️ ${B}</h3>
+ <div class="row"><b>Puntos de Batalla</b><br><br>
+ 🔴 ${A}: ${fmt(x.pb)} PB<div class="bar"><div class="fillR" style="width:${x.pb/max*100}%"></div></div>
+ 🔵 ${B}: ${fmt(y.pb)} PB<div class="bar"><div class="fillB" style="width:${y.pb/max*100}%"></div></div></div>
+ <div class="row"><b>Enfrentamientos directos</b><h2 style="text-align:center">${h[0]} - ${h[1]}</h2></div>
+ <div class="row"><b>Títulos UNDER</b><br><br>${A}: ${"🏆".repeat(x.titulos)||"—"} ${x.titulos}<br>${B}: ${"🏆".repeat(y.titulos)||"—"} ${y.titulos}</div>
+ <div class="veredicto"><b>📌 Lectura del cruce</b><br>${liderPB}. ${liderH}. ${liderT}.</div>`;
+}
+comparar();
+
+function guardar(){
+ if(!nombre.value)return alert("Poné tu nombre");
+ if(new Set([campeon.value,sub.value,tercero.value]).size<3)
+  return alert("Campeón, subcampeón y tercero tienen que ser MC distintos");
+ let f=JSON.parse(localStorage.fansUnder||"[]");
+ f.push({n:nombre.value,c:campeon.value,as:ascenso.value,s:sub.value,t:tercero.value,m:mvp.value});
+ localStorage.fansUnder=JSON.stringify(f);
+ msg.textContent="✅ Predicción guardada.";
+ mostrar();
+}
+function mostrar(){
+ let f=JSON.parse(localStorage.fansUnder||"[]");
+ f.forEach(v=>v.pts=(v.c==resultados.campeon?10:0)+(v.as==resultados.ascenso?10:0)+(v.s==resultados.sub?5:0)+(v.t==resultados.tercero?5:0)+(v.m==resultados.mvp?5:0));
+ f.sort((x,y)=>y.pts-x.pts);
+ rank.innerHTML="<tr><th>#</th><th>Fan</th><th>🏆</th><th>⬆️</th><th>🥈⚔️</th><th>🥉</th><th>⭐ MVP</th><th>PTS</th></tr>"+
+ f.map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.c}</td><td>${v.as}</td><td>${v.s}</td><td>${v.t}</td><td>${v.m}</td><td>${v.pts}</td></tr>`).join("");
+}
+mostrar();
+</script>
+</body>
+</html>
