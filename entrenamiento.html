@@ -38,7 +38,7 @@ audio{width:100%;margin-top:16px}
 <audio id="audio" controls></audio>
 </div>
 <script>
-const INICIO_BEAT = 20;
+const INICIO_FIJO = 20;
 const TOTAL_BEATS = 20;
 const beats = [];
 for(let i = 1; i <= TOTAL_BEATS; i++){
@@ -54,14 +54,14 @@ const formatos = {
  replica:{nombre:"Réplica 4x4",duracion:96,desc:"El rival te ataca y tenés 12 segundos para responder en 4x4. 50 ataques distintos."}
 };
 const palabras = "Paraguay|Campeón|Barrio|Micrófono|Presión|Leyenda|Batalla|Corona|Escenario|Rival|Victoria|Derrota|Sueño|Calle|Respeto|Miedo|Gloria|Final|Playoff|Host|Jurado|Público|Temporada|Revancha|Asunción|Tereré|Guaraní|Bandera|Himno|Estadio|Fútbol|Gol|Cancha|Equipo|Capitán|Trofeo|Medalla|Oro|Plata|Bronce|Fuego|Hielo|Trueno|Relámpago|Tormenta|Viento|Lluvia|Sol|Luna|Estrella|Cielo|Tierra|Río|Mar|Montaña|Selva|Desierto|Ciudad|Pueblo|Escuela|Libro|Examen|Profesor|Alumno|Amigo|Familia|Madre|Padre|Hermano|Hijo|Abuelo|Infancia|Recuerdo|Futuro|Pasado|Destino|Suerte|Azar|Juego|Carta|Dado|Ruleta|Dinero|Precio|Deuda|Trabajo|Jefe|Oficina|Fábrica|Campo|Cosecha|Semilla|Árbol|Flor|Fruta|Comida|Hambre|Sed|Fiesta|Música|Guitarra|Tambor|Baile|Canción|Voz|Silencio|Grito|Risa|Llanto|Amor|Odio|Rabia|Paz|Guerra|Soldado|Rey|Reina|Príncipe|Castillo|Espada|Escudo|Dragón|Héroe|Villano|Monstruo|Fantasma|Magia|Hechizo|Tesoro|Mapa|Viaje|Camino|Puente|Puerta|Llave|Secreto|Mentira|Verdad|Promesa|Juramento|Traición|Venganza|Perdón|Justicia|Libertad|Cadena|Prisión|Espejo|Sombra|Luz|Oscuridad|Esquina|Semáforo|Colectivo|Moto|Auto|Avión|Barco|Tren|Reloj|Tiempo|Edad|Juventud|Vejez|Vida|Muerte|Nacimiento|Cumpleaños|Regalo|Sorpresa|Error|Fracaso|Éxito|Meta|Objetivo|Desafío|Récord|Historia|Nombre|Apellido|Foto|Video|Pantalla|Celular|Internet|Fama|Seguidores|Contrato|Firma|Regreso|Despedida|Bienvenida|Abrazo|Beso|Mirada|Sonrisa|Lágrima|Corazón|Sangre|Hueso|Piel|Ojos|Manos|Pies|Cabeza|Cerebro|Idea|Palabra|Rima|Verso|Flow|Beat|Ritmo|Compás|Punchline|Respuesta|Argumento|Debate|Opinión|Crítica|Elogio|Insulto|Broma|Chiste|Seriedad|Actitud|Estilo|Moda|Ropa|Zapatillas|Gorra|Anillo|Tatuaje|Pombero|Chipá".split("|");
- const temas = "La escuela|El fútbol|Ser campeón|El barrio|La fama|Perder y volver|Tu rival|El futuro|La presión|Representar a Paraguay|La infancia|El primer amor|La traición de un amigo|El dinero|Ser pobre|Ser rico|La familia|Tu madre|Tu padre|Los abuelos|El trabajo|Estudiar o trabajar|Las redes sociales|El celular|Los videojuegos|La música|El rap en Paraguay|Ser famoso|El anonimato|La envidia|La humildad|El orgullo|El miedo al fracaso|La soledad|La amistad|El amor a distancia|Terminar una relación|Volver con tu ex|La mentira|La verdad|Los secretos|La justicia|La corrupción|La política|La policía|La cárcel|La libertad|La guerra|La paz|El ejército|La religión|Dios|El diablo|El cielo|El infierno|La muerte|La vida después de la muerte|Reencarnar|Los fantasmas|Los sueños raros|Las pesadillas|Viajar por el mundo|Irte de tu país|Extrañar tu casa|Volver al barrio|La ciudad|El campo|La naturaleza|El cambio climático|Los animales|Tu mascota|El tereré|La comida paraguaya|La chipa|El asado|La fiesta|El cumpleaños|La Navidad|Año Nuevo|El verano|El invierno|La lluvia|El calor de Paraguay|Dormir poco|Madrugar|La pereza|La disciplina|Entrenar todos los días|El gimnasio|Comer sano|La comida chatarra|El alcohol|Dejar un vicio|La salud mental|La ansiedad|La depresión|Pedir ayuda|Ir al psicólogo|El bullying|Ser diferente|La discriminación|El racismo|La igualdad|Las mujeres en el rap|Los jóvenes|La vejez|Crecer|Ser adulto|Pagar cuentas|La independencia|Vivir solo|La universidad|No saber qué estudiar|El primer trabajo|Que te despidan|Emprender|Fracasar en un negocio|Hacerse viral|Los haters|Las críticas|Los elogios|Compararte con otros|La competencia|Trabajar en equipo|Liderar un grupo|Ser el favorito|Ser el underdog|Ganar sin merecerlo|Perder injustamente|La réplica|El jurado|El host|El público que no grita|Olvidarte la rima|Trabarte en vivo|Improvisar sin beat|El Deluxe|La primera batalla|Tu peor batalla|Tu mejor batalla|Enfrentar a tu ídolo|Superar a tu maestro|Retirarte|Volver del retiro|El legado|Ser recordado|Ser olvidado|La corona|Defender el título|Perder el título|La revancha|El playoff|Descender de liga|Ascender de liga|Fichar por otro país|Representar a tu ciudad|El orgullo guaraní|Hablar guaraní|Perder el idioma|La cultura paraguaya|Las leyendas del Paraguay|El Pombero|La Llorona|Historias de terror|La noche|Madrugada sin dormir|El amanecer|La suerte|El destino|La venganza".split("|");
+const temas = "La escuela|El fútbol|Ser campeón|El barrio|La fama|Perder y volver|Tu rival|El futuro|La presión|Representar a Paraguay|La infancia|El primer amor|La traición de un amigo|El dinero|Ser pobre|Ser rico|La familia|Tu madre|Tu padre|Los abuelos|El trabajo|Estudiar o trabajar|Las redes sociales|El celular|Los videojuegos|La música|El rap en Paraguay|Ser famoso|El anonimato|La envidia|La humildad|El orgullo|El miedo al fracaso|La soledad|La amistad|El amor a distancia|Terminar una relación|Volver con tu ex|La mentira|La verdad|Los secretos|La justicia|La corrupción|La política|La policía|La cárcel|La libertad|La guerra|La paz|El ejército|La religión|Dios|El diablo|El cielo|El infierno|La muerte|La vida después de la muerte|Reencarnar|Los fantasmas|Los sueños raros|Las pesadillas|Viajar por el mundo|Irte de tu país|Extrañar tu casa|Volver al barrio|La ciudad|El campo|La naturaleza|El cambio climático|Los animales|Tu mascota|El tereré|La comida paraguaya|La chipa|El asado|La fiesta|El cumpleaños|La Navidad|Año Nuevo|El verano|El invierno|La lluvia|El calor de Paraguay|Dormir poco|Madrugar|La pereza|La disciplina|Entrenar todos los días|El gimnasio|Comer sano|La comida chatarra|El alcohol|Dejar un vicio|La salud mental|La ansiedad|La depresión|Pedir ayuda|Ir al psicólogo|El bullying|Ser diferente|La discriminación|El racismo|La igualdad|Las mujeres en el rap|Los jóvenes|La vejez|Crecer|Ser adulto|Pagar cuentas|La independencia|Vivir solo|La universidad|No saber qué estudiar|El primer trabajo|Que te despidan|Emprender|Fracasar en un negocio|Hacerse viral|Los haters|Las críticas|Los elogios|Compararte con otros|La competencia|Trabajar en equipo|Liderar un grupo|Ser el favorito|Ser el underdog|Ganar sin merecerlo|Perder injustamente|La réplica|El jurado|El host|El público que no grita|Olvidarte la rima|Trabarte en vivo|Improvisar sin beat|El Deluxe|La primera batalla|Tu peor batalla|Tu mejor batalla|Enfrentar a tu ídolo|Superar a tu maestro|Retirarte|Volver del retiro|El legado|Ser recordado|Ser olvidado|La corona|Defender el título|Perder el título|La revancha|El playoff|Descender de liga|Ascender de liga|Fichar por otro país|Representar a tu ciudad|El orgullo guaraní|Hablar guaraní|Perder el idioma|La cultura paraguaya|Las leyendas del Paraguay|El Pombero|La Llorona|Historias de terror|La noche|Madrugada sin dormir|El amanecer|La suerte|El destino|La venganza".split("|");
 const paresPersonajes = "El campeón>El retador;El host>El jurado;El favorito>El underdog;La leyenda>El novato;El local>El visitante;El fundador>El nuevo;El día>La noche;El campo>La ciudad;El rico>El pobre;El rey>El mendigo;El héroe>El villano;El ángel>El demonio;El policía>El ladrón;El juez>El acusado;El profesor>El alumno;El jefe>El empleado;El padre>El hijo;La madre>La hija;El abuelo>El nieto;El hermano mayor>El hermano menor;El doctor>El paciente;El bombero>El pirómano;El soldado>El pacifista;El cazador>La presa;El gato>El ratón;El león>La hiena;El águila>La serpiente;El sol>La luna;El fuego>El agua;El hielo>La lava;El verano>El invierno;La lluvia>La sequía;El río>El desierto;La montaña>El valle;El bosque>La ciudad de cemento;El pasado>El futuro;La infancia>La vejez;La vida>La muerte;El sueño>La pesadilla;La verdad>La mentira;El amor>El odio;La paz>La guerra;La libertad>La prisión;El orden>El caos;La disciplina>La pereza;El talento>El esfuerzo;La suerte>La mala suerte;El destino>El azar;La fama>El anonimato;El artista>El crítico;El rapero>El cantante pop;El freestyler>El escritor;La improvisación>Lo escrito;El beat>El a capela;El micrófono>El silencio;El público>El jurado;El estadio lleno>La plaza vacía;El trofeo>La medalla de segundo;Ganar por paliza>Ganar en réplica;El invicto>El que nunca gana;El veterano>El debutante;El ídolo>El fan;El maestro>El discípulo;El inventor>El imitador;El original>La copia;La moda>Lo clásico;El celular>El libro;Internet>La vida real;El videojuego>El deporte;El fútbol>El básquet;El arquero>El delantero;El árbitro>El jugador expulsado;El capitán>El suplente;La hinchada local>La hinchada visitante;El tereré>El mate caliente;La chipa>La pizza;El guaraní>El castellano;Asunción>El interior;El Pombero>El cazador de leyendas;El fantasma>El escéptico".split(";").map(function(p){return p.split(">");});
 const personajes = [];
 paresPersonajes.forEach(function(p){
  personajes.push(p);
  personajes.push([p[1],p[0]]);
 });
- const ataques = "Dicen que sos el favorito, pero yo no veo nivel|Tu corona es de papel y hoy te la vengo a quitar|Tanto PB acumulado y ni un título en tu vitrina|En la réplica se caen los que no tienen sangre fría|Vos hablás de leyenda, yo hablo con resultados|El público ya eligió y no gritó tu nombre|Tu flow es prestado y el dueño vino a cobrarlo|Llegaste hasta acá, y acá se te acaba el camino|Tu nombre en la tabla no te salva de esta paliza|Todos te conocen por perder contra mí|Tu mejor rima ya la escuché diez veces|Ese título que tenés hoy cambia de dueño|Tu racha ganadora termina esta noche|La gente te apoya, pero nadie te cree capaz|Tu estilo es único de tan repetido que es|Entrenaste todo el año para perder en primera|Tu equipo te banca porque solo no podés|Sos el más votado y ni así te alcanza|Tu historia es grande, pero hoy se termina|Nadie te quería enfrentar, después de verme a mí|Tu punchline más fuerte no mueve ni una mano|El jurado te respeta, pero hoy votan por mí|Tu presencia impone hasta que abrís la boca|Venís de ganar todo y hoy perdés todo|Tu confianza es total hasta que empezó la réplica|Te trabaste dos veces y todavía pedís réplica|Tu minuto libre fue libre de rimas buenas|En el Easy Mode ya estabas pidiendo la hora|El Hard Mode te dejó sin aire y sin ideas|Tu temática fue tan mala que el tema se fue|Defendiste tu personaje como si no lo conocieras|En el Deluxe a capela se notó que sin beat no sos nadie|Tu respuesta llegó tarde, como siempre en tu carrera|Repetís la misma rima desde la temporada pasada|Tu barra más viral fue cuando te caíste del escenario|El host te presentó como campeón y nadie aplaudió|Tu contrato dice estrella, tu nivel dice suplente|Viniste de invitado y te vas de eliminado|Tu barrio te apoya, pero hoy no vino nadie|Decís que representás a Paraguay y ni guaraní hablás|Tu apodo de leyenda te lo pusiste vos solo|Ganaste el playoff y perdiste el respeto|Descendiste una vez y ya estás acostumbrado|Tu ídolo te vio rapear y pidió que lo borren|Compararte conmigo es tu peor argumento|Tu estrategia es gritar porque rimar no sabés|El beat te quedó grande, como la camiseta de campeón|Pediste revancha y vas a perder dos veces|Tu legado es un meme que nadie comparte|Hoy no perdés contra mí, perdés contra tu propio nivel".split("|");
+const ataques = "Dicen que sos el favorito, pero yo no veo nivel|Tu corona es de papel y hoy te la vengo a quitar|Tanto PB acumulado y ni un título en tu vitrina|En la réplica se caen los que no tienen sangre fría|Vos hablás de leyenda, yo hablo con resultados|El público ya eligió y no gritó tu nombre|Tu flow es prestado y el dueño vino a cobrarlo|Llegaste hasta acá, y acá se te acaba el camino|Tu nombre en la tabla no te salva de esta paliza|Todos te conocen por perder contra mí|Tu mejor rima ya la escuché diez veces|Ese título que tenés hoy cambia de dueño|Tu racha ganadora termina esta noche|La gente te apoya, pero nadie te cree capaz|Tu estilo es único de tan repetido que es|Entrenaste todo el año para perder en primera|Tu equipo te banca porque solo no podés|Sos el más votado y ni así te alcanza|Tu historia es grande, pero hoy se termina|Nadie te quería enfrentar, después de verme a mí|Tu punchline más fuerte no mueve ni una mano|El jurado te respeta, pero hoy votan por mí|Tu presencia impone hasta que abrís la boca|Venís de ganar todo y hoy perdés todo|Tu confianza es total hasta que empezó la réplica|Te trabaste dos veces y todavía pedís réplica|Tu minuto libre fue libre de rimas buenas|En el Easy Mode ya estabas pidiendo la hora|El Hard Mode te dejó sin aire y sin ideas|Tu temática fue tan mala que el tema se fue|Defendiste tu personaje como si no lo conocieras|En el Deluxe a capela se notó que sin beat no sos nadie|Tu respuesta llegó tarde, como siempre en tu carrera|Repetís la misma rima desde la temporada pasada|Tu barra más viral fue cuando te caíste del escenario|El host te presentó como campeón y nadie aplaudió|Tu contrato dice estrella, tu nivel dice suplente|Viniste de invitado y te vas de eliminado|Tu barrio te apoya, pero hoy no vino nadie|Decís que representás a Paraguay y ni guaraní hablás|Tu apodo de leyenda te lo pusiste vos solo|Ganaste el playoff y perdiste el respeto|Descendiste una vez y ya estás acostumbrado|Tu ídolo te vio rapear y pidió que lo borren|Compararte conmigo es tu peor argumento|Tu estrategia es gritar porque rimar no sabés|El beat te quedó grande, como la camiseta de campeón|Pediste revancha y vas a perder dos veces|Tu legado es un meme que nadie comparte|Hoy no perdés contra mí, perdés contra tu propio nivel".split("|");
 const $ = function(id){return document.getElementById(id);};
 let actual = "easy";
 let timerPalabra = null;
@@ -76,6 +76,7 @@ let ultimoTema = "";
 let ultimosPersonajes = "";
 let ultimoBeat = "";
 let esperandoSalto = false;
+let inicioActual = INICIO_FIJO;
 function azarDistinto(lista,anterior){
  let elegido;
  do{
@@ -111,29 +112,77 @@ function formatoTiempo(s){
  const segundos = String(s%60).padStart(2,"0");
  return minutos + ":" + segundos;
 }
-function reproducirBeat(beat){
+async function detectarGolpe(beat){
+ const guardado = localStorage["golpe_" + beat];
+ if(guardado) return parseFloat(guardado);
+ try{
+  const respuesta = await fetch(beat);
+  const datos = await respuesta.arrayBuffer();
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const buffer = await ctx.decodeAudioData(datos);
+  const offline = new OfflineAudioContext(1,buffer.length,buffer.sampleRate);
+  const fuente = offline.createBufferSource();
+  fuente.buffer = buffer;
+  const filtro = offline.createBiquadFilter();
+  filtro.type = "lowpass";
+  filtro.frequency.value = 160;
+  fuente.connect(filtro);
+  filtro.connect(offline.destination);
+  fuente.start();
+  const grave = await offline.startRendering();
+  const canal = grave.getChannelData(0);
+  const sr = buffer.sampleRate;
+  const ventana = 1024;
+  const salto = 512;
+  const limite = Math.min(canal.length,Math.floor(sr * 35));
+  const energias = [];
+  for(let i = 0; i + ventana < limite; i += salto){
+   let suma = 0;
+   for(let j = i; j < i + ventana; j++) suma += canal[j] * canal[j];
+   energias.push(Math.sqrt(suma / ventana));
+  }
+  const golpes = energias.map(function(e,i){
+   const antes = energias.slice(Math.max(0,i-8),i);
+   const promedio = antes.length ? antes.reduce(function(a,b){return a+b;},0) / antes.length : 0;
+   return Math.max(0,e - promedio);
+  });
+  const maximo = Math.max.apply(null,golpes);
+  let indice = golpes.findIndex(function(g){return g >= maximo * 0.65;});
+  if(indice < 0) indice = golpes.indexOf(maximo);
+  const segundo = Math.max(0,(indice * salto) / sr - 0.02);
+  localStorage["golpe_" + beat] = segundo;
+  ctx.close();
+  return segundo;
+ }catch(e){
+  return INICIO_FIJO;
+ }
+}
+async function reproducirBeat(beat){
  const audio = $("audio");
+ $("beatInfo").textContent = "🎧 Buscando el golpe de comienzo de " + beat + "...";
+ inicioActual = await detectarGolpe(beat);
  esperandoSalto = true;
  audio.onloadedmetadata = function(){
-  audio.currentTime = INICIO_BEAT;
+  audio.currentTime = inicioActual;
  };
  audio.ontimeupdate = function(){
-  if(esperandoSalto && audio.currentTime < INICIO_BEAT - 1){
-   audio.currentTime = INICIO_BEAT;
+  if(esperandoSalto && audio.currentTime < inicioActual - 1){
+   audio.currentTime = inicioActual;
   }
-  if(audio.currentTime >= INICIO_BEAT - 1){
+  if(audio.currentTime >= inicioActual - 1){
    esperandoSalto = false;
   }
  };
  audio.onended = function(){
   esperandoSalto = true;
-  audio.currentTime = INICIO_BEAT;
+  audio.currentTime = inicioActual;
   audio.play();
  };
  audio.src = beat;
  audio.play();
-   }
- function mostrarInicio(){
+ $("beatInfo").textContent = "🎧 Beat aleatorio: " + beat + " · golpe en " + inicioActual.toFixed(2).replace(".",",") + "s";
+}
+function mostrarInicio(){
  if(actual == "easy" || actual == "hard"){
   mazo = mezclar(palabras);
   $("palabra").textContent = mazo.pop();
@@ -239,7 +288,6 @@ function empezar(){
   $("beatInfo").textContent = "🎙️ A capela... el beat entra a los 60s";
  }else{
   reproducirBeat(beat);
-  $("beatInfo").textContent = "🎧 Beat aleatorio: " + beat;
  }
  mostrarInicio();
  cicloPalabras();
@@ -249,7 +297,6 @@ function empezar(){
   $("tiempo").textContent = formatoTiempo(Math.max(restante,0));
   if(actual == "deluxe" && restante == 120){
    reproducirBeat(beatDeluxe);
-   $("beatInfo").textContent = "🎧 ¡Entró el beat! " + beatDeluxe;
   }
   if(restante <= 0){
    terminar();
