@@ -28,11 +28,11 @@ table{width:100%;border-collapse:collapse}
 th{background:linear-gradient(90deg,#d52b1e,#0038a8);padding:12px}
 td{padding:11px;border-bottom:1px solid rgba(255,255,255,.09)}
 a{color:#7ea2ff}
-.grafico{display:flex;align-items:flex-end;justify-content:center;gap:34px;height:280px;padding-top:20px}
+.grafico{display:flex;align-items:flex-end;justify-content:center;gap:26px;height:280px;padding-top:20px}
 .columna{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .columna .valor{font-weight:900;margin-bottom:8px}
-.columna .barra{width:64px;border-radius:12px 12px 0 0}
-.columna .nombre{margin-top:10px;font-weight:900}
+.columna .barra{width:56px;border-radius:12px 12px 0 0}
+.columna .nombre{margin-top:10px;font-weight:900;font-size:14px}
 </style>
 </head>
 <body>
@@ -43,11 +43,11 @@ a{color:#7ea2ff}
 <div class="box">
 <p>Elegí a qué MC querés comparar:</p>
 <select id="a" onchange="comparar()">
-<option>MAU</option><option>T-FABRI</option><option>AEFL</option><option>???</option>
+<option>AEFL</option><option>JUANPI</option><option>DANII</option><option>T-FABRI</option>
 </select>
 <b>VS</b>
 <select id="b" onchange="comparar()">
-<option>MAU</option><option selected>T-FABRI</option><option>AEFL</option><option>???</option>
+<option>AEFL</option><option>JUANPI</option><option>DANII</option><option selected>T-FABRI</option>
 </select>
 <div id="vs"></div>
 </div>
@@ -64,16 +64,19 @@ a{color:#7ea2ff}
 <input id="nombre" placeholder="Tu nombre o @">
 
 <p>🏆 Campeón T2 · 10 pts</p>
-<select id="campeon"><option>???</option><option>T-FABRI</option><option>AEFL</option></select>
+<select id="campeon"><option>AEFL</option><option>JUANPI</option><option>DANII</option><option>T-FABRI</option></select>
 
 <p>🥈 Subcampeón · 5 pts</p>
-<select id="sub"><option>???</option><option selected>T-FABRI</option><option>AEFL</option></select>
+<select id="sub"><option>AEFL</option><option selected>JUANPI</option><option>DANII</option><option>T-FABRI</option></select>
 
 <p>⚠️ Tercero, va al playoff · 5 pts</p>
-<select id="tercero"><option>???</option><option>T-FABRI</option><option selected>AEFL</option></select>
+<select id="tercero"><option>AEFL</option><option>JUANPI</option><option selected>DANII</option><option>T-FABRI</option></select>
+
+<p>⬇️ Cuarto, descenso directo · 5 pts</p>
+<select id="cuarto"><option>AEFL</option><option>JUANPI</option><option>DANII</option><option selected>T-FABRI</option></select>
 
 <p>⭐ MVP de la Jornada · 5 pts</p>
-<select id="mvp"><option>???</option><option>T-FABRI</option><option>AEFL</option></select>
+<select id="mvp"><option>AEFL</option><option>JUANPI</option><option>DANII</option><option>T-FABRI</option></select>
 
 <br><button onclick="guardar()">Guardar predicción</button>
 <p id="msg"></p>
@@ -83,12 +86,12 @@ a{color:#7ea2ff}
 <div class="box"><table id="rank"></table></div>
 
 <script>
-const MC={"MAU":{pb:110.5,titulos:1},"T-FABRI":{pb:152,titulos:0},"AEFL":{pb:164,titulos:0},"???":{pb:0,titulos:0}};
-const H2H={"MAU|T-FABRI":[2,0],"MAU|AEFL":[1,0],"T-FABRI|AEFL":[1,1]};
+const MC={"AEFL":{pb:164,titulos:0},"JUANPI":{pb:0,titulos:0},"DANII":{pb:0,titulos:0},"T-FABRI":{pb:152,titulos:0}};
+const H2H={"T-FABRI|JUANPI":[1,0],"DANII|T-FABRI":[1,0],"T-FABRI|AEFL":[1,1]};
 const PB={
 1:[["AEFL",164,"linear-gradient(180deg,#4d7cff,#0038a8)"],["T-FABRI",152,"linear-gradient(180deg,#fff,#999)"],["MAU 🏆",110.5,"linear-gradient(180deg,#ff7a6e,#d52b1e)"]],
-2:[["???",0,"linear-gradient(180deg,#ff7a6e,#d52b1e)"],["T-FABRI",0,"linear-gradient(180deg,#fff,#999)"],["AEFL",0,"linear-gradient(180deg,#4d7cff,#0038a8)"]]};
-const resultados={campeon:"",sub:"",tercero:"",mvp:""};
+2:[["AEFL",0,"linear-gradient(180deg,#ff7a6e,#d52b1e)"],["JUANPI",0,"linear-gradient(180deg,#4d7cff,#0038a8)"],["DANII",0,"linear-gradient(180deg,#ff7a96,#c21847)"],["T-FABRI",0,"linear-gradient(180deg,#8f0000,#3d0000)"]]};
+const resultados={campeon:"",sub:"",tercero:"",cuarto:"",mvp:""};
 const fmt=n=>String(n).replace(".",",");
 
 function grafico(t){
@@ -97,9 +100,9 @@ function grafico(t){
  datos.map(d=>`<div class="columna"><div class="valor">${fmt(d[1])}</div>
  <div class="barra" style="height:${Math.max(d[1]/max*210,6)}px;background:${d[2]}"></div>
  <div class="nombre">${d[0]}</div></div>`).join("")+"</div>"+
- (t==2?"<p>Temporada 2 por jugar: compiten ???, T-FABRI y AEFL. El gráfico se actualiza jornada a jornada.</p>":"");
+ (t==2?"<p>Temporada 2 por jugar: compiten AEFL, JUANPI, DANII y T-FABRI. El gráfico se actualiza jornada a jornada.</p>":"");
 }
-grafico(1);
+grafico(2);
 
 function directos(x,y){
  if(H2H[x+"|"+y])return H2H[x+"|"+y];
@@ -123,20 +126,20 @@ comparar();
 
 function guardar(){
  if(!nombre.value)return alert("Poné tu nombre");
- if(new Set([campeon.value,sub.value,tercero.value]).size<3)
-  return alert("Campeón, subcampeón y tercero tienen que ser MC distintos");
- let f=JSON.parse(localStorage.fans2||"[]");
- f.push({n:nombre.value,c:campeon.value,s:sub.value,t:tercero.value,m:mvp.value});
- localStorage.fans2=JSON.stringify(f);
+ if(new Set([campeon.value,sub.value,tercero.value,cuarto.value]).size<4)
+  return alert("Campeón, subcampeón, tercero y cuarto tienen que ser MC distintos");
+ let f=JSON.parse(localStorage.fansT2||"[]");
+ f.push({n:nombre.value,c:campeon.value,s:sub.value,t:tercero.value,cu:cuarto.value,m:mvp.value});
+ localStorage.fansT2=JSON.stringify(f);
  msg.textContent="✅ Predicción guardada.";
  mostrar();
 }
 function mostrar(){
- let f=JSON.parse(localStorage.fans2||"[]");
- f.forEach(v=>v.pts=(v.c==resultados.campeon?10:0)+(v.s==resultados.sub?5:0)+(v.t==resultados.tercero?5:0)+(v.m==resultados.mvp?5:0));
+ let f=JSON.parse(localStorage.fansT2||"[]");
+ f.forEach(v=>v.pts=(v.c==resultados.campeon?10:0)+(v.s==resultados.sub?5:0)+(v.t==resultados.tercero?5:0)+(v.cu==resultados.cuarto?5:0)+(v.m==resultados.mvp?5:0));
  f.sort((x,y)=>y.pts-x.pts);
- rank.innerHTML="<tr><th>#</th><th>Fan</th><th>🏆</th><th>🥈</th><th>⚠️</th><th>⭐ MVP</th><th>PTS</th></tr>"+
- f.map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.c}</td><td>${v.s}</td><td>${v.t}</td><td>${v.m}</td><td>${v.pts}</td></tr>`).join("");
+ rank.innerHTML="<tr><th>#</th><th>Fan</th><th>🏆</th><th>🥈</th><th>⚠️</th><th>⬇️</th><th>⭐ MVP</th><th>PTS</th></tr>"+
+ f.map((v,i)=>`<tr><td>${i+1}</td><td>${v.n}</td><td>${v.c}</td><td>${v.s}</td><td>${v.t}</td><td>${v.cu}</td><td>${v.m}</td><td>${v.pts}</td></tr>`).join("");
 }
 mostrar();
 </script>
