@@ -26,7 +26,7 @@ transform:skewX(-20deg);animation:brillo 3.5s ease-in-out infinite}
 @keyframes brillo{0%,60%{left:-80%}100%{left:130%}}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn:active{transform:scale(.96)}
-  .box{max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
+.box{max-width:850px;margin:24px auto;padding:22px;border-radius:18px;
 background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
 border:1px solid rgba(212,175,55,.32);
 box-shadow:0 0 34px rgba(212,175,55,.10),0 20px 45px rgba(0,0,0,.45);
@@ -40,84 +40,70 @@ animation:subir .7s ease-out both;transition:transform .15s,filter .15s}
 .card:nth-child(2){animation-delay:.12s}
 .card:nth-child(3){animation-delay:.24s}
 .card:hover{transform:translateY(-3px);filter:brightness(1.25)}
-.silueta{font-size:64px;filter:drop-shadow(0 0 16px rgba(212,175,55,.45));
-animation:flotar 2.6s ease-in-out infinite}
+.card.confirmado{border:2px solid #d4af37;background:linear-gradient(160deg,rgba(212,175,55,.32),rgba(255,255,255,.03))}
+.silueta{font-size:64px;filter:drop-shadow(0 0 16px rgba(212,175,55,.45));animation:flotar 2.6s ease-in-out infinite}
 @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.nombre{font-size:36px;font-weight:900;letter-spacing:4px;color:#d4af37;
-text-shadow:0 0 22px rgba(212,175,55,.45)}
-table{width:100%;max-width:700px;margin:16px auto;border-collapse:separate;
-border-spacing:0 6px;table-layout:fixed}
-th{background:linear-gradient(180deg,#f7e08a,#d4af37);color:#000;padding:12px 4px;
-text-transform:uppercase;letter-spacing:2px;overflow:hidden}
+.nombre{font-size:36px;font-weight:900;letter-spacing:4px;color:#d4af37;text-shadow:0 0 22px rgba(212,175,55,.45)}
+table{width:100%;max-width:700px;margin:16px auto;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
+th{background:linear-gradient(180deg,#f7e08a,#d4af37);color:#000;padding:12px 4px;text-transform:uppercase;letter-spacing:2px;overflow:hidden}
 th:first-child{border-radius:12px 0 0 12px}
 th:last-child{border-radius:0 12px 12px 0}
-td{padding:12px 4px;background:rgba(255,255,255,.05);
-border-top:1px solid rgba(212,175,55,.18);
-border-bottom:1px solid rgba(212,175,55,.18);overflow:hidden}
+td{padding:12px 4px;background:rgba(255,255,255,.05);border-top:1px solid rgba(212,175,55,.18);border-bottom:1px solid rgba(212,175,55,.18);overflow:hidden}
 td:first-child{border-radius:12px 0 0 12px;border-left:1px solid rgba(212,175,55,.18);font-weight:900}
 td:last-child{border-radius:0 12px 12px 0;border-right:1px solid rgba(212,175,55,.18);font-weight:900}
 tr:hover td{filter:brightness(1.4)}
-tr.ascenso td{background:linear-gradient(90deg,rgba(212,175,55,.75),rgba(212,175,55,.22));
-color:#fff;font-weight:900;font-size:18px;
-border-top:2px solid #f3d36b;border-bottom:2px solid #f3d36b}
-tr.ascenso td:first-child{border-left:2px solid #f3d36b}
-tr.ascenso td:last-child{border-right:2px solid #f3d36b}
+tr.ascenso td{background:linear-gradient(90deg,rgba(0,160,60,.85),rgba(0,160,60,.30));color:#fff;font-weight:900;font-size:18px;border-top:2px solid #d4af37;border-bottom:2px solid #d4af37}
+tr.playoff td{background:linear-gradient(90deg,rgba(212,175,55,.80),rgba(212,175,55,.25));color:#fff;font-weight:bold}
+tr.queda td{background:linear-gradient(90deg,rgba(90,90,90,.85),rgba(90,90,90,.30));font-weight:bold}
 .logo-entrada{width:min(320px,80vw);animation:entradaUnder 1.1s ease-out both}
 @keyframes entradaUnder{
 0%{opacity:0;transform:scale(.55) translateY(-30px) rotate(-4deg);filter:blur(8px)}
-60%{opacity:1;transform:scale(1.06) translateY(0) rotate(2deg);
-filter:blur(0) drop-shadow(0 0 38px rgba(212,175,55,.85))}
-100%{opacity:1;transform:scale(1) translateY(0) rotate(0);
-filter:blur(0) drop-shadow(0 0 20px rgba(212,175,55,.55))}}
-  /* ===== TROFEO FMS PY UNDER ===== */
-.logoUnderTrofeo{
-width:min(260px,70%);
-display:block;margin:4px auto 10px;
-filter:drop-shadow(0 10px 24px rgba(0,0,0,.55));
-}
-.trofeoUnder{
-width:min(340px,82%);
-display:block;margin:14px auto 6px;
-border-radius:20px;
-border:1px solid rgba(216,190,150,.55);
-box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 42px rgba(216,190,150,.22);
-animation:flotaTrofeo 3.5s ease-in-out infinite;
-}
-@keyframes flotaTrofeo{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-9px)}
-}
-.trofeoTexto{
-max-width:540px;margin:14px auto 0;
-line-height:1.6;opacity:.94;
-}
+60%{opacity:1;transform:scale(1.06) translateY(0) rotate(2deg);filter:blur(0) drop-shadow(0 0 38px rgba(212,175,55,.85))}
+100%{opacity:1;transform:scale(1) translateY(0) rotate(0);filter:blur(0) drop-shadow(0 0 20px rgba(212,175,55,.55))}}
+.logoUnderTrofeo{width:min(260px,70%);display:block;margin:4px auto 10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.trofeoUnder{width:min(340px,82%);display:block;margin:14px auto 6px;border-radius:20px;border:1px solid rgba(216,190,150,.55);box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 42px rgba(216,190,150,.22);animation:flotaTrofeo 3.5s ease-in-out infinite}
+@keyframes flotaTrofeo{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.trofeoTexto{max-width:540px;margin:14px auto 0;line-height:1.6;opacity:.94}
 .trofeoTexto b{color:#e6cf9f}
+.noticia{text-align:left;line-height:1.65}
+.noticia b{color:#f7e08a}
+.jornada{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.40);border-radius:12px;padding:16px;margin:12px 0}
 </style>
 </head>
 <body>
 <header>
 <img src="fmspyunderlogo.png" class="logo-entrada" alt="FMS PY Under">
 <p><b style="letter-spacing:3px">TEMPORADA 1</b></p>
-<p>La liga de desarrollo. Tres MC, un solo lugar en el playoff de ascenso.</p>
-  <div class="box">
+<p>La liga de desarrollo. Tres MC, un ascenso directo y un lugar en el playoff.</p>
+<div class="box">
 <img class="logoUnderTrofeo" src="fmspyunderlogo.png" alt="PY Under Freestyle League">
 <h2>🏆 El Trofeo de FMS PY Under</h2>
 <img class="trofeoUnder" src="trofeo-under.png" alt="Trofeo oficial FMS PY Under">
 <p class="trofeoTexto">
 Este trofeo no se define en una final.
 El MC que termine <b>primero en la tabla del Under</b> se corona
-<b>Campeón del Under</b> y se lo lleva automáticamente,
-<b>gane o pierda el Play-Off de ascenso</b>.
+<b>Campeón del Under</b>, se lleva el trofeo y <b>asciende directo a Primera</b>.
 <br><br>
-El ascenso es otra historia. La corona del Under se gana
-siendo el mejor durante toda la temporada.
+El segundo no se queda afuera: va al <b>playoff de ascenso</b> contra el tercero de Primera.
+La corona del Under se gana siendo el mejor durante toda la temporada.
 </p>
-  </div>
+</div>
 </header>
+
 <a class="btn" href="index.html">← FMS Paraguay</a>
+<a class="btn" href="vs-under.html">⚔️ VS y Predicciones UNDER</a>
+
+<div class="box noticia">
+<h2 style="text-align:center">🚨 ARTURO, PRIMER MC CONFIRMADO DEL UNDER</h2>
+<p>El UNDER ya tiene a su primer nombre. <b>Toto</b> es oficialmente el primer MC confirmado de la Temporada 1 de FMS PY UNDER.</p>
+<p>Quedan <b>dos lugares ???</b> por revelar. El que termine primero asciende directo a Primera, y el segundo se juega el ascenso en el playoff contra el tercero de la liga mayor.</p>
+<p>Arturo ya está adentro. La pregunta es: ¿quiénes lo acompañan?</p>
+<p style="text-align:center"><b>Bienvenido al UNDER, Toto.</b> 🔥</p>
+</div>
+
 <h2>👤 Los MC</h2>
 <div class="grid">
-<div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
+<div class="card confirmado"><div class="silueta">🎤</div><div class="nombre">TOTO</div><p>✅ Primer MC confirmado</p></div>
 <div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
 <div class="card"><div class="silueta">👤</div><div class="nombre">???</div><p>Identidad por revelar</p></div>
 </div>
@@ -125,19 +111,45 @@ siendo el mejor durante toda la temporada.
 <div class="box">
 <h2>📊 Tabla de posiciones</h2>
 <table>
-<tr><th>#</th><th>MC</th><th>PTS</th><th>PB</th></tr>
-<tr class="ascenso"><td>1</td><td>???</td><td>0</td><td>0</td></tr>
-<tr><td>2</td><td>???</td><td>0</td><td>0</td></tr>
-<tr><td>3</td><td>???</td><td>0</td><td>0</td></tr>
+<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>
+<tr class="ascenso"><td>1</td><td>ARTURO</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class="playoff"><td>2</td><td>???</td><td>0</td><td>0</td><td>0</td></tr>
+<tr class="queda"><td>3</td><td>???</td><td>0</td><td>0</td><td>0</td></tr>
 </table>
-<p>🟡 Playoff de ascenso: el primero del UNDER enfrenta al tercero de FMS Paraguay en una sola batalla. El ganador se queda con el lugar en la liga mayor.</p>
+<div style="text-align:left;max-width:520px;margin:16px auto;line-height:1.9;font-weight:bold">
+🟢 1° Campeón y ascenso directo a Primera<br>
+🟡 2° Playoff de ascenso contra el 3° de Primera<br>
+⚪ 3° Se queda en el UNDER
+</div>
+</div>
+
+<div class="box">
+<h2>⬆️ ¿Cómo funciona el ascenso?</h2>
+<p>🏆 El <b>primero</b> del UNDER se corona campeón, se lleva el trofeo y asciende directo a FMS Paraguay.</p>
+<p>⚔️ El <b>segundo</b> del UNDER enfrenta al <b>tercero de Primera</b> en el playoff de ascenso. El ganador se queda con el lugar en la liga mayor.</p>
+<p>🥉 El <b>tercero</b> se queda en el UNDER para la próxima temporada.</p>
 </div>
 
 <div class="box">
 <h2>📅 Calendario</h2>
-<p><b>Jornada 1</b><br>??? vs ??? · ??? vs ??? · ??? vs ???</p>
-<p><b>Playoff de ascenso</b><br>1° del UNDER vs 3° de FMS Paraguay</p>
+<div class="jornada"><b>JORNADA 1</b><br><br>⚔️ <b>TOTO vs ???</b><br><span style="opacity:.75">Descansa: ???</span></div>
+<div class="jornada"><b>JORNADA 2</b><br><br>⚔️ <b>??? vs ???</b><br><span style="opacity:.75">Descansa: ARTURO</span></div>
+<div class="jornada"><b>JORNADA 3</b><br><br>⚔️ <b>TOTO vs ???</b><br><span style="opacity:.75">Descansa: ???</span></div>
+<div class="jornada"><b>⚔️ PLAYOFF DE ASCENSO</b><br><br>2° del UNDER vs 3° de FMS Paraguay</div>
 <p>Fechas y resultados próximamente.</p>
+</div>
+
+<div class="box">
+<h2>🎤 Captaciones abiertas</h2>
+<p>Quedan <b>dos lugares ???</b> en el UNDER.<br>¿Querés ser uno de ellos?</p>
+<div style="text-align:left;max-width:420px;margin:20px auto;line-height:1.8">
+✅ Mandanos un video freestyle de 1 minuto<br>
+✅ A.K.A<br>
+✅ Leer el apartado de reglas<br>
+✅ Una batalla tuya si tenés
+</div>
+<a class="btn" href="https://www.instagram.com/fmsparaguayunder/" target="_blank">📩 QUIERO ANOTARME</a>
+<p style="opacity:.8">Cupos limitados · Fecha límite a confirmar</p>
 </div>
 
 <div class="box">
