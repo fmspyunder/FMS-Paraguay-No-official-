@@ -172,7 +172,6 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .pb small{display:block;letter-spacing:3px;font-size:11px;opacity:.65;font-weight:900}
 .pb strong{font-size:40px;line-height:1}
 .no-tiene{filter:grayscale(1);opacity:.38}
-
 .normal .cara{background:linear-gradient(160deg,#3a3f47,#171a1f);border:3px solid #8b939e}
 .normal .rareza{background:#8b939e;color:#111}
 .normal .logo-carta{filter:grayscale(.85) brightness(1.05) drop-shadow(0 0 10px rgba(180,190,200,.55))}
@@ -185,26 +184,6 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .prime .cara{background:linear-gradient(160deg,#1b1030,#05070d 55%,#0d2430);border:3px solid #b8f3ff;box-shadow:0 0 38px rgba(150,220,255,.65)}
 .prime .rareza{background:linear-gradient(90deg,#ffb3ff,#9be7ff,#fff6a5);color:#111}
 .prime .logo-carta{filter:drop-shadow(0 0 16px rgba(155,231,255,.95)) drop-shadow(0 0 6px rgba(255,179,255,.8))}
-
-/* APERTURA DEL SOBRE */
-#apertura{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:none;
-flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center}
-#apertura.abierto{display:flex}
-#sobreGrande{font-size:130px;cursor:pointer;animation:flotar 1.2s ease-in-out infinite;
-filter:drop-shadow(0 20px 35px rgba(212,175,55,.45))}
-@keyframes flotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
-#sobreGrande.rompiendo{animation:romper .7s forwards}
-@keyframes romper{40%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(2.4);opacity:0}}
-#reveladas{display:none;flex-wrap:wrap;gap:22px;justify-content:center}
-#reveladas .carta{animation:aparecer .65s cubic-bezier(.2,1.6,.4,1) both}
-#reveladas .carta:nth-child(2){animation-delay:.45s}
-@keyframes aparecer{from{transform:translateY(90px) scale(.6) rotate(-8deg);opacity:0}
-to{transform:translateY(0) scale(1) rotate(0);opacity:1}}
-#reveladas .prime{animation:aparecer .65s cubic-bezier(.2,1.6,.4,1) both,brilloPrime 1s .7s ease-in-out infinite alternate}
-@keyframes brilloPrime{from{filter:drop-shadow(0 0 8px rgba(155,231,255,.6))}
-to{filter:drop-shadow(0 0 34px rgba(255,179,255,.95))}}
-#cerrarApertura{display:none;margin-top:28px;border:0;cursor:pointer;padding:14px 30px;border-radius:99px;
-font-size:16px;font-weight:900;color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37)}
 </style>
 
 <section class="cartas-sec" id="cartas">
@@ -216,18 +195,9 @@ font-size:16px;font-weight:900;color:#111;background:linear-gradient(90deg,#f7e0
 <div class="album" id="album"></div>
 </section>
 
-<div id="apertura">
-<h2 id="textoApertura">🎁 ¡Tu sobre de hoy!</h2>
-<p id="ayudaApertura">Tocá el sobre para abrirlo</p>
-<div id="sobreGrande" onclick="romperSobre()">🎁</div>
-<div id="reveladas"></div>
-<button id="cerrarApertura" onclick="cerrarApertura()">Guardar en mi álbum ✅</button>
-</div>
-
 <script>
 const LOGO_PY="fmsparaguaylogo.png";
 const LOGO_UNDER="fmspyunderlogo.png";
-
 const CARTAS=[
 {id:"mau-t1",aka:"MAU",temp:"T1",rareza:"prime",label:"💎 Prime",edad:19,estilo:"Métrica",pb:"110,5",logo:LOGO_PY,titulos:["👑 Campeón","⭐ MVP de jornada"]},
 {id:"aefl-t1",aka:"AEFL",temp:"T1",rareza:"muybueno",label:"Muy bueno",edad:14,estilo:"Flow",pb:"164",logo:LOGO_PY,titulos:["🏆 Mejor MC","🎤 Mejor Minuto"]},
@@ -238,7 +208,6 @@ const CARTAS=[
 {id:"juanpi-ex",aka:"JUANPI",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:15,estilo:"Flow",pb:"0",especial:true,logo:LOGO_PY,titulos:["😱 Casi manda a réplica a T-FABRI"]},
 {id:"danii-ex",aka:"DANII",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:14,estilo:"Ingenio",pb:"0",especial:true,logo:LOGO_PY,titulos:["✅ Le ganó directo a T-FABRI"]}
 ];
-
 let coleccion=JSON.parse(localStorage.getItem("pfl_cartas")||"{}");
 let ultimoSobre=localStorage.getItem("pfl_sobre")||"";
 let salieron=[];
@@ -249,86 +218,97 @@ function htmlCarta(c,cant){
   ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
   ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
   <div class="carta-inner">
-   <div class="cara frente">
-     <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+   <div class="cara frente"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
      <img class="logo-carta" src="${c.logo}" alt="Logo de la liga">
      <div class="aka">${cant?c.aka:"???"}</div>
      <div class="datos">
        <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
        <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
-     </div>
-   </div>
-   <div class="cara atras">
-     <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+     </div></div>
+   <div class="cara atras"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
      <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
      ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
-     <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div>
-   </div>
-  </div>
- </div>`;
+     <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div></div>
+  </div></div>`;
 }
-
 function pintarAlbum(){
- document.getElementById("album").innerHTML=
-  CARTAS.map(c=>htmlCarta(c,coleccion[c.id]||0)).join("");
+ document.getElementById("album").innerHTML=CARTAS.map(c=>htmlCarta(c,coleccion[c.id]||0)).join("");
  const btn=document.getElementById("abrirSobre");
- if(ultimoSobre===hoy()){
-   btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";
-   if(!document.getElementById("mensajeSobre").innerHTML)
-     document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";
- }
+ if(ultimoSobre===hoy()){btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";
+  if(!document.getElementById("mensajeSobre").innerHTML)
+   document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";}
 }
-
 function cartaAlAzar(){
- const r=Math.random()*100;
- let rareza;
- if(r<40) rareza="normal";
- else if(r<70) rareza="bueno";
- else if(r<90) rareza="muybueno";
- else rareza="prime";
+ const r=Math.random()*100;let rareza;
+ if(r<40)rareza="normal";else if(r<70)rareza="bueno";
+ else if(r<90)rareza="muybueno";else rareza="prime";
  let pool=CARTAS.filter(c=>c.rareza===rareza);
- if(!pool.length) pool=CARTAS.filter(c=>c.rareza==="bueno");
+ if(!pool.length)pool=CARTAS.filter(c=>c.rareza==="bueno");
  return pool[Math.floor(Math.random()*pool.length)];
 }
-
 function abrirSobre(){
  if(ultimoSobre===hoy())return;
  salieron=[cartaAlAzar(),cartaAlAzar()];
  salieron.forEach(c=>coleccion[c.id]=(coleccion[c.id]||0)+1);
  localStorage.setItem("pfl_cartas",JSON.stringify(coleccion));
  ultimoSobre=hoy();localStorage.setItem("pfl_sobre",ultimoSobre);
-
- const sobre=document.getElementById("sobreGrande");
- sobre.style.display="block";sobre.classList.remove("rompiendo");
- document.getElementById("reveladas").style.display="none";
- document.getElementById("cerrarApertura").style.display="none";
- document.getElementById("textoApertura").textContent="🎁 ¡Tu sobre de hoy!";
- document.getElementById("ayudaApertura").textContent="Tocá el sobre para abrirlo";
- document.getElementById("apertura").classList.add("abierto");
  pintarAlbum();
-}
 
-function romperSobre(){
- const sobre=document.getElementById("sobreGrande");
- sobre.classList.add("rompiendo");
- setTimeout(()=>{
-   sobre.style.display="none";
-   const hayPrime=salieron.some(c=>c.rareza==="prime");
-   document.getElementById("textoApertura").textContent=
-     hayPrime?"💎💎 ¡¡TE SALIÓ LA PRIME!! 💎💎":"🎉 ¡Esto te salió!";
-   document.getElementById("ayudaApertura").textContent="Tocá cada carta para darla vuelta";
-   const rev=document.getElementById("reveladas");
-   rev.innerHTML=salieron.map(c=>htmlCarta(c,coleccion[c.id])).join("");
-   rev.style.display="flex";
-   document.getElementById("cerrarApertura").style.display="block";
- },700);
-}
+ const fondo=document.createElement("div");
+ fondo.id="pfl-apertura";
+ fondo.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center;font-family:inherit";
+ fondo.innerHTML=`<h2 id="pfl-titulo" style="color:#fff;margin:0 0 6px">🎁 ¡Tu sobre de hoy!</h2>
+ <p id="pfl-ayuda" style="color:#fff;opacity:.85">Tocá el sobre para abrirlo</p>
+ <div id="pfl-sobre" style="font-size:130px;cursor:pointer;line-height:1.2">🎁</div>
+ <div id="pfl-reveladas" style="display:none;flex-wrap:wrap;gap:22px;justify-content:center"></div>
+ <button id="pfl-cerrar" style="display:none;margin-top:28px;border:0;cursor:pointer;padding:14px 30px;border-radius:99px;font-size:16px;font-weight:900;color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37)">Guardar en mi álbum ✅</button>`;
+ document.body.appendChild(fondo);
 
-function cerrarApertura(){
- document.getElementById("apertura").classList.remove("abierto");
- document.getElementById("mensajeSobre").innerHTML=
-  "🎉 Te salieron: <b>"+salieron.map(c=>c.aka+" "+c.temp+" ("+c.label+")").join("</b> y <b>")+"</b>";
- pintarAlbum();
+ const sobre=document.getElementById("pfl-sobre");
+ sobre.animate([
+   {transform:"translateY(0) rotate(-3deg)"},
+   {transform:"translateY(-16px) rotate(3deg)"},
+   {transform:"translateY(0) rotate(-3deg)"}
+ ],{duration:1200,iterations:Infinity,easing:"ease-in-out"});
+
+ sobre.onclick=()=>{
+   sobre.animate([
+     {transform:"scale(1) rotate(0deg)",opacity:1},
+     {transform:"scale(1.3) rotate(10deg)",opacity:1,offset:.4},
+     {transform:"scale(2.6) rotate(-6deg)",opacity:0}
+   ],{duration:700,easing:"ease-in",fill:"forwards"});
+   setTimeout(()=>{
+     sobre.style.display="none";
+     const hayPrime=salieron.some(c=>c.rareza==="prime");
+     document.getElementById("pfl-titulo").textContent=
+       hayPrime?"💎💎 ¡¡TE SALIÓ LA PRIME!! 💎💎":"🎉 ¡Esto te salió!";
+     document.getElementById("pfl-ayuda").textContent="Tocá cada carta para darla vuelta";
+     const rev=document.getElementById("pfl-reveladas");
+     rev.innerHTML=salieron.map(c=>htmlCarta(c,coleccion[c.id])).join("");
+     rev.style.display="flex";
+     [...rev.children].forEach((el,i)=>{
+       el.animate([
+         {transform:"translateY(110px) scale(.55) rotate(-9deg)",opacity:0},
+         {transform:"translateY(-14px) scale(1.06) rotate(2deg)",opacity:1,offset:.7},
+         {transform:"translateY(0) scale(1) rotate(0deg)",opacity:1}
+       ],{duration:700,delay:i*500,easing:"ease-out",fill:"backwards"});
+       if(salieron[i].rareza==="prime"){
+         setTimeout(()=>el.animate([
+           {filter:"drop-shadow(0 0 8px rgba(155,231,255,.6))"},
+           {filter:"drop-shadow(0 0 36px rgba(255,179,255,.95))"}
+         ],{duration:900,iterations:Infinity,direction:"alternate"}),1300);
+       }
+     });
+     const cerrar=document.getElementById("pfl-cerrar");
+     cerrar.style.display="block";
+     cerrar.onclick=()=>{
+       fondo.remove();
+       document.getElementById("mensajeSobre").innerHTML=
+        "🎉 Te salieron: <b>"+salieron.map(c=>c.aka+" "+c.temp+" ("+c.label+")").join("</b> y <b>")+"</b>";
+       pintarAlbum();
+     };
+   },700);
+ };
 }
 pintarAlbum();
 </script>
