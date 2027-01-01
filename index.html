@@ -136,7 +136,12 @@ img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 <p style="opacity:.8">Cupos limitados · Fecha límite a confirmar</p>
 </div>
 
-<style>
+ <button onclick="localStorage.removeItem('pfl_sobre');location.reload()"
+style="margin-top:12px;border:0;cursor:pointer;padding:10px 18px;border-radius:99px;font-weight:900;background:#d52b1e;color:#fff">
+🧪 Resetear mi sobre (solo para probar)
+ </button>
+
+ <style>
 .cartas-sec{max-width:1000px;margin:40px auto;padding:0 16px;text-align:center;color:#fff}
 .cartas-sec h2{letter-spacing:2px;text-transform:uppercase}
 #abrirSobre{border:0;cursor:pointer;padding:16px 28px;border-radius:99px;font-size:17px;font-weight:900;
@@ -180,6 +185,26 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .prime .cara{background:linear-gradient(160deg,#1b1030,#05070d 55%,#0d2430);border:3px solid #b8f3ff;box-shadow:0 0 38px rgba(150,220,255,.65)}
 .prime .rareza{background:linear-gradient(90deg,#ffb3ff,#9be7ff,#fff6a5);color:#111}
 .prime .logo-carta{filter:drop-shadow(0 0 16px rgba(155,231,255,.95)) drop-shadow(0 0 6px rgba(255,179,255,.8))}
+
+/* APERTURA DEL SOBRE */
+#apertura{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;display:none;
+flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center}
+#apertura.abierto{display:flex}
+#sobreGrande{font-size:130px;cursor:pointer;animation:flotar 1.2s ease-in-out infinite;
+filter:drop-shadow(0 20px 35px rgba(212,175,55,.45))}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+#sobreGrande.rompiendo{animation:romper .7s forwards}
+@keyframes romper{40%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(2.4);opacity:0}}
+#reveladas{display:none;flex-wrap:wrap;gap:22px;justify-content:center}
+#reveladas .carta{animation:aparecer .65s cubic-bezier(.2,1.6,.4,1) both}
+#reveladas .carta:nth-child(2){animation-delay:.45s}
+@keyframes aparecer{from{transform:translateY(90px) scale(.6) rotate(-8deg);opacity:0}
+to{transform:translateY(0) scale(1) rotate(0);opacity:1}}
+#reveladas .prime{animation:aparecer .65s cubic-bezier(.2,1.6,.4,1) both,brilloPrime 1s .7s ease-in-out infinite alternate}
+@keyframes brilloPrime{from{filter:drop-shadow(0 0 8px rgba(155,231,255,.6))}
+to{filter:drop-shadow(0 0 34px rgba(255,179,255,.95))}}
+#cerrarApertura{display:none;margin-top:28px;border:0;cursor:pointer;padding:14px 30px;border-radius:99px;
+font-size:16px;font-weight:900;color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37)}
 </style>
 
 <section class="cartas-sec" id="cartas">
@@ -190,6 +215,14 @@ padding:4px 10px;font-weight:900;font-size:13px}
 <p id="mensajeSobre"></p>
 <div class="album" id="album"></div>
 </section>
+
+<div id="apertura">
+<h2 id="textoApertura">🎁 ¡Tu sobre de hoy!</h2>
+<p id="ayudaApertura">Tocá el sobre para abrirlo</p>
+<div id="sobreGrande" onclick="romperSobre()">🎁</div>
+<div id="reveladas"></div>
+<button id="cerrarApertura" onclick="cerrarApertura()">Guardar en mi álbum ✅</button>
+</div>
 
 <script>
 const LOGO_PY="fmsparaguaylogo.png";
@@ -208,63 +241,94 @@ const CARTAS=[
 
 let coleccion=JSON.parse(localStorage.getItem("pfl_cartas")||"{}");
 let ultimoSobre=localStorage.getItem("pfl_sobre")||"";
+let salieron=[];
 const hoy=()=>new Date().toISOString().slice(0,10);
 
-function pintarAlbum(){
- document.getElementById("album").innerHTML=CARTAS.map(c=>{
-  const cant=coleccion[c.id]||0;
-  return `<div class="carta ${c.rareza} ${cant?"":"no-tiene"}" onclick="this.classList.toggle('girada')">
-   ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
-   ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
-   <div class="carta-inner">
-    <div class="cara frente">
-      <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
-      <img class="logo-carta" src="${c.logo}" alt="Logo de la liga">
-      <div class="aka">${cant?c.aka:"???"}</div>
-      <div class="datos">
-        <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
-        <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
-      </div>
-    </div>
-    <div class="cara atras">
-      <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
-      <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
-      ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
-      <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div>
-    </div>
+function htmlCarta(c,cant){
+ return `<div class="carta ${c.rareza} ${cant?"":"no-tiene"}" onclick="this.classList.toggle('girada')">
+  ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
+  ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
+  <div class="carta-inner">
+   <div class="cara frente">
+     <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+     <img class="logo-carta" src="${c.logo}" alt="Logo de la liga">
+     <div class="aka">${cant?c.aka:"???"}</div>
+     <div class="datos">
+       <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
+       <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
+     </div>
    </div>
-  </div>`;
- }).join("");
+   <div class="cara atras">
+     <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+     <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
+     ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
+     <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div>
+   </div>
+  </div>
+ </div>`;
+}
 
+function pintarAlbum(){
+ document.getElementById("album").innerHTML=
+  CARTAS.map(c=>htmlCarta(c,coleccion[c.id]||0)).join("");
  const btn=document.getElementById("abrirSobre");
  if(ultimoSobre===hoy()){
    btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";
-   document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";
+   if(!document.getElementById("mensajeSobre").innerHTML)
+     document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";
  }
 }
 
 function cartaAlAzar(){
  const r=Math.random()*100;
  let rareza;
- if(r<40) rareza="normal";        // 40% Normal
- else if(r<70) rareza="bueno";    // 30% Bueno
- else if(r<90) rareza="muybueno"; // 20% Muy bueno
- else rareza="prime";             // 10% Prime
-
+ if(r<40) rareza="normal";
+ else if(r<70) rareza="bueno";
+ else if(r<90) rareza="muybueno";
+ else rareza="prime";
  let pool=CARTAS.filter(c=>c.rareza===rareza);
- if(!pool.length) pool=CARTAS.filter(c=>c.rareza==="bueno"); // mientras no haya Normales
+ if(!pool.length) pool=CARTAS.filter(c=>c.rareza==="bueno");
  return pool[Math.floor(Math.random()*pool.length)];
 }
 
 function abrirSobre(){
  if(ultimoSobre===hoy())return;
- const salieron=[cartaAlAzar(),cartaAlAzar()];
+ salieron=[cartaAlAzar(),cartaAlAzar()];
  salieron.forEach(c=>coleccion[c.id]=(coleccion[c.id]||0)+1);
  localStorage.setItem("pfl_cartas",JSON.stringify(coleccion));
  ultimoSobre=hoy();localStorage.setItem("pfl_sobre",ultimoSobre);
+
+ const sobre=document.getElementById("sobreGrande");
+ sobre.style.display="block";sobre.classList.remove("rompiendo");
+ document.getElementById("reveladas").style.display="none";
+ document.getElementById("cerrarApertura").style.display="none";
+ document.getElementById("textoApertura").textContent="🎁 ¡Tu sobre de hoy!";
+ document.getElementById("ayudaApertura").textContent="Tocá el sobre para abrirlo";
+ document.getElementById("apertura").classList.add("abierto");
  pintarAlbum();
+}
+
+function romperSobre(){
+ const sobre=document.getElementById("sobreGrande");
+ sobre.classList.add("rompiendo");
+ setTimeout(()=>{
+   sobre.style.display="none";
+   const hayPrime=salieron.some(c=>c.rareza==="prime");
+   document.getElementById("textoApertura").textContent=
+     hayPrime?"💎💎 ¡¡TE SALIÓ LA PRIME!! 💎💎":"🎉 ¡Esto te salió!";
+   document.getElementById("ayudaApertura").textContent="Tocá cada carta para darla vuelta";
+   const rev=document.getElementById("reveladas");
+   rev.innerHTML=salieron.map(c=>htmlCarta(c,coleccion[c.id])).join("");
+   rev.style.display="flex";
+   document.getElementById("cerrarApertura").style.display="block";
+ },700);
+}
+
+function cerrarApertura(){
+ document.getElementById("apertura").classList.remove("abierto");
  document.getElementById("mensajeSobre").innerHTML=
   "🎉 Te salieron: <b>"+salieron.map(c=>c.aka+" "+c.temp+" ("+c.label+")").join("</b> y <b>")+"</b>";
+ pintarAlbum();
 }
 pintarAlbum();
 </script>
