@@ -7,23 +7,19 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;background:#050507}
-a{color:#7ea2ff;text-decoration:none}
+a{color:#7ea2ff}
 h1{letter-spacing:2px;text-transform:uppercase}
 .seccion{padding:28px 16px}
-.seccion.primera{
-background:radial-gradient(circle at 15% -10%,rgba(213,43,30,.42),transparent 45%),radial-gradient(circle at 85% -10%,rgba(0,56,168,.45),transparent 45%),linear-gradient(180deg,#0a0a12,#050507)
-}
-.seccion.under{
-background:radial-gradient(circle at 50% -10%,rgba(212,175,55,.38),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 14px),linear-gradient(180deg,#0d0c08,#050505)
-}
-.seccion.primera h1{background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.seccion.under h1{color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.35)}
+.primera{background:radial-gradient(circle at 15% -10%,rgba(213,43,30,.42),transparent 45%),radial-gradient(circle at 85% -10%,rgba(0,56,168,.45),transparent 45%),linear-gradient(180deg,#0a0a12,#050507)}
+.under{background:radial-gradient(circle at 50% -10%,rgba(212,175,55,.38),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 14px),linear-gradient(180deg,#0d0c08,#050505)}
+.primera h1{background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.under h1{color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.35)}
 .box{max-width:900px;margin:20px auto;padding:22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.16)}
-.seccion.under .box{border-color:rgba(212,175,55,.32);box-shadow:0 0 34px rgba(212,175,55,.10),0 20px 45px rgba(0,0,0,.45)}
+.under .box{border-color:rgba(212,175,55,.32)}
 .partido{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;margin:12px 0}
-.seccion.under .partido{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.02));border-color:rgba(212,175,55,.40)}
-.vs{font-size:22px;font-weight:900}
-.vs span{opacity:.7}
+.under .partido{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.02));border-color:rgba(212,175,55,.40)}
+.final{border:2px solid #fff;background:linear-gradient(160deg,rgba(213,43,30,.25),rgba(0,56,168,.25))}
+.vs{font-size:23px;font-weight:900}
 button{padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:4px;font-weight:bold;background:#10101a;color:#fff;cursor:pointer}
 button.elegido{border:0;color:#000}
 .primera button.elegido{background:linear-gradient(90deg,#ff4b3e,#fff)}
@@ -32,127 +28,178 @@ button.elegido{border:0;color:#000}
 .primera .grande{background:linear-gradient(90deg,#ff4b3e,#7aa7ff)}
 .under .grande{background:linear-gradient(180deg,#f7e08a,#d4af37 55%,#a8842a)}
 table{width:100%;max-width:720px;margin:16px auto;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
-th{padding:10px 4px;text-transform:uppercase;letter-spacing:1px;color:#000}
+th{padding:10px 4px;text-transform:uppercase;color:#000}
 .primera th{background:linear-gradient(90deg,#ff4b3e,#4d7cff)}
 .under th{background:linear-gradient(180deg,#f7e08a,#d4af37)}
 th:first-child{border-radius:12px 0 0 12px}
 th:last-child{border-radius:0 12px 12px 0}
-td{padding:10px 4px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:10px 4px;background:rgba(255,255,255,.06)}
 td:first-child{border-radius:12px 0 0 12px;font-weight:900}
 td:last-child{border-radius:0 12px 12px 0;font-weight:900}
-tr.playoffPrimera td{background:linear-gradient(90deg,rgba(213,43,30,.85),rgba(0,56,168,.30))}
-tr.descensoPrimera td{background:linear-gradient(90deg,rgba(80,80,80,.85),rgba(80,80,80,.30))}
+tr.zonaFinal td{background:linear-gradient(90deg,rgba(0,160,60,.85),rgba(0,160,60,.30));font-weight:900}
+tr.zonaPlayoff td{background:linear-gradient(90deg,rgba(212,175,55,.85),rgba(212,175,55,.30));font-weight:bold}
+tr.zonaDescenso td{background:linear-gradient(90deg,rgba(213,43,30,.90),rgba(213,43,30,.30));font-weight:900}
 tr.ascenso td{background:linear-gradient(90deg,rgba(0,160,60,.85),rgba(0,160,60,.30));font-weight:900}
 tr.playoff td{background:linear-gradient(90deg,rgba(212,175,55,.80),rgba(212,175,55,.25));font-weight:bold}
 tr.queda td{background:linear-gradient(90deg,rgba(90,90,90,.85),rgba(90,90,90,.30))}
-.veredicto{line-height:1.8;font-size:17px;margin-top:12px}
+.veredicto{line-height:1.8;font-size:17px}
 </style>
 </head>
 <body>
 
-<!-- PRIMERA -->
 <div class="seccion primera">
-<h1>🇵🇾 Simulador FMS Paraguay - Primera</h1>
+<h1>🇵🇾 Simulador Primera</h1>
 <a href="index.html">← Volver al inicio</a>
+<p>AEFL · T-FABRI · JUANPI · DANII</p>
 <div class="box" id="partidosPrimera"></div>
-<button class="grande" onclick="simularTodoPrimera()">🎲 Simular todo Primera</button>
-<button class="grande" style="background:#22222f;color:#fff;border:1px solid rgba(255,255,255,.3)" onclick="reiniciarPrimera()">↩️ Reiniciar</button>
+<button class="grande" onclick="simularPrimera()">🎲 Simular todo Primera</button>
+<button class="grande" style="background:#22222f;color:#fff" onclick="reiniciarPrimera()">↩️ Reiniciar</button>
 <div class="box">
-<h2 style="color:#fff">📊 Tabla Primera</h2>
+<h2>📊 Tabla Primera</h2>
 <table id="tablaPrimera"></table>
+<div style="text-align:left;max-width:520px;margin:14px auto;line-height:1.9;font-weight:bold">
+🟢 1° y 2° juegan la final<br>
+🟡 3° playoff de descenso contra el 2° del UNDER<br>
+🔴 4° descenso directo
+</div>
+<div id="finalPrimera"></div>
 <div id="veredictoPrimera" class="veredicto"></div>
 </div>
 </div>
 
-<!-- UNDER -->
 <div class="seccion under">
-<h1>🏆 Simulador FMS PY UNDER</h1>
+<h1>🏆 Simulador UNDER</h1>
+<p>TOTO · MAU · MILO</p>
 <div class="box" id="partidosUnder"></div>
-<button class="grande" onclick="simularTodoUnder()">🎲 Simular todo Under</button>
-<button class="grande" style="background:#14120a;color:#fff;border:1px solid rgba(212,175,55,.4)" onclick="reiniciarUnder()">↩️ Reiniciar</button>
+<button class="grande" onclick="simularUnder()">🎲 Simular todo Under</button>
+<button class="grande" style="background:#14120a;color:#fff" onclick="reiniciarUnder()">↩️ Reiniciar</button>
 <div class="box">
 <h2>📊 Tabla Under</h2>
 <table id="tablaUnder"></table>
 <div id="veredictoUnder" class="veredicto"></div>
 </div>
-<p style="opacity:.8">El 1° del Under asciende directo. El 2° va al playoff contra el 3° de Primera.</p>
 </div>
 
 <script>
-// CAMBIÁ ACÁ LOS DE PRIMERA SI QUERÉS, PAPÁ
-const PRIMERA = ["KAOTIK","ZETA","VAK","DAZ","KOD","NEON"];
-const PARTIDOS_PRIMERA = [
- {j:1,a:PRIMERA[0],b:PRIMERA[1]},{j:1,a:PRIMERA[2],b:PRIMERA[3]},{j:1,a:PRIMERA[4],b:PRIMERA[5]},
- {j:2,a:PRIMERA[0],b:PRIMERA[2]},{j:2,a:PRIMERA[1],b:PRIMERA[4]},{j:2,a:PRIMERA[3],b:PRIMERA[5]},
- {j:3,a:PRIMERA[0],b:PRIMERA[3]},{j:3,a:PRIMERA[1],b:PRIMERA[5]},{j:3,a:PRIMERA[2],b:PRIMERA[4]}
+const PRIMERA=["AEFL","T-FABRI","JUANPI","DANII"];
+const PARTIDOS_PRIMERA=[
+ {j:1,a:"DANII",b:"JUANPI"},
+ {j:1,a:"AEFL",b:"T-FABRI"},
+ {j:2,a:"AEFL",b:"JUANPI"},
+ {j:2,a:"T-FABRI",b:"DANII"},
+ {j:3,a:"AEFL",b:"DANII"},
+ {j:3,a:"JUANPI",b:"T-FABRI"}
 ];
-const UNDER_MCS = ["TOTO","MAU","MILO"];
-const PARTIDOS_UNDER = [
+const UNDER=["TOTO","MAU","MILO"];
+const PARTIDOS_UNDER=[
  {j:1,a:"TOTO",b:"MAU",descansa:"MILO"},
  {j:2,a:"MAU",b:"MILO",descansa:"TOTO"},
  {j:3,a:"TOTO",b:"MILO",descansa:"MAU"}
 ];
-let resPrimera = PARTIDOS_PRIMERA.map(function(){return null;});
-let resUnder = PARTIDOS_UNDER.map(function(){return null;});
+let resP=PARTIDOS_PRIMERA.map(function(){return null;});
+let resU=PARTIDOS_UNDER.map(function(){return null;});
+let campeonFinal=null;
 
 function pb(min,max){return Math.round((min+Math.random()*(max-min))*2)/2;}
-function elegirPrimera(i,g,r){
- const p=PARTIDOS_PRIMERA[i]; const per=g==p.a?p.b:p.a;
- resPrimera[i]={ganador:g,perdedor:per,replica:r,pb:{[g]:pb(82,112),[per]:r?pb(72,101):pb(60,92)}}; pintarPrimera();
+function resultado(p,g,rep){
+ const per=g==p.a?p.b:p.a;
+ const pbG=pb(82,112);
+ return {ganador:g,perdedor:per,replica:rep,
+  pb:{[g]:pbG,[per]:rep?pb(pbG-9,pbG-1):pb(60,pbG-10)}};
 }
-function elegirUnder(i,g,r){
- const p=PARTIDOS_UNDER[i]; const per=g==p.a?p.b:p.a;
- resUnder[i]={ganador:g,perdedor:per,replica:r,pb:{[g]:pb(82,112),[per]:r?pb(72,101):pb(60,92)}}; pintarUnder();
+function elegirP(i,g,rep){resP[i]=resultado(PARTIDOS_PRIMERA[i],g,rep);campeonFinal=null;pintarP();}
+function elegirU(i,g,rep){resU[i]=resultado(PARTIDOS_UNDER[i],g,rep);pintarU();}
+function simularPrimera(){
+ resP=PARTIDOS_PRIMERA.map(function(p){
+  return resultado(p,Math.random()<.5?p.a:p.b,Math.random()<.35);
+ });
+ const orden=tabla(PRIMERA,resP);
+ campeonFinal=Math.random()<.5?orden[0].mc:orden[1].mc;
+ pintarP();
 }
-function simularTodoPrimera(){
- resPrimera=PARTIDOS_PRIMERA.map(function(p){
-  const g=Math.random()<.5?p.a:p.b; const per=g==p.a?p.b:p.a; const rep=Math.random()<.35;
-  return {ganador:g,perdedor:per,replica:rep,pb:{[g]:pb(82,112),[per]:rep?pb(72,101):pb(60,92)}};
- }); pintarPrimera();
+function simularUnder(){
+ resU=PARTIDOS_UNDER.map(function(p){
+  return resultado(p,Math.random()<.5?p.a:p.b,Math.random()<.35);
+ });
+ pintarU();
 }
-function simularTodoUnder(){
- resUnder=PARTIDOS_UNDER.map(function(p){
-  const g=Math.random()<.5?p.a:p.b; const per=g==p.a?p.b:p.a; const rep=Math.random()<.35;
-  return {ganador:g,perdedor:per,replica:rep,pb:{[g]:pb(82,112),[per]:rep?pb(72,101):pb(60,92)}};
- }); pintarUnder();
+function reiniciarPrimera(){resP=PARTIDOS_PRIMERA.map(function(){return null;});campeonFinal=null;pintarP();}
+function reiniciarUnder(){resU=PARTIDOS_UNDER.map(function(){return null;});pintarU();}
+function tabla(mcs,resultados){
+ const datos={};
+ mcs.forEach(function(mc){datos[mc]={mc:mc,pj:0,pts:0,pb:0};});
+ resultados.forEach(function(r){
+  if(!r)return;
+  datos[r.ganador].pj++;datos[r.perdedor].pj++;
+  datos[r.ganador].pts+=r.replica?2:3;
+  datos[r.perdedor].pts+=r.replica?1:0;
+  datos[r.ganador].pb+=r.pb[r.ganador];
+  datos[r.perdedor].pb+=r.pb[r.perdedor];
+ });
+ return Object.values(datos).sort(function(x,y){return y.pts-x.pts||y.pb-x.pb;});
 }
-function reiniciarPrimera(){resPrimera=PARTIDOS_PRIMERA.map(function(){return null;});pintarPrimera();}
-function reiniciarUnder(){resUnder=PARTIDOS_UNDER.map(function(){return null;});pintarUnder();}
-
-function pintarPrimera(){
+function botones(p,i,r,funcion){
+ function b(g,rep,txt){
+  const activo=r&&r.ganador==g&&r.replica==rep;
+  return `<button class="${activo?"elegido":""}" onclick="${funcion}(${i},'${g}',${rep})">${txt}</button>`;
+ }
+ return b(p.a,false,p.a+" directo")+b(p.a,true,p.a+" réplica")+
+        b(p.b,true,p.b+" réplica")+b(p.b,false,p.b+" directo");
+}
+function pintarP(){
  document.getElementById("partidosPrimera").innerHTML=PARTIDOS_PRIMERA.map(function(p,i){
-  const r=resPrimera[i];
-  function b(g,rep,txt){const ac=r&&r.ganador==g&&r.replica==rep;return `<button class="${ac?"elegido":""}" onclick="elegirPrimera(${i},'${g}',${rep})">${txt}</button>`;}
-  return `<div class="partido"><b style="letter-spacing:2px">JORNADA ${p.j}</b><div class="vs">${p.a} <span>vs</span> ${p.b}</div>
-  ${b(p.a,false,p.a+" directo")} ${b(p.a,true,p.a+" réplica")} ${b(p.b,true,p.b+" réplica")} ${b(p.b,false,p.b+" directo")}
-  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}</div>`;
+  const r=resP[i];
+  return `<div class="partido"><b>JORNADA ${p.j}</b>
+  <div class="vs">⚔️ ${p.a} vs ${p.b}</div>
+  ${botones(p,i,r,"elegirP")}
+  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · PB ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}
+  </div>`;
  }).join("");
- const datos={}; PRIMERA.forEach(function(mc){datos[mc]={mc:mc,pj:0,pts:0,pb:0};});
- resPrimera.forEach(function(r){if(!r)return;datos[r.ganador].pj++;datos[r.perdedor].pj++;datos[r.ganador].pts+=r.replica?2:3;datos[r.perdedor].pts+=r.replica?1:0;datos[r.ganador].pb+=r.pb[r.ganador];datos[r.perdedor].pb+=r.pb[r.perdedor];});
- const orden=Object.values(datos).sort(function(x,y){return y.pts-x.pts||y.pb-x.pb;});
- document.getElementById("tablaPrimera").innerHTML="<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
- orden.map(function(d,i){const cl=i>=PRIMERA.length-2?"descensoPrimera":i==2?"playoffPrimera":"";return `<tr class="${cl}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;}).join("");
- const jug=resPrimera.filter(Boolean).length;
- document.getElementById("veredictoPrimera").innerHTML=jug<PARTIDOS_PRIMERA.length?`<p>Faltan ${PARTIDOS_PRIMERA.length-jug} batallas.</p>`:`<p>🏆 Campeón Primera: <b>${orden[0].mc}</b><br>⚔️ Playoff descenso: <b>${orden[2].mc}</b> vs 2° del Under<br>🔻 Descenso directo: <b>${orden[orden.length-1].mc}</b> y <b>${orden[orden.length-2].mc}</b></p>`;
+ const orden=tabla(PRIMERA,resP);
+ const clases=["zonaFinal","zonaFinal","zonaPlayoff","zonaDescenso"];
+ document.getElementById("tablaPrimera").innerHTML=
+ "<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
+ orden.map(function(d,i){
+  return `<tr class="${clases[i]}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;
+ }).join("");
+ const completa=resP.every(Boolean);
+ document.getElementById("finalPrimera").innerHTML=!completa?"":`
+  <div class="partido final"><b>🏆 FINAL</b>
+  <div class="vs">⚔️ ${orden[0].mc} vs ${orden[1].mc}</div>
+  <button class="${campeonFinal==orden[0].mc?"elegido":""}" onclick="campeonFinal='${orden[0].mc}';pintarP()">${orden[0].mc} campeón</button>
+  <button class="${campeonFinal==orden[1].mc?"elegido":""}" onclick="campeonFinal='${orden[1].mc}';pintarP()">${orden[1].mc} campeón</button>
+  </div>`;
+ document.getElementById("veredictoPrimera").innerHTML=!completa
+  ?`<p>Faltan ${resP.filter(function(r){return !r;}).length} batallas de liga.</p>`
+  :`<p>${campeonFinal?"🏆 Campeón de Primera: <b>"+campeonFinal+"</b><br>":"Elegí el campeón en la final 👆<br>"}
+    ⚔️ <b>${orden[2].mc}</b> al playoff de descenso contra el 2° del UNDER.<br>
+    🔻 <b>${orden[3].mc}</b> descenso directo.</p>`;
 }
-function pintarUnder(){
+function pintarU(){
  document.getElementById("partidosUnder").innerHTML=PARTIDOS_UNDER.map(function(p,i){
-  const r=resUnder[i];
-  function b(g,rep,txt){const ac=r&&r.ganador==g&&r.replica==rep;return `<button class="${ac?"elegido":""}" onclick="elegirUnder(${i},'${g}',${rep})">${txt}</button>`;}
-  return `<div class="partido"><b style="color:#d4af37">JORNADA ${p.j}</b><div class="vs">${p.a} <span>vs</span> ${p.b}</div><p style="opacity:.7">Descansa: ${p.descansa}</p>
-  ${b(p.a,false,p.a+" directo")} ${b(p.a,true,p.a+" réplica")} ${b(p.b,true,p.b+" réplica")} ${b(p.b,false,p.b+" directo")}
-  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}</div>`;
+  const r=resU[i];
+  return `<div class="partido"><b style="color:#d4af37">JORNADA ${p.j}</b>
+  <div class="vs">⚔️ ${p.a} vs ${p.b}</div>
+  <p style="opacity:.7">Descansa: ${p.descansa}</p>
+  ${botones(p,i,r,"elegirU")}
+  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · PB ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}
+  </div>`;
  }).join("");
- const datos={}; UNDER_MCS.forEach(function(mc){datos[mc]={mc:mc,pj:0,pts:0,pb:0};});
- resUnder.forEach(function(r){if(!r)return;datos[r.ganador].pj++;datos[r.perdedor].pj++;datos[r.ganador].pts+=r.replica?2:3;datos[r.perdedor].pts+=r.replica?1:0;datos[r.ganador].pb+=r.pb[r.ganador];datos[r.perdedor].pb+=r.pb[r.perdedor];});
- const orden=Object.values(datos).sort(function(x,y){return y.pts-x.pts||y.pb-x.pb;});
+ const orden=tabla(UNDER,resU);
  const clases=["ascenso","playoff","queda"];
- document.getElementById("tablaUnder").innerHTML="<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
- orden.map(function(d,i){return `<tr class="${clases[i]}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;}).join("");
- const jug=resUnder.filter(Boolean).length;
- document.getElementById("veredictoUnder").innerHTML=jug<3?`<p>Faltan ${3-jug} batallas.</p>`:`<p>🏆 <b>${orden[0].mc}</b> campeón del Under y asciende directo.<br>⚔️ <b>${orden[1].mc}</b> va al playoff contra el 3° de Primera.<br>🥉 <b>${orden[2].mc}</b> se queda.</p>`;
+ document.getElementById("tablaUnder").innerHTML=
+ "<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
+ orden.map(function(d,i){
+  return `<tr class="${clases[i]}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;
+ }).join("");
+ document.getElementById("veredictoUnder").innerHTML=!resU.every(Boolean)
+  ?`<p>Faltan ${resU.filter(function(r){return !r;}).length} batallas.</p>`
+  :`<p>🏆 <b>${orden[0].mc}</b> campeón del UNDER y asciende directo.<br>
+    ⚔️ <b>${orden[1].mc}</b> al playoff contra el 3° de Primera.<br>
+    🥉 <b>${orden[2].mc}</b> se queda en el UNDER.</p>`;
 }
-pintarPrimera();pintarUnder();
+pintarP();
+pintarU();
 </script>
 </body>
 </html>
