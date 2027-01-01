@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador | FMS Paraguay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:Arial,sans-serif;text-align:center;background:#050507}
+a{color:#7ea2ff;text-decoration:none}
+h1{letter-spacing:2px;text-transform:uppercase}
+.seccion{padding:28px 16px}
+.seccion.primera{
+background:radial-gradient(circle at 15% -10%,rgba(213,43,30,.42),transparent 45%),radial-gradient(circle at 85% -10%,rgba(0,56,168,.45),transparent 45%),linear-gradient(180deg,#0a0a12,#050507)
+}
+.seccion.under{
+background:radial-gradient(circle at 50% -10%,rgba(212,175,55,.38),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0 2px,transparent 2px 14px),linear-gradient(180deg,#0d0c08,#050505)
+}
+.seccion.primera h1{background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seccion.under h1{color:#d4af37;text-shadow:0 0 24px rgba(212,175,55,.35)}
+.box{max-width:900px;margin:20px auto;padding:22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.16)}
+.seccion.under .box{border-color:rgba(212,175,55,.32);box-shadow:0 0 34px rgba(212,175,55,.10),0 20px 45px rgba(0,0,0,.45)}
+.partido{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;margin:12px 0}
+.seccion.under .partido{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.02));border-color:rgba(212,175,55,.40)}
+.vs{font-size:22px;font-weight:900}
+.vs span{opacity:.7}
+button{padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);margin:4px;font-weight:bold;background:#10101a;color:#fff;cursor:pointer}
+button.elegido{border:0;color:#000}
+.primera button.elegido{background:linear-gradient(90deg,#ff4b3e,#fff)}
+.under button.elegido{background:linear-gradient(180deg,#f7e08a,#d4af37 55%,#a8842a)}
+.grande{padding:14px 22px;border-radius:999px;font-size:16px;border:0;color:#000}
+.primera .grande{background:linear-gradient(90deg,#ff4b3e,#7aa7ff)}
+.under .grande{background:linear-gradient(180deg,#f7e08a,#d4af37 55%,#a8842a)}
+table{width:100%;max-width:720px;margin:16px auto;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}
+th{padding:10px 4px;text-transform:uppercase;letter-spacing:1px;color:#000}
+.primera th{background:linear-gradient(90deg,#ff4b3e,#4d7cff)}
+.under th{background:linear-gradient(180deg,#f7e08a,#d4af37)}
+th:first-child{border-radius:12px 0 0 12px}
+th:last-child{border-radius:0 12px 12px 0}
+td{padding:10px 4px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+td:first-child{border-radius:12px 0 0 12px;font-weight:900}
+td:last-child{border-radius:0 12px 12px 0;font-weight:900}
+tr.playoffPrimera td{background:linear-gradient(90deg,rgba(213,43,30,.85),rgba(0,56,168,.30))}
+tr.descensoPrimera td{background:linear-gradient(90deg,rgba(80,80,80,.85),rgba(80,80,80,.30))}
+tr.ascenso td{background:linear-gradient(90deg,rgba(0,160,60,.85),rgba(0,160,60,.30));font-weight:900}
+tr.playoff td{background:linear-gradient(90deg,rgba(212,175,55,.80),rgba(212,175,55,.25));font-weight:bold}
+tr.queda td{background:linear-gradient(90deg,rgba(90,90,90,.85),rgba(90,90,90,.30))}
+.veredicto{line-height:1.8;font-size:17px;margin-top:12px}
+</style>
+</head>
+<body>
+
+<!-- PRIMERA -->
+<div class="seccion primera">
+<h1>🇵🇾 Simulador FMS Paraguay - Primera</h1>
+<a href="index.html">← Volver al inicio</a>
+<div class="box" id="partidosPrimera"></div>
+<button class="grande" onclick="simularTodoPrimera()">🎲 Simular todo Primera</button>
+<button class="grande" style="background:#22222f;color:#fff;border:1px solid rgba(255,255,255,.3)" onclick="reiniciarPrimera()">↩️ Reiniciar</button>
+<div class="box">
+<h2 style="color:#fff">📊 Tabla Primera</h2>
+<table id="tablaPrimera"></table>
+<div id="veredictoPrimera" class="veredicto"></div>
+</div>
+</div>
+
+<!-- UNDER -->
+<div class="seccion under">
+<h1>🏆 Simulador FMS PY UNDER</h1>
+<div class="box" id="partidosUnder"></div>
+<button class="grande" onclick="simularTodoUnder()">🎲 Simular todo Under</button>
+<button class="grande" style="background:#14120a;color:#fff;border:1px solid rgba(212,175,55,.4)" onclick="reiniciarUnder()">↩️ Reiniciar</button>
+<div class="box">
+<h2>📊 Tabla Under</h2>
+<table id="tablaUnder"></table>
+<div id="veredictoUnder" class="veredicto"></div>
+</div>
+<p style="opacity:.8">El 1° del Under asciende directo. El 2° va al playoff contra el 3° de Primera.</p>
+</div>
+
+<script>
+// CAMBIÁ ACÁ LOS DE PRIMERA SI QUERÉS, PAPÁ
+const PRIMERA = ["KAOTIK","ZETA","VAK","DAZ","KOD","NEON"];
+const PARTIDOS_PRIMERA = [
+ {j:1,a:PRIMERA[0],b:PRIMERA[1]},{j:1,a:PRIMERA[2],b:PRIMERA[3]},{j:1,a:PRIMERA[4],b:PRIMERA[5]},
+ {j:2,a:PRIMERA[0],b:PRIMERA[2]},{j:2,a:PRIMERA[1],b:PRIMERA[4]},{j:2,a:PRIMERA[3],b:PRIMERA[5]},
+ {j:3,a:PRIMERA[0],b:PRIMERA[3]},{j:3,a:PRIMERA[1],b:PRIMERA[5]},{j:3,a:PRIMERA[2],b:PRIMERA[4]}
+];
+const UNDER_MCS = ["TOTO","MAU","MILO"];
+const PARTIDOS_UNDER = [
+ {j:1,a:"TOTO",b:"MAU",descansa:"MILO"},
+ {j:2,a:"MAU",b:"MILO",descansa:"TOTO"},
+ {j:3,a:"TOTO",b:"MILO",descansa:"MAU"}
+];
+let resPrimera = PARTIDOS_PRIMERA.map(function(){return null;});
+let resUnder = PARTIDOS_UNDER.map(function(){return null;});
+
+function pb(min,max){return Math.round((min+Math.random()*(max-min))*2)/2;}
+function elegirPrimera(i,g,r){
+ const p=PARTIDOS_PRIMERA[i]; const per=g==p.a?p.b:p.a;
+ resPrimera[i]={ganador:g,perdedor:per,replica:r,pb:{[g]:pb(82,112),[per]:r?pb(72,101):pb(60,92)}}; pintarPrimera();
+}
+function elegirUnder(i,g,r){
+ const p=PARTIDOS_UNDER[i]; const per=g==p.a?p.b:p.a;
+ resUnder[i]={ganador:g,perdedor:per,replica:r,pb:{[g]:pb(82,112),[per]:r?pb(72,101):pb(60,92)}}; pintarUnder();
+}
+function simularTodoPrimera(){
+ resPrimera=PARTIDOS_PRIMERA.map(function(p){
+  const g=Math.random()<.5?p.a:p.b; const per=g==p.a?p.b:p.a; const rep=Math.random()<.35;
+  return {ganador:g,perdedor:per,replica:rep,pb:{[g]:pb(82,112),[per]:rep?pb(72,101):pb(60,92)}};
+ }); pintarPrimera();
+}
+function simularTodoUnder(){
+ resUnder=PARTIDOS_UNDER.map(function(p){
+  const g=Math.random()<.5?p.a:p.b; const per=g==p.a?p.b:p.a; const rep=Math.random()<.35;
+  return {ganador:g,perdedor:per,replica:rep,pb:{[g]:pb(82,112),[per]:rep?pb(72,101):pb(60,92)}};
+ }); pintarUnder();
+}
+function reiniciarPrimera(){resPrimera=PARTIDOS_PRIMERA.map(function(){return null;});pintarPrimera();}
+function reiniciarUnder(){resUnder=PARTIDOS_UNDER.map(function(){return null;});pintarUnder();}
+
+function pintarPrimera(){
+ document.getElementById("partidosPrimera").innerHTML=PARTIDOS_PRIMERA.map(function(p,i){
+  const r=resPrimera[i];
+  function b(g,rep,txt){const ac=r&&r.ganador==g&&r.replica==rep;return `<button class="${ac?"elegido":""}" onclick="elegirPrimera(${i},'${g}',${rep})">${txt}</button>`;}
+  return `<div class="partido"><b style="letter-spacing:2px">JORNADA ${p.j}</b><div class="vs">${p.a} <span>vs</span> ${p.b}</div>
+  ${b(p.a,false,p.a+" directo")} ${b(p.a,true,p.a+" réplica")} ${b(p.b,true,p.b+" réplica")} ${b(p.b,false,p.b+" directo")}
+  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}</div>`;
+ }).join("");
+ const datos={}; PRIMERA.forEach(function(mc){datos[mc]={mc:mc,pj:0,pts:0,pb:0};});
+ resPrimera.forEach(function(r){if(!r)return;datos[r.ganador].pj++;datos[r.perdedor].pj++;datos[r.ganador].pts+=r.replica?2:3;datos[r.perdedor].pts+=r.replica?1:0;datos[r.ganador].pb+=r.pb[r.ganador];datos[r.perdedor].pb+=r.pb[r.perdedor];});
+ const orden=Object.values(datos).sort(function(x,y){return y.pts-x.pts||y.pb-x.pb;});
+ document.getElementById("tablaPrimera").innerHTML="<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
+ orden.map(function(d,i){const cl=i>=PRIMERA.length-2?"descensoPrimera":i==2?"playoffPrimera":"";return `<tr class="${cl}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;}).join("");
+ const jug=resPrimera.filter(Boolean).length;
+ document.getElementById("veredictoPrimera").innerHTML=jug<PARTIDOS_PRIMERA.length?`<p>Faltan ${PARTIDOS_PRIMERA.length-jug} batallas.</p>`:`<p>🏆 Campeón Primera: <b>${orden[0].mc}</b><br>⚔️ Playoff descenso: <b>${orden[2].mc}</b> vs 2° del Under<br>🔻 Descenso directo: <b>${orden[orden.length-1].mc}</b> y <b>${orden[orden.length-2].mc}</b></p>`;
+}
+function pintarUnder(){
+ document.getElementById("partidosUnder").innerHTML=PARTIDOS_UNDER.map(function(p,i){
+  const r=resUnder[i];
+  function b(g,rep,txt){const ac=r&&r.ganador==g&&r.replica==rep;return `<button class="${ac?"elegido":""}" onclick="elegirUnder(${i},'${g}',${rep})">${txt}</button>`;}
+  return `<div class="partido"><b style="color:#d4af37">JORNADA ${p.j}</b><div class="vs">${p.a} <span>vs</span> ${p.b}</div><p style="opacity:.7">Descansa: ${p.descansa}</p>
+  ${b(p.a,false,p.a+" directo")} ${b(p.a,true,p.a+" réplica")} ${b(p.b,true,p.b+" réplica")} ${b(p.b,false,p.b+" directo")}
+  ${r?`<p>🏆 ${r.ganador}${r.replica?" en réplica":" directo"} · ${String(r.pb[p.a]).replace(".",",")} - ${String(r.pb[p.b]).replace(".",",")}</p>`:""}</div>`;
+ }).join("");
+ const datos={}; UNDER_MCS.forEach(function(mc){datos[mc]={mc:mc,pj:0,pts:0,pb:0};});
+ resUnder.forEach(function(r){if(!r)return;datos[r.ganador].pj++;datos[r.perdedor].pj++;datos[r.ganador].pts+=r.replica?2:3;datos[r.perdedor].pts+=r.replica?1:0;datos[r.ganador].pb+=r.pb[r.ganador];datos[r.perdedor].pb+=r.pb[r.perdedor];});
+ const orden=Object.values(datos).sort(function(x,y){return y.pts-x.pts||y.pb-x.pb;});
+ const clases=["ascenso","playoff","queda"];
+ document.getElementById("tablaUnder").innerHTML="<tr><th>#</th><th>MC</th><th>PJ</th><th>PTS</th><th>PB</th></tr>"+
+ orden.map(function(d,i){return `<tr class="${clases[i]}"><td>${i+1}</td><td>${d.mc}</td><td>${d.pj}</td><td>${d.pts}</td><td>${String(d.pb).replace(".",",")}</td></tr>`;}).join("");
+ const jug=resUnder.filter(Boolean).length;
+ document.getElementById("veredictoUnder").innerHTML=jug<3?`<p>Faltan ${3-jug} batallas.</p>`:`<p>🏆 <b>${orden[0].mc}</b> campeón del Under y asciende directo.<br>⚔️ <b>${orden[1].mc}</b> va al playoff contra el 3° de Primera.<br>🥉 <b>${orden[2].mc}</b> se queda.</p>`;
+}
+pintarPrimera();pintarUnder();
+</script>
+</body>
+</html>
