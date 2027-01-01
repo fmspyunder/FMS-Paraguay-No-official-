@@ -31,6 +31,98 @@ h1{margin:8px 0 4px;font-size:36px}
 <p class="sub">Todo lo que pasa en FMS Paraguay</p>
 </div>
 
+<style>
+.noticias{max-width:900px;margin:30px auto;padding:0 16px;text-align:left}
+.noticias h2{text-align:center;letter-spacing:2px;text-transform:uppercase;
+background:linear-gradient(90deg,#ff4b3e,#fff,#4d7cff);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.noticia{margin:16px 0;padding:22px;border-radius:18px;color:#fff;
+background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.45);
+animation:subirNoticia .7s ease-out both}
+.noticia:nth-child(3){animation-delay:.10s}
+.noticia:nth-child(4){animation-delay:.20s}
+.noticia:nth-child(5){animation-delay:.30s}
+.noticia:nth-child(6){animation-delay:.40s}
+.noticia:nth-child(7){animation-delay:.50s}
+@keyframes subirNoticia{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.noticia.dorada{border:1px solid rgba(212,175,55,.45);
+background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(255,255,255,.02))}
+.etiqueta{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;
+font-weight:900;letter-spacing:2px;color:#000;
+background:linear-gradient(90deg,#ff4b3e,#7aa7ff)}
+.noticia.dorada .etiqueta{background:linear-gradient(180deg,#f7e08a,#d4af37)}
+.noticia h3{margin:12px 0 8px;font-size:24px;line-height:1.25}
+.noticia p{line-height:1.65;opacity:.94;margin:0}
+.noticia b{color:#f7e08a}
+</style>
+
+<section class="noticias" id="noticias">
+<h2>📰 Noticias</h2>
+
+<article class="noticia">
+<span class="etiqueta">🎬 VIDEO ESPECIAL</span>
+<h3>🎆 El 1 de enero se recibe el año como se debe: con FMS Paraguay</h3>
+<p>El año no empieza el 1 de enero. El año empieza cuando suena el beat.</p>
+<p style="margin-top:10px">Se viene un <b>video especial para recibir el año</b>,
+para arrancar el 2027 con la liga en la cabeza y la corona en la mira.
+Primera, UNDER, final, playoff y descenso: todo lo que se viene, en un solo video.</p>
+<p style="margin-top:10px">Guardate la fecha, papá: <b>1 de enero</b>. El que pestañea, se lo pierde. 👀🔥</p>
+</article>
+
+<article class="noticia dorada">
+<span class="etiqueta">📈 RÉCORD DE LA LIGA</span>
+<h3>🚀 ¡230 visitas! El primer video de FMS Paraguay explotó</h3>
+<p>Era el primer video. Nadie sabía qué iba a pasar. Y pasó esto:
+<b>230 visitas</b> y contando.</p>
+<p style="margin-top:10px">Para un debut, es un éxito total. La gente llegó,
+miró y se quedó. Esto recién empieza, y si el primer video hizo este ruido,
+imaginen lo que se viene con la <b>Temporada 2 de Primera</b> y el
+<b>UNDER</b> en marcha.</p>
+<p style="margin-top:10px">Gracias a cada uno que entró. <b>Esto es de ustedes también.</b> 🇵🇾🏆</p>
+</article>
+
+<article class="noticia">
+<span class="etiqueta">PRIMERA · TEMPORADA 2</span>
+<h3>🇵🇾 Cuatro MC, una corona: AEFL, T-FABRI, JUANPI y DANII</h3>
+<p>La Temporada 2 de Primera ya tiene a sus cuatro protagonistas. Serán
+<b>3 jornadas</b> y después la gran definición: el <b>1° y el 2° de la tabla
+juegan la final directa</b> por el título.</p>
+<p style="margin-top:10px">Abajo la pelea también quema: el <b>3° va al playoff
+de descenso</b> contra el 2° del UNDER y el <b>4° desciende directo</b>.</p>
+</article>
+
+<article class="noticia dorada">
+<span class="etiqueta">UNDER · TEMPORADA 1</span>
+<h3>👑 MAU baja al UNDER: TOTO, MAU y MILO por el ascenso</h3>
+<p>La bomba de la temporada: <b>MAU, campeón de la Temporada 1 de Primera</b>,
+compite en el UNDER contra <b>TOTO</b> y <b>MILO</b>.</p>
+<p style="margin-top:10px">El primero se corona campeón y <b>asciende directo</b>.
+El segundo va al <b>playoff</b> contra el 3° de Primera. El tercero se queda.</p>
+</article>
+
+<article class="noticia">
+<span class="etiqueta">RÉCORDS</span>
+<h3>📜 T-FABRI, subcampeón y dueño del mayor PB: 85</h3>
+<p><b>T-FABRI</b> fue el subcampeón de la T1 y todavía conserva el récord de
+<b>mayor PB en una batalla, con 85</b>. Además se llevó Mejor Punchline,
+Mejor Respuesta y Mejor Minuto.</p>
+<p style="margin-top:10px">Del otro lado, <b>AEFL</b> fue elegido <b>Mejor MC</b>
+y también ganó <b>Mejor Minuto</b>. Y MAU lidera en victorias directas,
+MVP de jornada y es el campeón más joven.</p>
+</article>
+
+<article class="noticia dorada">
+<span class="etiqueta">PARA LOS FANS</span>
+<h3>🔮 Ya podés simular Primera y UNDER</h3>
+<p>En el <b>Simulador</b> elegís los resultados de cada jornada y la tabla se
+mueve sola: finalistas, playoff, descenso y ascenso, todo en vivo.</p>
+<p style="margin-top:10px;text-align:center">
+<a href="simulador.html" style="display:inline-block;background:linear-gradient(90deg,#d52b1e,#ffffff,#d4af37);color:#000;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:900">🔮 IR AL SIMULADOR</a>
+</p>
+</article>
+</section>
+  
 <div class="noticia">
 <span class="etiqueta dorada">Histórica</span><span class="fecha">31 de diciembre de 2026</span>
 <h2>🚨 NOCHE HISTÓRICA DE EXHIBICIONES: AEFL PARA UNA BATALLA EN LLAMADA Y MAU GANA TRAS 3 RÉPLICAS</h2>
