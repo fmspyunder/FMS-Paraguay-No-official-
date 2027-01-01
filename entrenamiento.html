@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,6 +19,7 @@ h1{letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,
 #beatInfo{opacity:.85;margin-top:8px}
 .accion{padding:16px 28px;border-radius:12px;border:0;margin:6px;font-weight:bold;font-size:17px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#d52b1e,#0038a8)}
 .accion.secundario{background:#22222f;border:1px solid rgba(255,255,255,.35)}
+.accion:disabled{opacity:.5}
 a{color:#7ea2ff}
 audio{width:100%;margin-top:16px}
 </style>
@@ -112,15 +114,23 @@ function formatoTiempo(s){
  const segundos = String(s%60).padStart(2,"0");
  return minutos + ":" + segundos;
 }
+const golpesMemoria = {};
 async function detectarGolpe(beat){
- const guardado = localStorage["golpe_" + beat];
- if(guardado) return parseFloat(guardado);
+ if(golpesMemoria[beat] !== undefined) return golpesMemoria[beat];
+ try{
+  const guardados = JSON.parse(localStorage.getItem("golpesBeats") || "{}");
+  if(guardados[beat] !== undefined){
+   golpesMemoria[beat] = guardados[beat];
+   return guardados[beat];
+  }
+ }catch(e){}
  try{
   const respuesta = await fetch(beat);
   const datos = await respuesta.arrayBuffer();
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const buffer = await ctx.decodeAudioData(datos);
-  const offline = new OfflineAudioContext(1,buffer.length,buffer.sampleRate);
+  const segundos = Math.min(35,buffer.duration);
+  const offline = new OfflineAudioContext(1,Math.floor(22050 * segundos),22050);
   const fuente = offline.createBufferSource();
   fuente.buffer = buffer;
   const filtro = offline.createBiquadFilter();
@@ -131,18 +141,17 @@ async function detectarGolpe(beat){
   fuente.start();
   const grave = await offline.startRendering();
   const canal = grave.getChannelData(0);
-  const sr = buffer.sampleRate;
-  const ventana = 1024;
-  const salto = 512;
-  const limite = Math.min(canal.length,Math.floor(sr * 35));
+  const sr = 22050;
+  const ventana = 512;
+  const salto = 256;
   const energias = [];
-  for(let i = 0; i + ventana < limite; i += salto){
+  for(let i = 0; i + ventana < canal.length; i += salto){
    let suma = 0;
    for(let j = i; j < i + ventana; j++) suma += canal[j] * canal[j];
    energias.push(Math.sqrt(suma / ventana));
   }
   const golpes = energias.map(function(e,i){
-   const antes = energias.slice(Math.max(0,i-8),i);
+   const antes = energias.slice(Math.max(0,i-16),i);
    const promedio = antes.length ? antes.reduce(function(a,b){return a+b;},0) / antes.length : 0;
    return Math.max(0,e - promedio);
   });
@@ -150,7 +159,12 @@ async function detectarGolpe(beat){
   let indice = golpes.findIndex(function(g){return g >= maximo * 0.65;});
   if(indice < 0) indice = golpes.indexOf(maximo);
   const segundo = Math.max(0,(indice * salto) / sr - 0.02);
-  localStorage["golpe_" + beat] = segundo;
+  golpesMemoria[beat] = segundo;
+  try{
+   const guardados = JSON.parse(localStorage.getItem("golpesBeats") || "{}");
+   guardados[beat] = segundo;
+   localStorage.setItem("golpesBeats",JSON.stringify(guardados));
+  }catch(e){}
   ctx.close();
   return segundo;
  }catch(e){
@@ -179,8 +193,8 @@ async function reproducirBeat(beat){
   audio.play();
  };
  audio.src = beat;
- audio.play();
- $("beatInfo").textContent = "🎧 Beat aleatorio: " + beat + " · golpe en " + inicioActual.toFixed(2).replace(".",",") + "s";
+ await audio.play();
+ $("beatInfo").textContent = "🎧 Beat aleatorio: " + beat + " · golpe en " + inicioActual.toFixed(2).replace(".",",") + "s · guardado ✅";
 }
 function mostrarInicio(){
  if(actual == "easy" || actual == "hard"){
@@ -274,21 +288,26 @@ function pararTodo(){
  $("audio").pause();
  $("audio").volume = 1;
 }
-function empezar(){
+async function empezar(){
  pararTodo();
  restante = formatos[actual].duracion;
  turnoRival = true;
  ronda = 1;
  $("audio").volume = 1;
+ $("btnEmpezar").disabled = true;
  const beat = azarDistinto(beats,JSON.stringify(ultimoBeat));
  ultimoBeat = beat;
  if(actual == "deluxe"){
   beatDeluxe = beat;
   $("audio").pause();
   $("beatInfo").textContent = "🎙️ A capela... el beat entra a los 60s";
+  detectarGolpe(beat);
  }else{
-  reproducirBeat(beat);
+  $("palabra").textContent = "🎧 Buscando el golpe...";
+  $("tiempo").textContent = formatoTiempo(restante);
+  await reproducirBeat(beat);
  }
+ $("btnEmpezar").disabled = false;
  mostrarInicio();
  cicloPalabras();
  $("tiempo").textContent = formatoTiempo(restante);
@@ -306,6 +325,7 @@ function empezar(){
 $("btnEmpezar").onclick = empezar;
 $("btnParar").onclick = function(){
  pararTodo();
+ $("btnEmpezar").disabled = false;
  $("palabra").textContent = "¿Listo?";
  $("tiempo").textContent = "";
  $("beatInfo").textContent = "";
