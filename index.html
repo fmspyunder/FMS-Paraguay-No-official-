@@ -147,6 +147,136 @@ img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 <p style="opacity:.8">Cupos limitados · Fecha límite a confirmar</p>
 </div>
 
+<style>
+.cartas-sec{max-width:1000px;margin:40px auto;padding:0 16px;text-align:center;color:#fff}
+.cartas-sec h2{letter-spacing:2px;text-transform:uppercase}
+#abrirSobre{border:0;cursor:pointer;padding:16px 28px;border-radius:99px;font-size:17px;font-weight:900;
+color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37);box-shadow:0 14px 32px rgba(212,175,55,.35)}
+#abrirSobre:disabled{opacity:.45;cursor:not-allowed}
+#mensajeSobre{opacity:.85;font-weight:bold}
+.album{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:26px}
+.carta{width:230px;height:345px;perspective:1100px;cursor:pointer;position:relative}
+.carta-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.carta.girada .carta-inner{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;padding:18px;overflow:hidden;
+box-shadow:0 20px 42px rgba(0,0,0,.55);text-align:center}
+.atras{transform:rotateY(180deg)}
+.rareza{display:inline-block;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.temp{float:right;font-weight:900;opacity:.85}
+.logo-carta{width:128px;height:128px;object-fit:contain;margin:18px auto 8px;display:block}
+.aka{font-size:34px;font-weight:900;line-height:1}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.dato{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px}
+.dato small{display:block;font-size:10px;letter-spacing:2px;opacity:.65;font-weight:900;text-transform:uppercase}
+.sello{position:absolute;top:52px;right:-38px;transform:rotate(35deg);background:#d52b1e;color:#fff;
+font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 42px;z-index:3}
+.cantidad{position:absolute;left:12px;bottom:12px;z-index:3;background:#fff;color:#111;border-radius:99px;
+padding:4px 10px;font-weight:900;font-size:13px}
+.titulo{text-align:left;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
+.pb{margin-top:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:13px}
+.pb small{display:block;letter-spacing:3px;font-size:11px;opacity:.65;font-weight:900}
+.pb strong{font-size:40px;line-height:1}
+.no-tiene{filter:grayscale(1);opacity:.38}
+
+.normal .cara{background:linear-gradient(160deg,#3a3f47,#171a1f);border:3px solid #8b939e}
+.normal .rareza{background:#8b939e;color:#111}.normal .logo-carta{filter:grayscale(1) brightness(1.5)}
+.bueno .cara{background:linear-gradient(160deg,#123a75,#071426);border:3px solid #2f8cff;box-shadow:0 0 28px rgba(47,140,255,.45)}
+.bueno .rareza{background:#2f8cff;color:#fff}.bueno .logo-carta{filter:hue-rotate(185deg) saturate(2) brightness(1.25)}
+.muybueno .cara{background:linear-gradient(160deg,#4a3605,#171106);border:3px solid #d4af37;box-shadow:0 0 30px rgba(212,175,55,.5)}
+.muybueno .rareza{background:linear-gradient(90deg,#f7e08a,#d4af37);color:#111}
+.muybueno .logo-carta{filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.12)}
+.prime .cara{background:linear-gradient(160deg,#1b1030,#05070d 55%,#0d2430);border:3px solid #b8f3ff;box-shadow:0 0 38px rgba(150,220,255,.65)}
+.prime .rareza{background:linear-gradient(90deg,#ffb3ff,#9be7ff,#fff6a5);color:#111}
+.prime .logo-carta{filter:saturate(2.4) hue-rotate(35deg) brightness(1.35) drop-shadow(0 0 14px rgba(155,231,255,.9))}
+</style>
+
+<section class="cartas-sec" id="cartas">
+<h2>🎴 Cartas coleccionables</h2>
+<p>Un sobre gratis por día. Cada sobre trae <b>2 cartas</b>.</p>
+<p>⚪ Normal 40% · 🔵 Bueno 30% · 🟡 Muy bueno 20% · 💎 Prime 10%</p>
+<button id="abrirSobre" onclick="abrirSobre()">🎁 Abrir sobre de hoy</button>
+<p id="mensajeSobre"></p>
+<div class="album" id="album"></div>
+</section>
+
+<script>
+const LOGO_PY="fmsparaguaylogo.png";
+const LOGO_UNDER="fmspyunderlogo.png";
+
+const CARTAS=[
+{id:"mau-t1",aka:"MAU",temp:"T1",rareza:"prime",label:"💎 Prime",edad:19,estilo:"Métrica",pb:"110,5",logo:LOGO_PY,titulos:["👑 Campeón","⭐ MVP de jornada"]},
+{id:"aefl-t1",aka:"AEFL",temp:"T1",rareza:"muybueno",label:"Muy bueno",edad:14,estilo:"Flow",pb:"164",logo:LOGO_PY,titulos:["🏆 Mejor MC","🎤 Mejor Minuto"]},
+{id:"tfabri-t1",aka:"T-FABRI",temp:"T1",rareza:"muybueno",label:"Muy bueno",edad:15,estilo:"Ingenio",pb:"156",logo:LOGO_PY,titulos:["🥈 Subcampeón","🔥 Mayor PB en jornada: 85"]},
+{id:"aefl-ex",aka:"AEFL",temp:"EXHIBICIÓN",rareza:"muybueno",label:"Muy bueno",edad:14,estilo:"Flow",pb:"0",especial:true,logo:LOGO_PY,titulos:["🛑 Paró la batalla","⚔️ Llevó a MAU a 3 réplicas"]},
+{id:"mau-ex",aka:"MAU",temp:"EXHIBICIÓN",rareza:"muybueno",label:"Muy bueno",edad:19,estilo:"Métrica",pb:"0",especial:true,logo:LOGO_UNDER,titulos:["✅ Ganó en 3ª réplica por 0,5"]},
+{id:"tfabri-ex",aka:"T-FABRI",temp:"EXHIBICIÓN",rareza:"muybueno",label:"Muy bueno",edad:15,estilo:"Ingenio",pb:"0",especial:true,logo:LOGO_PY,titulos:["✅ Le ganó a JUANPI directo","❌ Perdió con DANII"]},
+{id:"juanpi-ex",aka:"JUANPI",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:15,estilo:"Flow",pb:"0",especial:true,logo:LOGO_PY,titulos:["😱 Casi manda a réplica a T-FABRI"]},
+{id:"danii-ex",aka:"DANII",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:14,estilo:"Ingenio",pb:"0",especial:true,logo:LOGO_PY,titulos:["✅ Le ganó directo a T-FABRI"]}
+];
+
+let coleccion=JSON.parse(localStorage.getItem("pfl_cartas")||"{}");
+let ultimoSobre=localStorage.getItem("pfl_sobre")||"";
+const hoy=()=>new Date().toISOString().slice(0,10);
+
+function pintarAlbum(){
+ document.getElementById("album").innerHTML=CARTAS.map(c=>{
+  const cant=coleccion[c.id]||0;
+  return `<div class="carta ${c.rareza} ${cant?"":"no-tiene"}" onclick="this.classList.toggle('girada')">
+   ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
+   ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
+   <div class="carta-inner">
+    <div class="cara frente">
+      <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+      <img class="logo-carta" src="${c.logo}" alt="Logo de la liga">
+      <div class="aka">${cant?c.aka:"???"}</div>
+      <div class="datos">
+        <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
+        <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
+      </div>
+    </div>
+    <div class="cara atras">
+      <span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+      <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
+      ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
+      <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div>
+    </div>
+   </div>
+  </div>`;
+ }).join("");
+
+ const btn=document.getElementById("abrirSobre");
+ if(ultimoSobre===hoy()){
+   btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";
+   document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";
+ }
+}
+
+function cartaAlAzar(){
+ const r=Math.random()*100;
+ let rareza;
+ if(r<40) rareza="normal";        // 40% Normal
+ else if(r<70) rareza="bueno";    // 30% Bueno
+ else if(r<90) rareza="muybueno"; // 20% Muy bueno
+ else rareza="prime";             // 10% Prime
+
+ let pool=CARTAS.filter(c=>c.rareza===rareza);
+ if(!pool.length) pool=CARTAS.filter(c=>c.rareza==="bueno"); // mientras no haya Normales
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function abrirSobre(){
+ if(ultimoSobre===hoy())return;
+ const salieron=[cartaAlAzar(),cartaAlAzar()];
+ salieron.forEach(c=>coleccion[c.id]=(coleccion[c.id]||0)+1);
+ localStorage.setItem("pfl_cartas",JSON.stringify(coleccion));
+ ultimoSobre=hoy();localStorage.setItem("pfl_sobre",ultimoSobre);
+ pintarAlbum();
+ document.getElementById("mensajeSobre").innerHTML=
+  "🎉 Te salieron: <b>"+salieron.map(c=>c.aka+" "+c.temp+" ("+c.label+")").join("</b> y <b>")+"</b>";
+}
+pintarAlbum();
+</script>
+  
 <h2 style="margin-top:40px">📜 Temporada 1</h2>
 <p>Así se definió la primera temporada de FMS Paraguay.</p>
 <div style="margin:20px auto;max-width:700px">
