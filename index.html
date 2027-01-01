@@ -157,8 +157,9 @@ box-shadow:0 20px 42px rgba(0,0,0,.55);text-align:center}
 .datos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
 .dato{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px}
 .dato small{display:block;font-size:10px;letter-spacing:2px;opacity:.65;font-weight:900;text-transform:uppercase}
-.sello{position:absolute;top:52px;right:-38px;transform:rotate(35deg);background:#d52b1e;color:#fff;
-font-size:11px;font-weight:900;letter-spacing:1px;padding:6px 42px;z-index:3}
+.sello{position:absolute;top:48px;right:10px;transform:rotate(6deg);background:#d52b1e;color:#fff;
+font-size:9px;font-weight:900;letter-spacing:1px;padding:4px 8px;border-radius:6px;z-index:3;
+box-shadow:0 4px 10px rgba(0,0,0,.45)}
 .cantidad{position:absolute;left:12px;bottom:12px;z-index:3;background:#fff;color:#111;border-radius:99px;
 padding:4px 10px;font-weight:900;font-size:13px}
 .titulo{text-align:left;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
@@ -168,15 +169,17 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .no-tiene{filter:grayscale(1);opacity:.38}
 
 .normal .cara{background:linear-gradient(160deg,#3a3f47,#171a1f);border:3px solid #8b939e}
-.normal .rareza{background:#8b939e;color:#111}.normal .logo-carta{filter:grayscale(1) brightness(1.5)}
+.normal .rareza{background:#8b939e;color:#111}
+.normal .logo-carta{filter:grayscale(.85) brightness(1.05) drop-shadow(0 0 10px rgba(180,190,200,.55))}
 .bueno .cara{background:linear-gradient(160deg,#123a75,#071426);border:3px solid #2f8cff;box-shadow:0 0 28px rgba(47,140,255,.45)}
-.bueno .rareza{background:#2f8cff;color:#fff}.bueno .logo-carta{filter:hue-rotate(185deg) saturate(2) brightness(1.25)}
+.bueno .rareza{background:#2f8cff;color:#fff}
+.bueno .logo-carta{filter:drop-shadow(0 0 14px rgba(47,140,255,.85))}
 .muybueno .cara{background:linear-gradient(160deg,#4a3605,#171106);border:3px solid #d4af37;box-shadow:0 0 30px rgba(212,175,55,.5)}
 .muybueno .rareza{background:linear-gradient(90deg,#f7e08a,#d4af37);color:#111}
-.muybueno .logo-carta{filter:sepia(1) saturate(3.2) hue-rotate(2deg) brightness(1.12)}
+.muybueno .logo-carta{filter:drop-shadow(0 0 14px rgba(212,175,55,.9))}
 .prime .cara{background:linear-gradient(160deg,#1b1030,#05070d 55%,#0d2430);border:3px solid #b8f3ff;box-shadow:0 0 38px rgba(150,220,255,.65)}
 .prime .rareza{background:linear-gradient(90deg,#ffb3ff,#9be7ff,#fff6a5);color:#111}
-.prime .logo-carta{filter:saturate(2.4) hue-rotate(35deg) brightness(1.35) drop-shadow(0 0 14px rgba(155,231,255,.9))}
+.prime .logo-carta{filter:drop-shadow(0 0 16px rgba(155,231,255,.95)) drop-shadow(0 0 6px rgba(255,179,255,.8))}
 </style>
 
 <section class="cartas-sec" id="cartas">
@@ -265,14 +268,8 @@ function abrirSobre(){
 }
 pintarAlbum();
 </script>
-  
-<h2 style="margin-top:40px">📜 Temporada 1</h2>
-<p>Así se definió la primera temporada de FMS Paraguay.</p>
-<div style="margin:20px auto;max-width:700px">
-<img src="1798435924925.png" alt="MAU campeón Temporada 1" style="width:100%;border-radius:16px;border:2px solid gold;display:block">
-<p style="margin-top:10px;font-weight:bold">👑 MAU · Campeón Temporada 1</p>
-</div>
 
+ <div>
 <h3 style="margin-top:24px">Liguilla</h3>
 <div style="display:grid;gap:12px;margin-top:12px">
 <div class="tarjeta"><b>AEFL 35 PTS</b> - <b>T-FABRI 35 PTS</b> (Réplica)<br>✅ Gana AEFL</div>
