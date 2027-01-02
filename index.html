@@ -142,7 +142,6 @@ img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 #abrirSobre{border:0;cursor:pointer;padding:16px 28px;border-radius:99px;font-size:17px;font-weight:900;
 color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37);box-shadow:0 14px 32px rgba(212,175,55,.35)}
 #abrirSobre:disabled{opacity:.45;cursor:not-allowed}
-#mensajeSobre{opacity:.85;font-weight:bold}
 .album{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:26px}
 .carta{width:230px;height:345px;perspective:1100px;cursor:pointer;position:relative}
 .carta-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
@@ -158,8 +157,7 @@ box-shadow:0 20px 42px rgba(0,0,0,.55);text-align:center}
 .dato{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:13px;padding:10px}
 .dato small{display:block;font-size:10px;letter-spacing:2px;opacity:.65;font-weight:900;text-transform:uppercase}
 .sello{position:absolute;top:48px;right:10px;transform:rotate(6deg);background:#d52b1e;color:#fff;
-font-size:9px;font-weight:900;letter-spacing:1px;padding:4px 8px;border-radius:6px;z-index:3;
-box-shadow:0 4px 10px rgba(0,0,0,.45)}
+font-size:9px;font-weight:900;letter-spacing:1px;padding:4px 8px;border-radius:6px;z-index:3}
 .cantidad{position:absolute;left:12px;bottom:12px;z-index:3;background:#fff;color:#111;border-radius:99px;
 padding:4px 10px;font-weight:900;font-size:13px}
 .titulo{text-align:left;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
@@ -169,30 +167,63 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .no-tiene{filter:grayscale(1);opacity:.38}
 .normal .cara{background:linear-gradient(160deg,#3a3f47,#171a1f);border:3px solid #8b939e}
 .normal .rareza{background:#8b939e;color:#111}
-.normal .logo-carta{filter:grayscale(.85) brightness(1.05) drop-shadow(0 0 10px rgba(180,190,200,.55))}
 .bueno .cara{background:linear-gradient(160deg,#123a75,#071426);border:3px solid #2f8cff;box-shadow:0 0 28px rgba(47,140,255,.45)}
 .bueno .rareza{background:#2f8cff;color:#fff}
-.bueno .logo-carta{filter:drop-shadow(0 0 14px rgba(47,140,255,.85))}
 .muybueno .cara{background:linear-gradient(160deg,#4a3605,#171106);border:3px solid #d4af37;box-shadow:0 0 30px rgba(212,175,55,.5)}
 .muybueno .rareza{background:linear-gradient(90deg,#f7e08a,#d4af37);color:#111}
-.muybueno .logo-carta{filter:drop-shadow(0 0 14px rgba(212,175,55,.9))}
 .prime .cara{background:linear-gradient(160deg,#1b1030,#05070d 55%,#0d2430);border:3px solid #b8f3ff;box-shadow:0 0 38px rgba(150,220,255,.65)}
 .prime .rareza{background:linear-gradient(90deg,#ffb3ff,#9be7ff,#fff6a5);color:#111}
-.prime .logo-carta{filter:drop-shadow(0 0 16px rgba(155,231,255,.95)) drop-shadow(0 0 6px rgba(255,179,255,.8))}
+.btn{border:0;cursor:pointer;padding:12px 20px;border-radius:99px;font-weight:900}
+.btn-dorado{background:linear-gradient(90deg,#f7e08a,#d4af37);color:#111}
+.btn-azul{background:#2f8cff;color:#fff}
+.btn-rojo{background:#d52b1e;color:#fff}
+.campo{padding:12px;border-radius:12px;font-weight:bold;border:0}
+.oferta{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+border-radius:16px;padding:16px;margin:12px auto;max-width:560px}
 </style>
 
 <section class="cartas-sec" id="cartas">
 <h2>🎴 Cartas coleccionables</h2>
+<div id="zonaNombre" style="display:none">
+ <p>¿Cómo te llamás en la liga?</p>
+ <input id="miNombre" class="campo" placeholder="Tu nombre o aka">
+ <button class="btn btn-dorado" onclick="guardarNombre()">Entrar ✅</button>
+</div>
+<p id="saludo"></p>
 <p>Un sobre gratis por día. Cada sobre trae <b>2 cartas</b>.</p>
 <p>⚪ Normal 40% · 🔵 Bueno 30% · 🟡 Muy bueno 20% · 💎 Prime 10%</p>
-<button id="abrirSobre" onclick="abrirSobre()">🎁 Abrir sobre de hoy</button>
+<button id="abrirSobre" onclick="abrirSobre()" disabled>Conectando...</button>
 <p id="mensajeSobre"></p>
 <div class="album" id="album"></div>
+
+<h2 style="margin-top:60px">🔁 Intercambios</h2>
+<p id="misRepetidas"></p>
+<select id="cartaOfrecer" class="campo"></select>
+<button class="btn btn-dorado" onclick="publicarOferta()">Publicar oferta</button>
+<p>Para aceptar una oferta pagás con esta repetida:</p>
+<select id="cartaPagar" class="campo"></select>
+<div id="listaOfertas"><p>Cargando ofertas...</p></div>
+<p id="mensajeIntercambio" style="font-weight:bold"></p>
 </section>
 
-<script>
-const LOGO_PY="fmsparaguaylogo.png";
-const LOGO_UNDER="fmspyunderlogo.png";
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,addDoc,deleteDoc,onSnapshot,runTransaction}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDuDytuajumJaK4hLqvxN3WFwsrZm6uB04",
+ authDomain:"fms-paraguay.firebaseapp.com",
+ projectId:"fms-paraguay",
+ storageBucket:"fms-paraguay.firebasestorage.app",
+ messagingSenderId:"386472924565",
+ appId:"1:386472924565:web:b2cc81b0d58b5acab6129c"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app), db=getFirestore(app);
+
+const LOGO_PY="fmsparaguaylogo.png", LOGO_UNDER="fmspyunderlogo.png";
 const CARTAS=[
 {id:"mau-t1",aka:"MAU",temp:"T1",rareza:"prime",label:"💎 Prime",edad:19,estilo:"Métrica",pb:"110,5",logo:LOGO_PY,titulos:["👑 Campeón","⭐ MVP de jornada"]},
 {id:"aefl-t1",aka:"AEFL",temp:"T1",rareza:"muybueno",label:"Muy bueno",edad:14,estilo:"Flow",pb:"164",logo:LOGO_PY,titulos:["🏆 Mejor MC","🎤 Mejor Minuto"]},
@@ -203,36 +234,52 @@ const CARTAS=[
 {id:"juanpi-ex",aka:"JUANPI",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:15,estilo:"Flow",pb:"0",especial:true,logo:LOGO_PY,titulos:["😱 Casi manda a réplica a T-FABRI"]},
 {id:"danii-ex",aka:"DANII",temp:"EXHIBICIÓN",rareza:"bueno",label:"Bueno",edad:14,estilo:"Ingenio",pb:"0",especial:true,logo:LOGO_PY,titulos:["✅ Le ganó directo a T-FABRI"]}
 ];
-let coleccion=JSON.parse(localStorage.getItem("pfl_cartas")||"{}");
-let ultimoSobre=localStorage.getItem("pfl_sobre")||"";
-let salieron=[];
+const cartaPorId=id=>CARTAS.find(c=>c.id===id);
+const nombreCarta=c=>c.aka+" "+c.temp+" ("+c.label+")";
 const hoy=()=>new Date().toISOString().slice(0,10);
+let yo=null, miDoc=null, coleccion={}, ultimoSobre="", miNombre="";
 
 function htmlCarta(c,cant){
  return `<div class="carta ${c.rareza} ${cant?"":"no-tiene"}" onclick="this.classList.toggle('girada')">
-  ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
-  ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
-  <div class="carta-inner">
-   <div class="cara frente"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
-     <img class="logo-carta" src="${c.logo}" alt="Logo de la liga">
-     <div class="aka">${cant?c.aka:"???"}</div>
-     <div class="datos">
-       <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
-       <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
-     </div></div>
-   <div class="cara atras"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
-     <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
-     ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
-     <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div></div>
-  </div></div>`;
+ ${c.especial?'<div class="sello">ESPECIAL · EXHIBICIÓN</div>':''}
+ ${cant>1?`<div class="cantidad">x${cant}</div>`:''}
+ <div class="carta-inner">
+  <div class="cara frente"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+   <img class="logo-carta" src="${c.logo}" alt="Logo">
+   <div class="aka">${cant?c.aka:"???"}</div>
+   <div class="datos">
+    <div class="dato"><small>Edad</small><b>${cant?c.edad+" años":"??"}</b></div>
+    <div class="dato"><small>Estilo</small><b>${cant?c.estilo:"??"}</b></div>
+   </div></div>
+  <div class="cara atras"><span class="rareza">${c.label}</span><span class="temp">${c.temp}</span>
+   <h3>${cant?c.aka+" · "+c.temp:"Carta por descubrir"}</h3>
+   ${cant?c.titulos.map(t=>`<div class="titulo">${t}</div>`).join(""):'<p>Abrí sobres para conseguirla 🎁</p>'}
+   <div class="pb"><small>PB TEMPORADA</small><strong>${cant?c.pb:"??"}</strong></div></div>
+ </div></div>`;
 }
-function pintarAlbum(){
+function pintar(){
  document.getElementById("album").innerHTML=CARTAS.map(c=>htmlCarta(c,coleccion[c.id]||0)).join("");
+ document.getElementById("saludo").innerHTML=miNombre?`👋 Hola <b>${miNombre}</b>`:"";
  const btn=document.getElementById("abrirSobre");
- if(ultimoSobre===hoy()){btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";
-  if(!document.getElementById("mensajeSobre").innerHTML)
-   document.getElementById("mensajeSobre").textContent="Volvé mañana por otro sobre 🎁";}
+ if(ultimoSobre===hoy()){btn.disabled=true;btn.textContent="✅ Sobre de hoy abierto";}
+ else{btn.disabled=!miNombre;btn.textContent="🎁 Abrir sobre de hoy";}
+ const reps=CARTAS.filter(c=>(coleccion[c.id]||0)>1);
+ document.getElementById("misRepetidas").innerHTML=reps.length
+  ?"Tus repetidas: <b>"+reps.map(c=>nombreCarta(c)+" x"+coleccion[c.id]).join("</b> · <b>")+"</b>"
+  :"Todavía no tenés repetidas 🎁";
+ const op=reps.map(c=>`<option value="${c.id}">${nombreCarta(c)} x${coleccion[c.id]}</option>`).join("");
+ document.getElementById("cartaOfrecer").innerHTML=op;
+ document.getElementById("cartaPagar").innerHTML=op;
 }
+async function guardar(){
+ await updateDoc(miDoc,{coleccion,ultimoSobre,nombre:miNombre});
+}
+window.guardarNombre=async()=>{
+ const n=document.getElementById("miNombre").value.trim();
+ if(!n)return alert("Poné un nombre 😭");
+ miNombre=n;document.getElementById("zonaNombre").style.display="none";
+ await guardar();pintar();
+};
 function cartaAlAzar(){
  const r=Math.random()*100;let rareza;
  if(r<40)rareza="normal";else if(r<70)rareza="bueno";
@@ -241,71 +288,123 @@ function cartaAlAzar(){
  if(!pool.length)pool=CARTAS.filter(c=>c.rareza==="bueno");
  return pool[Math.floor(Math.random()*pool.length)];
 }
-function abrirSobre(){
- if(ultimoSobre===hoy())return;
- salieron=[cartaAlAzar(),cartaAlAzar()];
+window.abrirSobre=async()=>{
+ if(ultimoSobre===hoy()||!miNombre)return;
+ const salieron=[cartaAlAzar(),cartaAlAzar()];
  salieron.forEach(c=>coleccion[c.id]=(coleccion[c.id]||0)+1);
- localStorage.setItem("pfl_cartas",JSON.stringify(coleccion));
- ultimoSobre=hoy();localStorage.setItem("pfl_sobre",ultimoSobre);
- pintarAlbum();
-
+ ultimoSobre=hoy();await guardar();pintar();
  const fondo=document.createElement("div");
- fondo.id="pfl-apertura";
- fondo.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center;font-family:inherit";
- fondo.innerHTML=`<h2 id="pfl-titulo" style="color:#fff;margin:0 0 6px">🎁 ¡Tu sobre de hoy!</h2>
- <p id="pfl-ayuda" style="color:#fff;opacity:.85">Tocá el sobre para abrirlo</p>
+ fondo.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center";
+ fondo.innerHTML=`<h2 id="pfl-titulo" style="color:#fff">🎁 ¡Tu sobre de hoy!</h2>
+ <p id="pfl-ayuda">Tocá el sobre para abrirlo</p>
  <div id="pfl-sobre" style="font-size:130px;cursor:pointer;line-height:1.2">🎁</div>
- <div id="pfl-reveladas" style="display:none;flex-wrap:wrap;gap:22px;justify-content:center"></div>
- <button id="pfl-cerrar" style="display:none;margin-top:28px;border:0;cursor:pointer;padding:14px 30px;border-radius:99px;font-size:16px;font-weight:900;color:#111;background:linear-gradient(90deg,#f7e08a,#d4af37)">Guardar en mi álbum ✅</button>`;
+ <div id="pfl-rev" style="display:none;flex-wrap:wrap;gap:22px;justify-content:center"></div>
+ <button id="pfl-cerrar" class="btn btn-dorado" style="display:none;margin-top:28px">Guardar en mi álbum ✅</button>`;
  document.body.appendChild(fondo);
-
  const sobre=document.getElementById("pfl-sobre");
- sobre.animate([
-   {transform:"translateY(0) rotate(-3deg)"},
-   {transform:"translateY(-16px) rotate(3deg)"},
-   {transform:"translateY(0) rotate(-3deg)"}
- ],{duration:1200,iterations:Infinity,easing:"ease-in-out"});
-
+ sobre.animate([{transform:"translateY(0) rotate(-3deg)"},{transform:"translateY(-16px) rotate(3deg)"},{transform:"translateY(0) rotate(-3deg)"}],
+  {duration:1200,iterations:Infinity,easing:"ease-in-out"});
  sobre.onclick=()=>{
-   sobre.animate([
-     {transform:"scale(1) rotate(0deg)",opacity:1},
-     {transform:"scale(1.3) rotate(10deg)",opacity:1,offset:.4},
-     {transform:"scale(2.6) rotate(-6deg)",opacity:0}
-   ],{duration:700,easing:"ease-in",fill:"forwards"});
-   setTimeout(()=>{
-     sobre.style.display="none";
-     const hayPrime=salieron.some(c=>c.rareza==="prime");
-     document.getElementById("pfl-titulo").textContent=
-       hayPrime?"💎💎 ¡¡TE SALIÓ LA PRIME!! 💎💎":"🎉 ¡Esto te salió!";
-     document.getElementById("pfl-ayuda").textContent="Tocá cada carta para darla vuelta";
-     const rev=document.getElementById("pfl-reveladas");
-     rev.innerHTML=salieron.map(c=>htmlCarta(c,coleccion[c.id])).join("");
-     rev.style.display="flex";
-     [...rev.children].forEach((el,i)=>{
-       el.animate([
-         {transform:"translateY(110px) scale(.55) rotate(-9deg)",opacity:0},
-         {transform:"translateY(-14px) scale(1.06) rotate(2deg)",opacity:1,offset:.7},
-         {transform:"translateY(0) scale(1) rotate(0deg)",opacity:1}
-       ],{duration:700,delay:i*500,easing:"ease-out",fill:"backwards"});
-       if(salieron[i].rareza==="prime"){
-         setTimeout(()=>el.animate([
-           {filter:"drop-shadow(0 0 8px rgba(155,231,255,.6))"},
-           {filter:"drop-shadow(0 0 36px rgba(255,179,255,.95))"}
-         ],{duration:900,iterations:Infinity,direction:"alternate"}),1300);
-       }
-     });
-     const cerrar=document.getElementById("pfl-cerrar");
-     cerrar.style.display="block";
-     cerrar.onclick=()=>{
-       fondo.remove();
-       document.getElementById("mensajeSobre").innerHTML=
-        "🎉 Te salieron: <b>"+salieron.map(c=>c.aka+" "+c.temp+" ("+c.label+")").join("</b> y <b>")+"</b>";
-       pintarAlbum();
-     };
-   },700);
+  sobre.animate([{transform:"scale(1)",opacity:1},{transform:"scale(1.3) rotate(10deg)",opacity:1,offset:.4},{transform:"scale(2.6)",opacity:0}],
+   {duration:700,easing:"ease-in",fill:"forwards"});
+  setTimeout(()=>{
+   sobre.style.display="none";
+   document.getElementById("pfl-titulo").textContent=
+    salieron.some(c=>c.rareza==="prime")?"💎💎 ¡¡TE SALIÓ LA PRIME!! 💎💎":"🎉 ¡Esto te salió!";
+   document.getElementById("pfl-ayuda").textContent="Tocá cada carta para darla vuelta";
+   const rev=document.getElementById("pfl-rev");
+   rev.innerHTML=salieron.map(c=>htmlCarta(c,coleccion[c.id])).join("");
+   rev.style.display="flex";
+   [...rev.children].forEach((el,i)=>el.animate(
+    [{transform:"translateY(110px) scale(.55) rotate(-9deg)",opacity:0},
+     {transform:"translateY(-14px) scale(1.06) rotate(2deg)",opacity:1,offset:.7},
+     {transform:"translateY(0) scale(1)",opacity:1}],
+    {duration:700,delay:i*500,easing:"ease-out",fill:"backwards"}));
+   const cerrar=document.getElementById("pfl-cerrar");
+   cerrar.style.display="block";
+   cerrar.onclick=()=>{fondo.remove();
+    document.getElementById("mensajeSobre").innerHTML=
+     "🎉 Te salieron: <b>"+salieron.map(nombreCarta).join("</b> y <b>")+"</b>";};
+  },700);
  };
+};
+window.publicarOferta=async()=>{
+ const id=document.getElementById("cartaOfrecer").value;
+ if(!id)return alert("No tenés repetidas 😭");
+ coleccion[id]--;await guardar();
+ await addDoc(collection(db,"ofertas"),
+  {deUid:yo.uid,deNombre:miNombre,ofrece:id,creada:Date.now()});
+ document.getElementById("mensajeIntercambio").textContent=
+  "📢 Oferta publicada: "+nombreCarta(cartaPorId(id));
+ pintar();
+};
+window.cancelarOferta=async(ofertaId,cartaId)=>{
+ await deleteDoc(doc(db,"ofertas",ofertaId));
+ coleccion[cartaId]=(coleccion[cartaId]||0)+1;await guardar();pintar();
+};
+window.aceptarOferta=async(ofertaId)=>{
+ const pagoId=document.getElementById("cartaPagar").value;
+ if(!pagoId)return alert("Necesitás una repetida para pagar 😭");
+ const ofertaRef=doc(db,"ofertas",ofertaId);
+ try{
+  await runTransaction(db,async(tx)=>{
+   const ofertaSnap=await tx.get(ofertaRef);
+   if(!ofertaSnap.exists())throw "Esa oferta ya no existe 😭";
+   const oferta=ofertaSnap.data();
+   const otroRef=doc(db,"usuarios",oferta.deUid);
+   const otroSnap=await tx.get(otroRef);
+   const miSnap=await tx.get(miDoc);
+   const miCol={...miSnap.data().coleccion};
+   const otroCol={...(otroSnap.data().coleccion||{})};
+   if((miCol[pagoId]||0)<2)throw "Ya no tenés esa repetida 😭";
+   miCol[pagoId]--;
+   miCol[oferta.ofrece]=(miCol[oferta.ofrece]||0)+1;
+   otroCol[pagoId]=(otroCol[pagoId]||0)+1;
+   tx.update(miDoc,{coleccion:miCol});
+   tx.update(otroRef,{coleccion:otroCol});
+   tx.delete(ofertaRef);
+  });
+  document.getElementById("mensajeIntercambio").textContent="🎉 ¡Intercambio hecho!";
+ }catch(e){alert(e);}
+};
+function escucharOfertas(){
+ onSnapshot(collection(db,"ofertas"),snap=>{
+  const lista=document.getElementById("listaOfertas");
+  if(snap.empty){lista.innerHTML="<p>No hay ofertas todavía. Publicá la primera 🔁</p>";return;}
+  lista.innerHTML=snap.docs.map(d=>{
+   const o=d.data(),c=cartaPorId(o.ofrece);
+   const mia=o.deUid===yo.uid;
+   return `<div class="oferta">
+    <b>${o.deNombre}</b> ofrece<br>
+    <span style="font-size:22px;font-weight:900">${nombreCarta(c)}</span><br><br>
+    ${mia?`<button class="btn btn-rojo" onclick="cancelarOferta('${d.id}','${o.ofrece}')">Cancelar mi oferta</button>`
+         :`<button class="btn btn-azul" onclick="aceptarOferta('${d.id}')">Aceptar intercambio ✅</button>`}
+   </div>`;
+  }).join("");
+ });
 }
-pintarAlbum();
+onAuthStateChanged(auth,async user=>{
+ if(!user){signInAnonymously(auth);return;}
+ yo=user;miDoc=doc(db,"usuarios",yo.uid);
+ const snap=await getDoc(miDoc);
+ if(!snap.exists()){
+  coleccion=JSON.parse(localStorage.getItem("pfl_cartas")||"{}");
+  ultimoSobre=localStorage.getItem("pfl_sobre")||"";
+  await setDoc(miDoc,{nombre:"",coleccion,ultimoSobre});
+ }else{
+  const datos=snap.data();
+  coleccion=datos.coleccion||{};ultimoSobre=datos.ultimoSobre||"";miNombre=datos.nombre||"";
+ }
+ if(!miNombre)document.getElementById("zonaNombre").style.display="block";
+ onSnapshot(miDoc,s=>{
+  if(!s.exists())return;
+  const datos=s.data();
+  coleccion=datos.coleccion||{};ultimoSobre=datos.ultimoSobre||"";
+  if(datos.nombre)miNombre=datos.nombre;
+  pintar();
+ });
+ pintar();escucharOfertas();
+});
 </script>
 
  <div>
