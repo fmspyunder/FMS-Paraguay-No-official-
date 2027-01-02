@@ -136,7 +136,7 @@ img{filter:drop-shadow(0 14px 28px rgba(0,0,0,.65))}
 <p style="opacity:.8">Cupos limitados · Fecha límite a confirmar</p>
 </div>
 
- <style>
+<style>
 .cartas-sec{max-width:1000px;margin:40px auto;padding:0 16px;text-align:center;color:#fff}
 .cartas-sec h2{letter-spacing:2px;text-transform:uppercase}
 #abrirSobre{border:0;cursor:pointer;padding:16px 28px;border-radius:99px;font-size:17px;font-weight:900;
@@ -177,7 +177,7 @@ padding:4px 10px;font-weight:900;font-size:13px}
 .btn-dorado{background:linear-gradient(90deg,#f7e08a,#d4af37);color:#111}
 .btn-azul{background:#2f8cff;color:#fff}
 .btn-rojo{background:#d52b1e;color:#fff}
-.campo{padding:12px;border-radius:12px;font-weight:bold;border:0}
+.campo{padding:12px;border-radius:12px;font-weight:bold;border:0;max-width:92%}
 .oferta{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
 border-radius:16px;padding:16px;margin:12px auto;max-width:560px}
 </style>
@@ -198,9 +198,13 @@ border-radius:16px;padding:16px;margin:12px auto;max-width:560px}
 
 <h2 style="margin-top:60px">🔁 Intercambios</h2>
 <p id="misRepetidas"></p>
+<p>Ofrezco esta repetida:</p>
 <select id="cartaOfrecer" class="campo"></select>
-<button class="btn btn-dorado" onclick="publicarOferta()">Publicar oferta</button>
-<p>Para aceptar una oferta pagás con esta repetida:</p>
+<p>Y busco a cambio:</p>
+<select id="cartaBusco" class="campo"></select>
+<br><br>
+<button class="btn btn-dorado" onclick="publicarOferta()">Publicar oferta 📢</button>
+<p>Si la oferta pide "cualquiera", pagás con esta repetida:</p>
 <select id="cartaPagar" class="campo"></select>
 <div id="listaOfertas"><p>Cargando ofertas...</p></div>
 <p id="mensajeIntercambio" style="font-weight:bold"></p>
@@ -270,10 +274,13 @@ function pintar(){
  const op=reps.map(c=>`<option value="${c.id}">${nombreCarta(c)} x${coleccion[c.id]}</option>`).join("");
  document.getElementById("cartaOfrecer").innerHTML=op;
  document.getElementById("cartaPagar").innerHTML=op;
+ const busco=document.getElementById("cartaBusco");
+ const elegido=busco.value;
+ busco.innerHTML=`<option value="cualquiera">🎲 Cualquiera</option>`+
+  CARTAS.map(c=>`<option value="${c.id}">${nombreCarta(c)}${coleccion[c.id]?"":" ⭐ me falta"}</option>`).join("");
+ busco.value=elegido||"cualquiera";
 }
-async function guardar(){
- await updateDoc(miDoc,{coleccion,ultimoSobre,nombre:miNombre});
-}
+async function guardar(){await updateDoc(miDoc,{coleccion,ultimoSobre,nombre:miNombre});}
 window.guardarNombre=async()=>{
  const n=document.getElementById("miNombre").value.trim();
  if(!n)return alert("Poné un nombre 😭");
@@ -333,7 +340,8 @@ window.publicarOferta=async()=>{
  if(!id)return alert("No tenés repetidas 😭");
  coleccion[id]--;await guardar();
  await addDoc(collection(db,"ofertas"),
-  {deUid:yo.uid,deNombre:miNombre,ofrece:id,creada:Date.now()});
+  {deUid:yo.uid,deNombre:miNombre,ofrece:id,
+   busca:document.getElementById("cartaBusco").value,creada:Date.now()});
  document.getElementById("mensajeIntercambio").textContent=
   "📢 Oferta publicada: "+nombreCarta(cartaPorId(id));
  pintar();
@@ -343,9 +351,14 @@ window.cancelarOferta=async(ofertaId,cartaId)=>{
  coleccion[cartaId]=(coleccion[cartaId]||0)+1;await guardar();pintar();
 };
 window.aceptarOferta=async(ofertaId)=>{
- const pagoId=document.getElementById("cartaPagar").value;
- if(!pagoId)return alert("Necesitás una repetida para pagar 😭");
  const ofertaRef=doc(db,"ofertas",ofertaId);
+ const previa=await getDoc(ofertaRef);
+ if(!previa.exists())return alert("Esa oferta ya no existe 😭");
+ const busca=previa.data().busca;
+ const pagoId=(busca&&busca!=="cualquiera")?busca:document.getElementById("cartaPagar").value;
+ if(!pagoId)return alert("Necesitás una repetida para pagar 😭");
+ if((coleccion[pagoId]||0)<1)
+  return alert("No tenés la carta que pide: "+nombreCarta(cartaPorId(pagoId))+" 😭");
  try{
   await runTransaction(db,async(tx)=>{
    const ofertaSnap=await tx.get(ofertaRef);
@@ -356,7 +369,7 @@ window.aceptarOferta=async(ofertaId)=>{
    const miSnap=await tx.get(miDoc);
    const miCol={...miSnap.data().coleccion};
    const otroCol={...(otroSnap.data().coleccion||{})};
-   if((miCol[pagoId]||0)<2)throw "Ya no tenés esa repetida 😭";
+   if((miCol[pagoId]||0)<1)throw "Ya no tenés esa carta 😭";
    miCol[pagoId]--;
    miCol[oferta.ofrece]=(miCol[oferta.ofrece]||0)+1;
    otroCol[pagoId]=(otroCol[pagoId]||0)+1;
@@ -376,7 +389,9 @@ function escucharOfertas(){
    const mia=o.deUid===yo.uid;
    return `<div class="oferta">
     <b>${o.deNombre}</b> ofrece<br>
-    <span style="font-size:22px;font-weight:900">${nombreCarta(c)}</span><br><br>
+    <span style="font-size:22px;font-weight:900">${nombreCarta(c)}</span><br>
+    <span>busca: <b>${o.busca&&o.busca!=="cualquiera"?nombreCarta(cartaPorId(o.busca)):"🎲 cualquiera"}</b></span>
+    <br><br>
     ${mia?`<button class="btn btn-rojo" onclick="cancelarOferta('${d.id}','${o.ofrece}')">Cancelar mi oferta</button>`
          :`<button class="btn btn-azul" onclick="aceptarOferta('${d.id}')">Aceptar intercambio ✅</button>`}
    </div>`;
@@ -406,7 +421,7 @@ onAuthStateChanged(auth,async user=>{
  pintar();escucharOfertas();
 });
 </script>
-
+ 
  <div>
 <h3 style="margin-top:24px">Liguilla</h3>
 <div style="display:grid;gap:12px;margin-top:12px">
